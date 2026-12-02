@@ -2,7 +2,7 @@
   "name": "@disco/landing",
   "version": "0.0.1",
   "private": true,
-  "description": "disco \u2014 language learning web app (Next.js static export + Tauri shell)",
+  "description": "disco — language learning web app (Next.js static export + Tauri shell)",
   "keywords": [
     "disco",
     "education",
@@ -66,7 +66,7 @@
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",
-    "@tailwindcss/postcss": "4.3.5",
+    "@tailwindcss/turbopack": "4.3.5",
     "@tauri-apps/cli": "2.13.0",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
