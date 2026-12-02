@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { FC, useEffect, useState } from 'react';
 import { FiMenu, FiMoon, FiSun } from 'react-icons/fi';
 
+import { PUBLIC_BASE } from '@/lib/publicPaths';
+
 const NAV_LINKS = [
   { href: '/about', label: 'About' },
   { href: '/downloads', label: 'Downloads' },
@@ -35,7 +37,15 @@ export const Header: FC = () => {
     <header className="border-base-300 bg-base-100 sticky top-0 z-10 w-full border-b px-4 py-3 sm:px-6">
       <div className="flex items-center justify-between">
         <div>
-          <Link href="/" className="text-base-content text-sm font-bold">
+          <Link
+            href="/"
+            className="text-base-content flex items-center gap-2 text-sm font-bold">
+            <img
+              src={`${PUBLIC_BASE}/icons/icon.svg`}
+              alt=""
+              aria-hidden="true"
+              className="h-6 w-6 rounded-md"
+            />
             {APP_NAME}
           </Link>
         </div>
