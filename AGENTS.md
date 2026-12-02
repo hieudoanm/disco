@@ -16,7 +16,7 @@ disco/
 │       ├── public/       # manifest, sw.js, icons, data/, models/, audio/
 │       └── e2e/          # Playwright specs
 ├── docs/                 # numbered spec docs (00-overview … 12-operations)
-├── assets/branding/      # logo SVG sources + brand.sh rasteriser
+├── assets/branding/      # logo SVG sources + svg-to-png.sh/sync-assets.sh rasterisers
 └── scripts/              # install.sh / install-local.sh for end users
 ```
 
