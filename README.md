@@ -1,5 +1,7 @@
 # disco
 
+[![CI](https://github.com/hieudoanm/disco/actions/workflows/ci.yaml/badge.svg)](https://github.com/hieudoanm/disco/actions/workflows/ci.yaml)
+
 > "I Learn" — Duolingo-style language learning as a hybrid web/desktop app.
 
 Disco bundles language-learning tools in one offline-first app:
