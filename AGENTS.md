@@ -61,12 +61,13 @@ pnpm --filter @disco/landing tauri build
 - Shared repo conventions: Conventional Commits (commitlint), lint-staged +
   Prettier on commit, Renovate with pinned ranges.
 
-## CI / release
+## CI
 
-- `.github/workflows/ci.yaml` — App quality (typecheck/lint/jest/build with
-  `BASE_PATH=/disco`), Playwright e2e, `latest` GitHub release with
-  `disco-web.tar.gz`, and GitHub Pages deploy on `master`.
-- Desktop installers are not yet built by CI — `pnpm tauri build` locally.
+- `.github/workflows/ci.yaml` — `Landing - Build` (typecheck/lint/jest with
+  coverage thresholds, `next build` with `BASE_PATH=/disco`, Playwright e2e)
+  and `Landing - Deploy` to GitHub Pages on `master`.
+- No release job — desktop installers are not built by CI; `pnpm tauri build`
+  locally.
 
 ## Validation
 
