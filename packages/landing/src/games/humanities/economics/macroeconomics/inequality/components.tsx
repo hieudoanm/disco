@@ -32,12 +32,12 @@ export const LorenzChart: FC<{ points: LorenzPoint[] }> = ({ points }) => {
       <polyline
         points={poly}
         fill="none"
-        stroke="#22c55e"
+        stroke="#2563eb"
         strokeWidth={2}
         data-testid="lorenz-polyline"
       />
       {line.map(([x, y], index) => (
-        <circle key={index} cx={x} cy={y} r={3} fill="#22c55e" />
+        <circle key={index} cx={x} cy={y} r={3} fill="#2563eb" />
       ))}
     </svg>
   );
