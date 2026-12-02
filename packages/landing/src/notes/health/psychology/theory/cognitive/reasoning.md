@@ -4,45 +4,45 @@
   "Deductive rules, inductive risk, and the systematic errors that show up every
   time the same shortcuts get used."
 "parentLink":
-  "href": "/psychology/cognitive/"
+  "href": "/games/psychology/cognitive/"
   "label": "Cognitive Psychology"
 "links":
-  - "href": "/psychology/cognitive/reasoning/lights-out"
+  - "href": "/games/psychology/cognitive/reasoning/lights-out"
     "label": "Lights Out"
     "description":
       "Every press reverses a cell and its neighbours, so the board looks
       uncorrelated until the rule is modelled. Solving it is planning, not
       search."
-  - "href": "/psychology/cognitive/reasoning/towers"
+  - "href": "/games/psychology/cognitive/reasoning/towers"
     "label": "Towers of Hanoi"
     "description":
       "The smallest puzzle with a provably optimal solution. The gap between
       your move count and 2^n - 1 shows whether the recursion was seen or
       stumbled into."
-  - "href": "/psychology/cognitive/reasoning/maze"
+  - "href": "/games/psychology/cognitive/reasoning/maze"
     "label": "Maze"
     "description":
       "A generated perfect maze with a shortest-path solver. Breadth-first
       search visits cells in waves; tracing by hand is depth-first, and the cost
       shows."
-  - "href": "/psychology/cognitive/reasoning/game2048"
+  - "href": "/games/psychology/cognitive/reasoning/game2048"
     "label": "2048"
     "description":
       "Slide and merge equal tiles on a 4×4 grid. The greedy bot plays one move
       at a time, which is planning under uncertainty rather than search."
-  - "href": "/psychology/cognitive/reasoning/sliding-puzzle"
+  - "href": "/games/psychology/cognitive/reasoning/sliding-puzzle"
     "label": "Sliding Puzzle"
     "description":
       "Reassemble a scrambled image by sliding tiles into the gap. Every move
       trades position for progress, so the solution is found by searching the
       state space."
-  - "href": "/psychology/cognitive/reasoning/nikoli"
+  - "href": "/games/psychology/cognitive/reasoning/nikoli"
     "label": "Nikoli Puzzles"
     "description":
       "Seven classic Japanese grid puzzles — Sudoku, Nurikabe, Masyu, Shikaku,
       Fillomino, Norinori and Heyawake — each solved by propagating constraints
       rather than searching, which is deductive inference made visible."
-  - "href": "/psychology/cognitive/reasoning/tic-tac-toe"
+  - "href": "/games/psychology/cognitive/reasoning/tic-tac-toe"
     "label": "Tic-Tac-Toe"
     "description":
       "Six variants on the classic grid duel — Classic, Duck, Notakto, Reverse,

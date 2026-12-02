@@ -2,7 +2,7 @@
 "title": "Moral Hazard"
 "subtitle": "When insurance changes behavior—and someone else pays the price."
 "links":
-  - "href": "/economics/moral-hazard/insurance"
+  - "href": "/games/economics/moral-hazard/insurance"
     "label": "Hidden Effort"
     "description":
       "Insure your home, choose how hard to guard it, and watch full cover

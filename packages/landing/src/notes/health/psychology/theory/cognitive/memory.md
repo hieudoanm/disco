@@ -4,25 +4,25 @@
   "What gets in, what gets out, and why the act of recalling changes what was
   stored."
 "parentLink":
-  "href": "/psychology/cognitive/"
+  "href": "/games/psychology/cognitive/"
   "label": "Cognitive Psychology"
 "links":
-  - "href": "/psychology/cognitive/memory/memory-match"
+  - "href": "/games/psychology/cognitive/memory/memory-match"
     "label": "Memory Match"
     "description":
       "Pair emoji cards on a growing grid — associative search under a fixed
       number of flips."
-  - "href": "/psychology/cognitive/memory/n-back"
+  - "href": "/games/psychology/cognitive/memory/n-back"
     "label": "N-Back"
     "description":
       "Signal whether the current position repeats what appeared n steps ago —
       the updating half of working memory."
-  - "href": "/psychology/cognitive/memory/pi"
+  - "href": "/games/psychology/cognitive/memory/pi"
     "label": "Pi"
     "description":
       "Type the digits of π from memory — verbatim learning with no structure to
       chunk."
-  - "href": "/psychology/cognitive/memory/recall"
+  - "href": "/games/psychology/cognitive/memory/recall"
     "label": "Recall"
     "description":
       "Watch a number flash and type it back — digit span and the serial

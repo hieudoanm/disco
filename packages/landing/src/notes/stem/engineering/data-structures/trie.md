@@ -4,10 +4,10 @@
   "A tree of prefixes: lookup time depends on the key length, not on how many
   keys you store."
 "parentLink":
-  "href": "/engineering"
+  "href": "/games/engineering"
   "label": "Engineering"
 "links":
-  - "href": "/engineering/trie/interactive"
+  - "href": "/games/engineering/trie/interactive"
     "label": "Trie Builder"
     "description":
       "Insert words and watch shared prefixes collapse into a single path."

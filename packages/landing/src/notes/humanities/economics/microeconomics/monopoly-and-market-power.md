@@ -3,7 +3,7 @@
 "subtitle":
   "When one seller controls the market—and why that usually hurts consumers."
 "links":
-  - "href": "/economics/monopoly-and-market-power/pricing"
+  - "href": "/games/economics/monopoly-and-market-power/pricing"
     "label": "Monopoly Pricing Lab"
     "description":
       "Sole seller of a linear-demand good: pick output to maximize profit and

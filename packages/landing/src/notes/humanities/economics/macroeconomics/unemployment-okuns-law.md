@@ -3,7 +3,7 @@
 "subtitle":
   "Why people are out of work, and how joblessness moves with economic growth."
 "links":
-  - "href": "/economics/unemployment-okuns-law/lab"
+  - "href": "/games/economics/unemployment-okuns-law/lab"
     "label": "Okun's Law Lab"
     "description":
       "A hands-on lab: steer the unemployment rate with GDP growth and estimate

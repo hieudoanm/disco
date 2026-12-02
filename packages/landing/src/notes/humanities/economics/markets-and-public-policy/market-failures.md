@@ -4,7 +4,7 @@
   "The situations where free markets alone produce socially inefficient
   outcomes."
 "links":
-  - "href": "/economics/market-failures/policies"
+  - "href": "/games/economics/market-failures/policies"
     "label": "Market Failure Fixer"
     "description":
       "Match the right policy to each market failure, then set a Pigouvian tax

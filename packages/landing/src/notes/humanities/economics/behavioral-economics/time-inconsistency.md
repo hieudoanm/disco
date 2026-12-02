@@ -3,7 +3,7 @@
 "subtitle":
   "Why commitments made today so often fail tomorrow—and how to make them stick."
 "links":
-  - "href": "/economics/time-inconsistency/savings"
+  - "href": "/games/economics/time-inconsistency/savings"
     "label": "Commitment Device"
     "description":
       "Save across 12 days and feel present bias steal your own plans."

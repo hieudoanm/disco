@@ -3,7 +3,7 @@
 "subtitle":
   "The state where no one regrets their choice—given what everyone else did."
 "links":
-  - "href": "/economics/nash-equilibrium/solve"
+  - "href": "/games/economics/nash-equilibrium/solve"
     "label": "Nash Equilibrium Solver"
     "description":
       "Best-respond to an AI opponent across three classic games and learn to

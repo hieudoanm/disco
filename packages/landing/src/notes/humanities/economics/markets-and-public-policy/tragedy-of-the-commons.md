@@ -3,7 +3,7 @@
 "subtitle":
   "Why shared resources get overused—and how communities protect them."
 "links":
-  - "href": "/economics/tragedy-of-the-commons/harvest"
+  - "href": "/games/economics/tragedy-of-the-commons/harvest"
     "label": "Commons Harvest"
     "description":
       "Graze one shared resource against four villagers and try to avoid

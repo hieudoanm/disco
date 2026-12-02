@@ -4,7 +4,7 @@
   "Mapping the brain by the blood it spends — high spatial resolution bought
   with poor temporal resolution and an indirect signal."
 "parentLink":
-  "href": "/neuroscience"
+  "href": "/games/neuroscience"
   "label": "Neuroscience"
 "references":
   - "href": "https://doi.org/10.1073/pnas.87.24.9868"

@@ -9,7 +9,7 @@ import {
   PiTable,
 } from 'react-icons/pi';
 
-const BASE = '/psychology/cognitive/reasoning/nikoli';
+const BASE = '/games/psychology/cognitive/reasoning/nikoli';
 
 export const NIKOLI_GAMES: GameItem[] = [
   {

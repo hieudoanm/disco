@@ -4,7 +4,7 @@
   "How the mechanics of trading—not just fundamentals—shape prices and
   liquidity."
 "links":
-  - "href": "/economics/market-microstructure/order-book"
+  - "href": "/games/economics/market-microstructure/order-book"
     "label": "Order Book"
     "description":
       "Trade the spread: cross it with market orders or earn it back with

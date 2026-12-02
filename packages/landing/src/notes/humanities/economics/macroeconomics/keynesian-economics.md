@@ -4,7 +4,7 @@
   "Why economies can get stuck in recessions—and what governments can do about
   it."
 "links":
-  - "href": "/economics/keynesian-economics/cross"
+  - "href": "/games/economics/keynesian-economics/cross"
     "label": "Keynesian Cross"
     "description":
       "Set MPC and autonomous spending to find equilibrium output, then close an

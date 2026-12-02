@@ -39,7 +39,7 @@ past two weeks. Presented in 3 steps of 7.
 ## Routes
 
 ```tsx
-// src/app/(games)/psychology/depression/beck-depression-inventory/page.tsx — scale tool page
+// src/app/games/psychology/depression/beck-depression-inventory/page.tsx — scale tool page
 ```
 
 ## Conventions

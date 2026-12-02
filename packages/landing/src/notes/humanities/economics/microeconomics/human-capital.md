@@ -4,7 +4,7 @@
   "Investing in people—education, skills, and health—as a driver of productivity
   and growth."
 "links":
-  - "href": "/economics/human-capital/decision"
+  - "href": "/games/economics/human-capital/decision"
     "label": "Human Capital Decision"
     "description":
       "Interactive simulator: choose years of schooling and weigh discounted

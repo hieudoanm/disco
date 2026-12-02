@@ -4,7 +4,7 @@
   "How firms turn inputs into output—and how the shape of costs drives their
   supply decisions."
 "links":
-  - "href": "/economics/production-and-costs/lab"
+  - "href": "/games/economics/production-and-costs/lab"
     "label": "Production & Cost Curves"
     "description":
       "Interactive lab: drag sliders to see Q, MP, AP, TC, MC, ATC and AVC, then

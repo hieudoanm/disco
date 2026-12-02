@@ -2,7 +2,7 @@
 "title": "Bayesian Updating"
 "subtitle": "How rational agents revise beliefs when they observe new evidence."
 "links":
-  - "href": "/economics/bayesian-updating/monty-hall"
+  - "href": "/games/economics/bayesian-updating/monty-hall"
     "label": "Monty Hall Explorer"
     "description":
       "Test switching vs staying across repeated trials and watch a 2/3 vs 1/3

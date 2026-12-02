@@ -2,7 +2,7 @@
 "title": "Auction Theory"
 "subtitle": "How the rules of bidding shape who wins—and how much they pay."
 "links":
-  - "href": "/economics/auction-theory/auction"
+  - "href": "/games/economics/auction-theory/auction"
     "label": "Auction Simulator"
     "description":
       "Bid against three AI bidders across four auction formats and discover

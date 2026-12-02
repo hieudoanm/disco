@@ -4,7 +4,7 @@
   "Does lower unemployment always mean higher inflation? The famous tradeoff—and
   why it breaks."
 "links":
-  - "href": "/economics/phillips-curve/tradeoff"
+  - "href": "/games/economics/phillips-curve/tradeoff"
     "label": "Phillips Curve Lab"
     "description":
       "Navigate short-run tradeoffs, anchor expectations, and see the economy

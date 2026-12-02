@@ -35,7 +35,7 @@ Digital implementation of the **Generalized Anxiety Disorder 7-item scale**
 ## Routes
 
 ```tsx
-// src/app/(games)/psychology/anxiety/generalized-anxiety-disorder/page.tsx — scale tool page
+// src/app/games/psychology/anxiety/generalized-anxiety-disorder/page.tsx — scale tool page
 ```
 
 ## Conventions

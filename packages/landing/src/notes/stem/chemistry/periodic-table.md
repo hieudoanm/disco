@@ -5,10 +5,10 @@
   elements by electron configuration and their chemical behaviour stops being a
   list."
 "parentLink":
-  "href": "/chemistry/"
+  "href": "/games/chemistry/"
   "label": "Chemistry"
 "links":
-  - "href": "/chemistry/periodic-table/interactive"
+  - "href": "/games/chemistry/periodic-table/interactive"
     "label": "Interactive Table"
     "description":
       "Click any category to isolate it across all 118 cells — the quickest way

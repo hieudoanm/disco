@@ -3,7 +3,7 @@
 "subtitle":
   "How wealth and income are distributed—and why the gap keeps widening."
 "links":
-  - "href": "/economics/economic-inequality/lorenz"
+  - "href": "/games/economics/economic-inequality/lorenz"
     "label": "Inequality Explorer"
     "description":
       "Tax a ten-person economy and watch the Lorenz curve bend — hit the target

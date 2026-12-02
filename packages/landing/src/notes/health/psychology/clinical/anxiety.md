@@ -4,10 +4,10 @@
   "Fear that outlives its trigger — how anxiety disorders are defined, measured
   and treated, and where screening stops and diagnosis begins."
 "parentLink":
-  "href": "/psychology/"
+  "href": "/games/psychology/"
   "label": "Psychology"
 "links":
-  - "href": "/psychology/anxiety/generalized-anxiety-disorder/"
+  - "href": "/games/psychology/anxiety/generalized-anxiety-disorder/"
     "label": "Generalized Anxiety Disorder (GAD-7)"
     "description": "Seven items screening generalised anxiety over two weeks"
 "references":

@@ -4,7 +4,7 @@
   "The haemodynamic middle ground — millisecond sampling of a vascular signal
   through the skull, portable and affordable, with real but bounded limits."
 "parentLink":
-  "href": "/neuroscience"
+  "href": "/games/neuroscience"
   "label": "Neuroscience"
 "references":
   - "href": "https://doi.org/10.1038/nn.3474"

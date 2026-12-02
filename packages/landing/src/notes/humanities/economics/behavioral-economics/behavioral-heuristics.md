@@ -3,7 +3,7 @@
 "subtitle":
   "The mental shortcuts that usually work—but sometimes lead us badly astray."
 "links":
-  - "href": "/economics/behavioral-heuristics/lab"
+  - "href": "/games/economics/behavioral-heuristics/lab"
     "label": "Heuristics Lab"
     "description":
       "Answer estimation puzzles with and without an anchor and watch anchoring,

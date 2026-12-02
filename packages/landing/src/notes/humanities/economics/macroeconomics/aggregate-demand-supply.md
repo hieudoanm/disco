@@ -4,7 +4,7 @@
   "The economy-wide version of supply and demand—explaining output, prices, and
   recessions."
 "links":
-  - "href": "/economics/aggregate-demand-supply/shocks"
+  - "href": "/games/economics/aggregate-demand-supply/shocks"
     "label": "AD-AS Shocks Lab"
     "description":
       "Hit the economy with demand shocks and watch the short-run gap and

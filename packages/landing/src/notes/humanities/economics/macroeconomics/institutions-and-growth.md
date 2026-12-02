@@ -4,7 +4,7 @@
   "Why the rules of a society—its institutions—decide whether nations prosper or
   stagnate."
 "links":
-  - "href": "/economics/institutions-and-growth/lab"
+  - "href": "/games/economics/institutions-and-growth/lab"
     "label": "Institutions Game"
     "description":
       "Set property rights, contracts, and stability to drive ten years of GDP

@@ -4,7 +4,7 @@
   "Why playing the same game over and over unlocks cooperation that a single
   round never could."
 "links":
-  - "href": "/economics/repeated-games/tournament"
+  - "href": "/games/economics/repeated-games/tournament"
     "label": "Repeated Dilemma"
     "description":
       "Play 10 rounds of the iterated prisoner's dilemma against classic AI

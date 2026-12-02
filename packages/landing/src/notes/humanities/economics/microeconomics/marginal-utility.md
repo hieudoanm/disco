@@ -4,7 +4,7 @@
   "Why the first slice of pizza is better than the fifth—and what that means for
   value."
 "links":
-  - "href": "/economics/marginal-utility/lab"
+  - "href": "/games/economics/marginal-utility/lab"
     "label": "Marginal Utility Lab"
     "description":
       "Allocate a budget between apples and cookies and find the

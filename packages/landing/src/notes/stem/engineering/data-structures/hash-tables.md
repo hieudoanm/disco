@@ -2,10 +2,10 @@
 "title": "Hash Table"
 "subtitle": "Turning a key into an array index, so lookup stops being a search."
 "parentLink":
-  "href": "/engineering"
+  "href": "/games/engineering"
   "label": "Engineering"
 "links":
-  - "href": "/engineering/hash-tables/interactive"
+  - "href": "/games/engineering/hash-tables/interactive"
     "label": "Hash Table Playground"
     "description":
       "Insert keys and watch the hash function scatter them across buckets."

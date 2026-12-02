@@ -4,7 +4,7 @@
   "When hidden information before a deal leads markets to attract exactly the
   wrong participants."
 "links":
-  - "href": "/economics/adverse-selection/lemons"
+  - "href": "/games/economics/adverse-selection/lemons"
     "label": "The Market for Lemons"
     "description":
       "Post one price for a used car and watch good cars refuse to sell at

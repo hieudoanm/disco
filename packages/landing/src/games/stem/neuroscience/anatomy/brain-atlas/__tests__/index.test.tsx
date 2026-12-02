@@ -57,7 +57,7 @@ describe('BrainAtlasExplorer', () => {
     fireEvent.click(screen.getByRole('button', { name: /Hippocampus/ }));
     expect(
       screen.getByRole('link', { name: /Read the Hippocampus reference/ })
-    ).toHaveAttribute('href', '/neuroscience/brain-atlas/limbic-structures');
+    ).toHaveAttribute('href', '/games/neuroscience/brain-atlas/limbic-structures');
   });
 
   it('links a division to its own page', () => {
@@ -65,7 +65,7 @@ describe('BrainAtlasExplorer', () => {
     fireEvent.click(screen.getByRole('button', { name: /Cerebral Cortex/ }));
     expect(
       screen.getByRole('link', { name: /Read the Cerebral Cortex reference/ })
-    ).toHaveAttribute('href', '/neuroscience/brain-atlas/cerebral-cortex');
+    ).toHaveAttribute('href', '/games/neuroscience/brain-atlas/cerebral-cortex');
   });
 
   it('surfaces the cross-link a structure carries', () => {

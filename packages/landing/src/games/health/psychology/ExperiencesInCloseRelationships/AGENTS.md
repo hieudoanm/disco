@@ -40,7 +40,7 @@ disagree … 7 = strongly agree), presented in 3 steps of 12.
 ## Routes
 
 ```tsx
-// src/app/(games)/psychology/experiences-in-close-relationships/page.tsx — scale tool page
+// src/app/games/psychology/experiences-in-close-relationships/page.tsx — scale tool page
 ```
 
 ## Conventions

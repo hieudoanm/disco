@@ -4,7 +4,7 @@
   "What happens when we treat politicians, bureaucrats, and voters as
   self-interested—just like everyone else."
 "links":
-  - "href": "/economics/public-choice/voting"
+  - "href": "/games/economics/public-choice/voting"
     "label": "Voting Power Lab"
     "description":
       "Simulate median-voter convergence, the voting paradox with agenda

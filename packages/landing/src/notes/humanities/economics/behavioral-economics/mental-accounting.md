@@ -4,7 +4,7 @@
   "Why people treat money differently depending on where it comes from—and where
   it’s going."
 "links":
-  - "href": "/economics/mental-accounting/scenarios"
+  - "href": "/games/economics/mental-accounting/scenarios"
     "label": "Mental Accounting Game"
     "description":
       "Wrestle with six Thaler-style vignettes — then split a $1,000 windfall

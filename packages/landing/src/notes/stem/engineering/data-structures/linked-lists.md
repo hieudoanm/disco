@@ -3,10 +3,10 @@
 "subtitle":
   "Nodes joined by pointers: O(1) splicing, no shifting, and no random access."
 "parentLink":
-  "href": "/engineering"
+  "href": "/games/engineering"
   "label": "Engineering"
 "links":
-  - "href": "/engineering/linked-lists/interactive"
+  - "href": "/games/engineering/linked-lists/interactive"
     "label": "Linked List Playground"
     "description":
       "Append nodes and search the list, watching each node visited in turn."

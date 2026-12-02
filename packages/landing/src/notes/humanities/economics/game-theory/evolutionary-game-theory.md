@@ -4,7 +4,7 @@
   "When strategies spread not by rationality, but by who reproduces—the biology
   of games."
 "links":
-  - "href": "/economics/evolutionary-game-theory/replicator"
+  - "href": "/games/economics/evolutionary-game-theory/replicator"
     "label": "Replicator Dynamics Lab"
     "description":
       "Tune payoffs and step generations to watch hawk–dove population shares

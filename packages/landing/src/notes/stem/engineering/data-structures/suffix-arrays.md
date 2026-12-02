@@ -3,10 +3,10 @@
 "subtitle":
   "Sorting every suffix to answer substring questions in logarithmic time."
 "parentLink":
-  "href": "/engineering"
+  "href": "/games/engineering"
   "label": "Engineering"
 "links":
-  - "href": "/engineering/suffix-arrays/interactive"
+  - "href": "/games/engineering/suffix-arrays/interactive"
     "label": "Suffix Array Builder"
     "description":
       "Build the suffix array by doubling and watch the ranks settle."

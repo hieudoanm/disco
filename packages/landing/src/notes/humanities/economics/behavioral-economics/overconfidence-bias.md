@@ -4,7 +4,7 @@
   "People systematically overestimate their abilities, forecasts, and control
   over outcomes."
 "links":
-  - "href": "/economics/overconfidence-bias/calibration"
+  - "href": "/games/economics/overconfidence-bias/calibration"
     "label": "Calibration Challenge"
     "description":
       "Test how calibrated your confidence is across factual questions, a market

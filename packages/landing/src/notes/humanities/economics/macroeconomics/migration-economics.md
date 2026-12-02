@@ -4,7 +4,7 @@
   "Why people move, what they gain, and how migration reshapes sending and
   receiving economies."
 "links":
-  - "href": "/economics/migration-economics/moves"
+  - "href": "/games/economics/migration-economics/moves"
     "label": "Migration Decision Lab"
     "description":
       "Choose to stay or move, price the move as an NPV over a 10-year horizon,

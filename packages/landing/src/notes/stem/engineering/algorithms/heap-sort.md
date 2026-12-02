@@ -4,10 +4,10 @@
   "A guaranteed n log n bound with no auxiliary memory, achieved by treating the
   array as a heap."
 "parentLink":
-  "href": "/engineering"
+  "href": "/games/engineering"
   "label": "Engineering"
 "links":
-  - "href": "/engineering/heap-sort/interactive"
+  - "href": "/games/engineering/heap-sort/interactive"
     "label": "Heapsort Visualiser"
     "description":
       "Step through heapify and the repeated root-to-end swaps of heapsort."

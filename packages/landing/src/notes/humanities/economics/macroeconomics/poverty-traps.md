@@ -4,7 +4,7 @@
   "Why the poor can stay poor: self-reinforcing cycles that block escape from
   destitution."
 "links":
-  - "href": "/economics/poverty-traps/escape"
+  - "href": "/games/economics/poverty-traps/escape"
     "label": "Poverty Trap Escape"
     "description":
       "Simulate the S-shaped savings dynamic and design the minimum one-off

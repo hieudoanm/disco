@@ -2,10 +2,10 @@
 "title": "Leaky Competing Accumulator (LCA)"
 "subtitle": ""
 "parentLink":
-  "href": "/neuroscience"
+  "href": "/games/neuroscience"
   "label": "Neuroscience"
 "links":
-  - "href": "/neuroscience/leaky-competing-accumulator/interactive"
+  - "href": "/games/neuroscience/leaky-competing-accumulator/interactive"
     "label": "LCA Simulator"
     "description":
       "Experiment with leak and inhibition parameters in a noisy accumulator

@@ -3,7 +3,7 @@
 "subtitle":
   "People care about fairness and others’ outcomes—not just their own payoff."
 "links":
-  - "href": "/economics/social-preferences/dictator"
+  - "href": "/games/economics/social-preferences/dictator"
     "label": "Dictator Game"
     "description":
       "Decide how much of your endowment to give when nobody can punish you."

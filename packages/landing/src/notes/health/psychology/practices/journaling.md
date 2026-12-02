@@ -3,16 +3,16 @@
 "subtitle":
   "Writing as a thinking tool — what changes when experience is put on paper."
 "parentLink":
-  "href": "/psychology/"
+  "href": "/games/psychology/"
   "label": "Psychology"
 "links":
-  - "href": "/psychology/depression/patient-health-questionnaire/"
+  - "href": "/games/psychology/depression/patient-health-questionnaire/"
     "label": "Patient Health Questionnaire (PHQ-9)"
     "description": "Structured symptom tracking over two weeks"
-  - "href": "/psychology/depression/beck-depression-inventory/"
+  - "href": "/games/psychology/depression/beck-depression-inventory/"
     "label": "Beck Depression Inventory (BDI-II)"
     "description": "Mood, sleep and energy across three weeks"
-  - "href": "/psychology/satisfaction-with-life/"
+  - "href": "/games/psychology/satisfaction-with-life/"
     "label": "Satisfaction With Life Scale"
     "description": "A five-item snapshot to revisit periodically"
 ---

@@ -4,17 +4,17 @@
   "How the eye resolves detail, what visual acuity means, and how the three
   charts measure it."
 "links":
-  - "href": "/ophthalmology/vision/snellen"
+  - "href": "/games/ophthalmology/vision/snellen"
     "label": "Snellen Chart"
     "description":
       "Classic letter chart from 20/200 to 20/10 — quick screening with
       irregular size steps."
-  - "href": "/ophthalmology/vision/logmar"
+  - "href": "/games/ophthalmology/vision/logmar"
     "label": "LogMAR Chart"
     "description":
       "Five letters per line with logarithmic spacing and per-letter scoring for
       precise tracking."
-  - "href": "/ophthalmology/vision/tumbling-e"
+  - "href": "/games/ophthalmology/vision/tumbling-e"
     "label": "Tumbling E Chart"
     "description":
       "Direction-based E optotypes for non-readers — no letter recognition

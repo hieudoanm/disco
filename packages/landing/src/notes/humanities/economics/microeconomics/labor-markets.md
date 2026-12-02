@@ -4,7 +4,7 @@
   "How wages, jobs, and hours are set—and what forcing up the wage floor really
   does."
 "links":
-  - "href": "/economics/labor-markets/wage"
+  - "href": "/games/economics/labor-markets/wage"
     "label": "Labor Market Lab"
     "description":
       "Set demand and supply curves, then push the minimum wage above

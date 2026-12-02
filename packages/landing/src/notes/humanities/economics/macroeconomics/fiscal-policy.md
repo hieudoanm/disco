@@ -2,7 +2,7 @@
 "title": "Fiscal Policy"
 "subtitle": "How government spending and taxation steer the economy."
 "links":
-  - "href": "/economics/fiscal-policy/stimulus"
+  - "href": "/games/economics/fiscal-policy/stimulus"
     "label": "Fiscal Multiplier Lab"
     "description":
       "Set government spending and tax cuts to close output gaps while keeping

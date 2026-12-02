@@ -4,10 +4,10 @@
   "Two operations, near-constant time, and the amortised bound that is almost
   O(1)."
 "parentLink":
-  "href": "/engineering"
+  "href": "/games/engineering"
   "label": "Engineering"
 "links":
-  - "href": "/engineering/disjoint-set/interactive"
+  - "href": "/games/engineering/disjoint-set/interactive"
     "label": "Union-Find Playground"
     "description":
       "Merge elements and watch the components and their roots change."

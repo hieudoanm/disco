@@ -4,10 +4,10 @@
   "Overlapping blocks of lowbit length: point update and prefix sum, both in log
   n, in one array."
 "parentLink":
-  "href": "/engineering"
+  "href": "/games/engineering"
   "label": "Engineering"
 "links":
-  - "href": "/engineering/fenwick-trees/interactive"
+  - "href": "/games/engineering/fenwick-trees/interactive"
     "label": "Fenwick Tree Explorer"
     "description": "Query a prefix and watch the lowbit walk visit each block."
 "references":

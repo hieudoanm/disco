@@ -4,7 +4,7 @@
   "How rational consumers choose between goods to get the most satisfaction from
   a limited budget."
 "links":
-  - "href": "/economics/consumer-theory/utility"
+  - "href": "/games/economics/consumer-theory/utility"
     "label": "Budget Line Lab"
     "description":
       "Move a point along the budget line to maximize utility for Cobb-Douglas,

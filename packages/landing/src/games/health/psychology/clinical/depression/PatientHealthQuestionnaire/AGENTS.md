@@ -37,7 +37,7 @@ et al., 2001). 9 items, 0–3 frequency over the past two weeks (0 = not at all,
 ## Routes
 
 ```tsx
-// src/app/(games)/psychology/depression/patient-health-questionnaire/page.tsx — scale tool page
+// src/app/games/psychology/depression/patient-health-questionnaire/page.tsx — scale tool page
 ```
 
 ## Conventions

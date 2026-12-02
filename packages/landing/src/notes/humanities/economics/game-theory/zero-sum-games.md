@@ -2,7 +2,7 @@
 "title": "Zero-Sum Games"
 "subtitle": "Games where one player's gain is exactly another's loss."
 "links":
-  - "href": "/economics/zero-sum-games/rps"
+  - "href": "/games/economics/zero-sum-games/rps"
     "label": "Play RPS"
     "description":
       "Learn minimax and the value of zero-sum games on the classic playground."

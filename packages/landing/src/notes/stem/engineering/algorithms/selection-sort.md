@@ -3,10 +3,10 @@
 "subtitle":
   "The quadratic sort with the most predictable cost — and no early exit."
 "parentLink":
-  "href": "/engineering"
+  "href": "/games/engineering"
   "label": "Engineering"
 "links":
-  - "href": "/engineering/selection-sort/interactive"
+  - "href": "/games/engineering/selection-sort/interactive"
     "label": "Selection Sort Visualiser"
     "description":
       "Step through each pass and watch the minimum swap into the front of the

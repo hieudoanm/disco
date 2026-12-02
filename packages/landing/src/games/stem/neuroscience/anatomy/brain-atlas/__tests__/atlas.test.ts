@@ -187,20 +187,20 @@ describe('validateAtlas', () => {
   it('reports a division route pointing at no region', () => {
     const problems = validateAtlas(
       [root],
-      [{ id: 'ghost', route: '/neuroscience/brain-atlas/ghost' }]
+      [{ id: 'ghost', route: '/games/neuroscience/brain-atlas/ghost' }]
     );
     expect(problems).toContain(
-      'division route /neuroscience/brain-atlas/ghost points at unknown region ghost'
+      'division route /games/neuroscience/brain-atlas/ghost points at unknown region ghost'
     );
   });
 
   it('reports a division route outside the atlas', () => {
     const problems = validateAtlas(
       [root],
-      [{ id: 'cerebrum', route: '/psychology/biology' }]
+      [{ id: 'cerebrum', route: '/games/psychology/biology' }]
     );
     expect(problems).toContain(
-      'division route is outside the atlas: /psychology/biology'
+      'division route is outside the atlas: /games/psychology/biology'
     );
   });
 });
@@ -208,13 +208,13 @@ describe('validateAtlas', () => {
 describe('pageFor', () => {
   it('returns a division its own page', () => {
     expect(pageFor(regionById('cerebellum'))?.route).toBe(
-      '/neuroscience/brain-atlas/cerebellum'
+      '/games/neuroscience/brain-atlas/cerebellum'
     );
   });
 
   it('returns the containing division page for a child structure', () => {
     expect(pageFor(regionById('hippocampus'))?.route).toBe(
-      '/neuroscience/brain-atlas/limbic-structures'
+      '/games/neuroscience/brain-atlas/limbic-structures'
     );
   });
 

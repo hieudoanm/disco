@@ -2,7 +2,7 @@
 "title": "Supply & Demand"
 "subtitle": "The two forces that set almost every price in a market economy."
 "links":
-  - "href": "/economics/supply-and-demand/price-lab"
+  - "href": "/games/economics/supply-and-demand/price-lab"
     "label": "Price Lab"
     "description":
       "Drag the curves and see equilibrium, shortages, surpluses and elasticity

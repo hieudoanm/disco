@@ -4,7 +4,7 @@
   "How two parties divide a surplus—and how the rules of negotiation decide the
   split."
 "links":
-  - "href": "/economics/bargaining-theory/ultimatum"
+  - "href": "/games/economics/bargaining-theory/ultimatum"
     "label": "Ultimatum Split"
     "description":
       "Propose a split of $100 and learn how much you must offer to be accepted."

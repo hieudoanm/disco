@@ -8,7 +8,7 @@ const ITEMS = [
     name: 'Languages',
     description: 'Vocabulary decks',
     icon: PiCards,
-    href: '/languages/',
+    href: '/games/languages/',
   },
 ];
 
@@ -41,7 +41,7 @@ describe('GamesTemplate', () => {
           {
             ...ITEMS[0],
             name: 'Chemistry',
-            href: '/chemistry/',
+            href: '/games/chemistry/',
             group: 'STEM',
           },
         ]}
@@ -77,7 +77,7 @@ describe('GamesTemplate', () => {
           {
             ...ITEMS[0],
             name: 'Chemistry',
-            href: '/chemistry/',
+            href: '/games/chemistry/',
             group: 'STEM',
           },
         ]}

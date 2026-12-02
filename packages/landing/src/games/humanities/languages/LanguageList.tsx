@@ -66,7 +66,7 @@ export const LanguagesList: FC = () => {
             <li key={language}>
               <div className="card bg-base-100 border-base-300 hover:border-primary flex h-full flex-col items-center gap-2 border px-4 py-5 text-center transition-colors">
                 <Link
-                  href={`/languages/${language}/`}
+                  href={`/games/languages/${language}/`}
                   data-testid={`language-${language}`}
                   className="flex flex-col items-center gap-2">
                   <span className="bg-base-200 flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-2xl">
@@ -76,7 +76,7 @@ export const LanguagesList: FC = () => {
                 </Link>
                 <button
                   className="btn btn-primary btn-sm"
-                  onClick={() => router.push(`/languages/${language}/`)}>
+                  onClick={() => router.push(`/games/languages/${language}/`)}>
                   Learn
                 </button>
               </div>

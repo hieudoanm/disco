@@ -4,8 +4,8 @@ import type { TheoryLink } from '@/components/templates/TheoryTemplate';
 import { childrenOf, regionById } from './atlas';
 import { RegionBody, toSection } from './region-body';
 
-export const ATLAS_HOME = '/neuroscience/brain-atlas/';
-export const ATLAS_EXPLORER = '/neuroscience/brain-atlas/interactive';
+export const ATLAS_HOME = '/games/neuroscience/brain-atlas/';
+export const ATLAS_EXPLORER = '/games/neuroscience/brain-atlas/interactive';
 
 const EXPLORER_LINK: TheoryLink = {
   href: ATLAS_EXPLORER,

@@ -4,10 +4,10 @@
   "Last in, first out: the discipline behind recursion, undo, and expression
   evaluation."
 "parentLink":
-  "href": "/engineering"
+  "href": "/games/engineering"
   "label": "Engineering"
 "links":
-  - "href": "/engineering/stacks/interactive"
+  - "href": "/games/engineering/stacks/interactive"
     "label": "Stack Playground"
     "description": "Push and pop values and watch the top of the stack move."
 "references":

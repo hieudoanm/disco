@@ -4,7 +4,7 @@
   "Solving sequential games by reasoning from the last move backward to the
   first."
 "links":
-  - "href": "/economics/backward-induction/rollback"
+  - "href": "/games/economics/backward-induction/rollback"
     "label": "Rollback: Entry Game"
     "description":
       "Move first in a market-entry game while your rival plays perfectly, and

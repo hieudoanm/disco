@@ -2,10 +2,10 @@
 "title": "Attentional Drift Diffusion Model (aDDM)"
 "subtitle": ""
 "parentLink":
-  "href": "/neuroscience"
+  "href": "/games/neuroscience"
   "label": "Neuroscience"
 "links":
-  - "href": "/neuroscience/attentional-drift-diffusion-model/interactive"
+  - "href": "/games/neuroscience/attentional-drift-diffusion-model/interactive"
     "label": "aDDM Simulator"
     "description":
       "Simulate fixations and see how alternating visual attention dynamically

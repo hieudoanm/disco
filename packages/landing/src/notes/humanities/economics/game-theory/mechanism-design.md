@@ -4,7 +4,7 @@
   "Designing the rules of the game so self-interested players produce good
   outcomes."
 "links":
-  - "href": "/economics/mechanism-design/reveal"
+  - "href": "/games/economics/mechanism-design/reveal"
     "label": "Revelation Game"
     "description":
       "Report what a public project is worth to you and see why the pivot

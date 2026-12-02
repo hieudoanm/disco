@@ -45,7 +45,7 @@ steps: Agreement (1–15), Interaction (16–24), Frequency (25–30), Happiness
 ## Routes
 
 ```tsx
-// src/app/(games)/psychology/dyadic-adjustment-scale/page.tsx — scale tool page
+// src/app/games/psychology/dyadic-adjustment-scale/page.tsx — scale tool page
 ```
 
 ## Conventions

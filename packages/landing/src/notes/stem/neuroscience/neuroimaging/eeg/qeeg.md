@@ -4,7 +4,7 @@
   "Turning scalp waveforms into frequency-domain measures of oscillatory
   coupling — powerful when handled carefully, fragile when it is not."
 "parentLink":
-  "href": "/neuroscience"
+  "href": "/games/neuroscience"
   "label": "Neuroscience"
 "references":
   - "href": "https://doi.org/10.1038/nrn3241"

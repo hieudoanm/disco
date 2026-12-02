@@ -46,7 +46,7 @@ Digital implementation of the **Relationship Closeness Inventory — Revised**
 ## Routes
 
 ```tsx
-// src/app/(games)/psychology/relationship-closeness-inventory/page.tsx — scale tool page
+// src/app/games/psychology/relationship-closeness-inventory/page.tsx — scale tool page
 ```
 
 ## Conventions

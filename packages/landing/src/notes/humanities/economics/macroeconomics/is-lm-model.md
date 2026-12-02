@@ -4,7 +4,7 @@
   "A classic framework for how goods markets and money markets interact to set
   output and rates."
 "links":
-  - "href": "/economics/is-lm-model/equilibrium"
+  - "href": "/games/economics/is-lm-model/equilibrium"
     "label": "IS-LM Explorer"
     "description":
       "Move the IS and LM curves with fiscal and monetary policy to find

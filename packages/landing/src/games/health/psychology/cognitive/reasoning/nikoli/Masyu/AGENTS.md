@@ -45,8 +45,8 @@ and continue straight on both adjacent sides.
 ## Routes
 
 ```tsx
-// src/app/(games)/(health)/psychology/(theory)/cognitive/reasoning/nikoli/page.tsx       — category hub listing
-// src/app/(games)/(health)/psychology/(theory)/cognitive/reasoning/nikoli/masyu/page.tsx — game page
+// src/app/games/(health)/psychology/(theory)/cognitive/reasoning/nikoli/page.tsx       — category hub listing
+// src/app/games/(health)/psychology/(theory)/cognitive/reasoning/nikoli/masyu/page.tsx — game page
 ```
 
 ## Registration

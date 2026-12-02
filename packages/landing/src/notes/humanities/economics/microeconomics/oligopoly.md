@@ -4,7 +4,7 @@
   "A few big firms, each watching the others—markets where strategy decides
   everything."
 "links":
-  - "href": "/economics/oligopoly/cournot"
+  - "href": "/games/economics/oligopoly/cournot"
     "label": "Cournot Competition"
     "description":
       "Pick your output against a rival firm and feel the pull of the Cournot

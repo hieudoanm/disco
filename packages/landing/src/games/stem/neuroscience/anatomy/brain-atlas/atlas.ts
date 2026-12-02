@@ -24,20 +24,20 @@ export interface DivisionRoute {
  * more anatomy than it can present clearly.
  */
 export const DIVISION_ROUTES: DivisionRoute[] = [
-  { id: 'cerebral-cortex', route: '/neuroscience/brain-atlas/cerebral-cortex' },
-  { id: 'white-matter', route: '/neuroscience/brain-atlas/white-matter' },
-  { id: 'basal-ganglia', route: '/neuroscience/brain-atlas/basal-ganglia' },
+  { id: 'cerebral-cortex', route: '/games/neuroscience/brain-atlas/cerebral-cortex' },
+  { id: 'white-matter', route: '/games/neuroscience/brain-atlas/white-matter' },
+  { id: 'basal-ganglia', route: '/games/neuroscience/brain-atlas/basal-ganglia' },
   {
     id: 'limbic-structures',
-    route: '/neuroscience/brain-atlas/limbic-structures',
+    route: '/games/neuroscience/brain-atlas/limbic-structures',
   },
   {
     id: 'corpus-callosum',
-    route: '/neuroscience/brain-atlas/corpus-callosum',
+    route: '/games/neuroscience/brain-atlas/corpus-callosum',
   },
-  { id: 'diencephalon', route: '/neuroscience/brain-atlas/diencephalon' },
-  { id: 'cerebellum', route: '/neuroscience/brain-atlas/cerebellum' },
-  { id: 'brainstem', route: '/neuroscience/brain-atlas/brainstem' },
+  { id: 'diencephalon', route: '/games/neuroscience/brain-atlas/diencephalon' },
+  { id: 'cerebellum', route: '/games/neuroscience/brain-atlas/cerebellum' },
+  { id: 'brainstem', route: '/games/neuroscience/brain-atlas/brainstem' },
 ];
 
 export const regionById = (id: string): BrainRegion | undefined =>
@@ -140,7 +140,7 @@ const routeFaults = (
     if (!byId.has(id)) {
       problems.push(`division route ${route} points at unknown region ${id}`);
     }
-    if (!route.startsWith('/neuroscience/brain-atlas/')) {
+    if (!route.startsWith('/games/neuroscience/brain-atlas/')) {
       problems.push(`division route is outside the atlas: ${route}`);
     }
     return problems;

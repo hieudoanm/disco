@@ -2,10 +2,10 @@
 "title": "Hierarchical Drift Diffusion Model (HDDM)"
 "subtitle": ""
 "parentLink":
-  "href": "/neuroscience"
+  "href": "/games/neuroscience"
   "label": "Neuroscience"
 "links":
-  - "href": "/neuroscience/hierarchical-drift-diffusion-model/interactive"
+  - "href": "/games/neuroscience/hierarchical-drift-diffusion-model/interactive"
     "label": "HDDM Simulator"
     "description":
       "Simulate a group of 50 subjects. Adjust the population variance to see

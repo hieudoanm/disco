@@ -6,11 +6,7 @@ import { FiMenu, FiMoon, FiSun } from 'react-icons/fi';
 
 import { PUBLIC_BASE } from '@/lib/publicPaths';
 
-const NAV_LINKS = [
-  { href: '/about', label: 'About' },
-  { href: '/downloads', label: 'Downloads' },
-  { href: '/version', label: 'Version' },
-] as const;
+const NAV_LINKS = [{ href: '/games', label: 'Games' }] as const;
 
 const APP_NAME: string = 'Disco';
 const THEME_KEY: string = 'disco-theme';

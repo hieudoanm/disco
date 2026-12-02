@@ -2,13 +2,13 @@
 "title": "Prisoner's Dilemma"
 "subtitle": "A classic game theory model of cooperation and conflict."
 "links":
-  - "href": "/economics/prisoners-dilemma/versus"
+  - "href": "/games/economics/prisoners-dilemma/versus"
     "label": "Versus"
     "description": "Play head-to-head against a random AI strategy."
-  - "href": "/economics/prisoners-dilemma/bots"
+  - "href": "/games/economics/prisoners-dilemma/bots"
     "label": "Bots"
     "description": "Browse all 32 strategies and learn how each one plays."
-  - "href": "/economics/prisoners-dilemma/simulation"
+  - "href": "/games/economics/prisoners-dilemma/simulation"
     "label": "Simulation"
     "description": "Run a round-robin tournament between every pair of bots."
 "references":

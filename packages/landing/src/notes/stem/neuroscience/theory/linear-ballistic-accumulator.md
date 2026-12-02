@@ -2,10 +2,10 @@
 "title": "Linear Ballistic Accumulator (LBA)"
 "subtitle": ""
 "parentLink":
-  "href": "/neuroscience"
+  "href": "/games/neuroscience"
   "label": "Neuroscience"
 "links":
-  - "href": "/neuroscience/linear-ballistic-accumulator/interactive"
+  - "href": "/games/neuroscience/linear-ballistic-accumulator/interactive"
     "label": "LBA Simulator"
     "description":
       "Simulate the race between two ballistic accumulators and see how

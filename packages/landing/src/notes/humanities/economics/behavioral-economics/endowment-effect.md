@@ -3,7 +3,7 @@
 "subtitle":
   "Why people demand more to give something up than they would pay to get it."
 "links":
-  - "href": "/economics/endowment-effect/trade"
+  - "href": "/games/economics/endowment-effect/trade"
     "label": "Endowment Experiment"
     "description":
       "Measure your own willingness to accept vs pay and see the gap."

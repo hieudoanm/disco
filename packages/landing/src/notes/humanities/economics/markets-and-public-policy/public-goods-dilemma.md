@@ -2,7 +2,7 @@
 "title": "Public Goods Dilemma"
 "subtitle": "Why things everyone needs are so hard to fund—and how we solve it."
 "links":
-  - "href": "/economics/public-goods-dilemma/contribute"
+  - "href": "/games/economics/public-goods-dilemma/contribute"
     "label": "Contribute!"
     "description":
       "Play a public goods game and watch free riding trump the group optimum."

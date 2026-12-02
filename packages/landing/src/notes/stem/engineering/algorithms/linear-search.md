@@ -4,10 +4,10 @@
   "The only search that needs no ordering — and the baseline every other search
   is measured against."
 "parentLink":
-  "href": "/engineering"
+  "href": "/games/engineering"
   "label": "Engineering"
 "links":
-  - "href": "/engineering/linear-search/interactive"
+  - "href": "/games/engineering/linear-search/interactive"
     "label": "Linear Search Tracer"
     "description":
       "Watch each element get probed in turn until the target turns up."

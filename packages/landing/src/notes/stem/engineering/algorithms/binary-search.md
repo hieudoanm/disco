@@ -4,10 +4,10 @@
   "Halving the window each step: the algorithm that turned searching from
   minutes into microseconds."
 "parentLink":
-  "href": "/engineering"
+  "href": "/games/engineering"
   "label": "Engineering"
 "links":
-  - "href": "/engineering/binary-search/interactive"
+  - "href": "/games/engineering/binary-search/interactive"
     "label": "Binary Search Tracer"
     "description":
       "Watch the search window halve with every probe until the target is pinned

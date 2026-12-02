@@ -4,10 +4,10 @@
   "First in, first out: ordering work fairly, and why a naive array wastes
   memory."
 "parentLink":
-  "href": "/engineering"
+  "href": "/games/engineering"
   "label": "Engineering"
 "links":
-  - "href": "/engineering/queues/interactive"
+  - "href": "/games/engineering/queues/interactive"
     "label": "Queue Playground"
     "description":
       "Enqueue and dequeue values and watch the front of the queue advance."

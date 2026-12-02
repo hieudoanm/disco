@@ -4,16 +4,16 @@
   "Theories that guide therapy, what the common approaches share, and where a
   counsellor stops."
 "parentLink":
-  "href": "/psychology/"
+  "href": "/games/psychology/"
   "label": "Psychology"
 "links":
-  - "href": "/psychology/depression/patient-health-questionnaire/"
+  - "href": "/games/psychology/depression/patient-health-questionnaire/"
     "label": "Patient Health Questionnaire (PHQ-9)"
     "description": "Common first step in screening for depression"
-  - "href": "/psychology/anxiety/generalized-anxiety-disorder/"
+  - "href": "/games/psychology/anxiety/generalized-anxiety-disorder/"
     "label": "Generalized Anxiety Disorder (GAD-7)"
     "description": "Screening for generalised anxiety symptoms"
-  - "href": "/psychology/dyadic-adjustment-scale/"
+  - "href": "/games/psychology/dyadic-adjustment-scale/"
     "label": "Dyadic Adjustment Scale"
     "description": "Relationship functioning, a common therapy focus"
 ---

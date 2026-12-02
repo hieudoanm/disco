@@ -3,7 +3,7 @@
 "subtitle":
   "The real cost of every choice, and why trade makes everyone better off."
 "links":
-  - "href": "/economics/opportunity-cost/trade-offs"
+  - "href": "/games/economics/opportunity-cost/trade-offs"
     "label": "Trade-Off Builder"
     "description":
       "Explore explicit monetary opportunity cost with a sandbox and challenge

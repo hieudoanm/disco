@@ -5,10 +5,10 @@
   millimetre spatial resolution in exchange for the poorest temporal resolution
   of any method here."
 "parentLink":
-  "href": "/neuroscience"
+  "href": "/games/neuroscience"
   "label": "Neuroscience"
 "links":
-  - "href": "/neuroscience/mri/interactive"
+  - "href": "/games/neuroscience/mri/interactive"
     "label": "Haemodynamic Response Simulator"
     "description":
       "Convolve a neural drive with the vascular response and see the 4–6 second

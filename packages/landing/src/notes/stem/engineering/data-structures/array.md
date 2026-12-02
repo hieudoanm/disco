@@ -4,10 +4,10 @@
   "Contiguous storage: O(1) access by index, and a cache that reads ahead for
   you."
 "parentLink":
-  "href": "/engineering"
+  "href": "/games/engineering"
   "label": "Engineering"
 "links":
-  - "href": "/engineering/array/interactive"
+  - "href": "/games/engineering/array/interactive"
     "label": "Array Playground"
     "description":
       "Append and remove values and watch which slots the structure occupies."

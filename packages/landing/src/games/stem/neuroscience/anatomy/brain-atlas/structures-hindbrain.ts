@@ -23,7 +23,7 @@ export const HINDBRAIN_REGIONS: BrainRegion[] = [
     function:
       'Relays nearly all sensory and motor traffic to the cortex, and gates what is allowed to reach awareness.',
     note: 'Each relay is a separate nucleus with its own rhythm. Thalamic alpha bursts in the low-frequency band are the same event that shows up as the thalamic rhythm in EEG.',
-    seeAlso: { href: '/neuroscience/qeeg/', label: 'Quantitative EEG (qEEG)' },
+    seeAlso: { href: '/games/neuroscience/qeeg/', label: 'Quantitative EEG (qEEG)' },
   },
   {
     id: 'hypothalamus',

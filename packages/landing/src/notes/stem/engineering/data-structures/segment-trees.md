@@ -4,10 +4,10 @@
   "Disjoint segments storing partial sums, answering any range in logarithmic
   time."
 "parentLink":
-  "href": "/engineering"
+  "href": "/games/engineering"
   "label": "Engineering"
 "links":
-  - "href": "/engineering/segment-trees/interactive"
+  - "href": "/games/engineering/segment-trees/interactive"
     "label": "Segment Tree Explorer"
     "description": "Query a range and watch which disjoint nodes get combined."
 "references":

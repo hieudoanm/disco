@@ -30,8 +30,8 @@ Reference docs live in `docs/`:
   `constants.ts` (tunables) out, so the UI stays render-only and the loop is
   testable without a canvas
 - Games are standalone — no `onClose` prop; pages render them directly
-- `/languages` is a language hub (Duolingo-style list); the flashcard deck lives
-  at `/languages/[language]`, pre-rendered via `generateStaticParams`
+- `/games/languages` is a language hub (Duolingo-style list); the flashcard deck lives
+  at `/games/languages/[language]`, pre-rendered via `generateStaticParams`
 - Offline detection is inlined in `OfflineBadge` (no shared hook)
 - Progress (XP + streak) lives in IndexedDB via `src/lib/progress.ts`; scoring
   is pure (`applyActivity`) and never recomputed in components
@@ -39,7 +39,7 @@ Reference docs live in `docs/`:
   `public/audio/` through `src/lib/publicPaths.ts`, which respects the web
   deployment's `BASE_PATH`
 - `console.*` stripped in production via `compiler.removeConsole`
-- The `/music` game (migrated from the `music` app) stores its high score in
+- The `/games/music` game (migrated from the `music` app) stores its high score in
   `localStorage['music-high-score']`; levels 1–7 are white keys only, black keys
   appear from level 8
 
@@ -59,12 +59,11 @@ pnpm tauri dev|build # Desktop app via Tauri CLI
 ## Structure
 
 ```txt
-src/app/            # App Router pages — (auth)/ (games)/ (info) route groups; /languages /music /maths /chemistry /engineering /history /economics /geography /psychology /neuroscience /ophthalmology
+src/app/            # App Router pages — marketing home at /, games/ subject index + all subject routes under /games/<subject>
 src/components/
   atoms/            # Button, Badge, OfflineBadge, ThemeToggle
   organisms/        # Header
-  templates/        # HomeTemplate, TheoryTemplate/GamesTemplate, About/Downloads/Version/ErrorTemplate
-src/content/        # about/download/version copy
+  templates/        # GamesTemplate, TheoryTemplate, Note/Error templates
 src/games/          # grouped by subject, mirroring the app route groups:
   arts/             # music
   health/           # ophthalmology, psychology
@@ -83,12 +82,22 @@ e2e/                # Playwright specs
 ## Routes
 
 The full route tree lives in [`docs/routes.md`](./docs/routes.md) — hubs, theory
-pages and games under `/languages`, `/music`, `/maths`, `/chemistry`,
-`/engineering`, `/history`, `/economics`, `/geography`, `/psychology`,
-`/neuroscience`, `/ophthalmology`.
+pages and games under `/games/languages`, `/games/music`, `/games/maths`, `/games/chemistry`,
+`/games/engineering`, `/games/history`, `/games/economics`, `/games/geography`, `/games/psychology`,
+`/games/neuroscience`, `/games/ophthalmology`.
 
 ## Validation
 
 `pnpm test` (Jest, 80% coverage) + `pnpm test:e2e` (Playwright) + `pnpm lint`
 
 - `pnpm tsc --noEmit`; `pnpm build` must produce the static `out/` export.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

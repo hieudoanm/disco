@@ -4,10 +4,10 @@
   "Millisecond-resolution magnetic fields from cortical currents — exquisite
   timing, and the magnetic skull is effectively transparent."
 "parentLink":
-  "href": "/neuroscience"
+  "href": "/games/neuroscience"
   "label": "Neuroscience"
 "links":
-  - "href": "/neuroscience/meg/interactive"
+  - "href": "/games/neuroscience/meg/interactive"
     "label": "MEG / EEG Forward Model"
     "description":
       "Send one cortical dipole into a helmet: compare the undistorted magnetic

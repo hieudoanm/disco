@@ -4,7 +4,7 @@
   "Why a dollar today is worth more than a dollar tomorrow—the engine of all
   finance."
 "links":
-  - "href": "/economics/time-value-of-money/lab"
+  - "href": "/games/economics/time-value-of-money/lab"
     "label": "Future Value Lab"
     "description":
       "Interactive sliders for compounding, present value, doubling time and

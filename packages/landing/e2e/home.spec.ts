@@ -7,8 +7,19 @@ test('page has correct title', async ({ page }) => {
   await expect(page).toHaveTitle('Disco');
 });
 
-test('home lists all course cards', async ({ page }) => {
+test('home shows the marketing hero', async ({ page }) => {
   await page.goto('/');
+
+  await expect(
+    page.getByRole('heading', { name: 'Every subject is a game.' })
+  ).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: 'Browse the games' }).first()
+  ).toBeVisible();
+});
+
+test('games hub lists all course cards', async ({ page }) => {
+  await page.goto('/games/');
 
   await expect(page.getByRole('heading', { name: 'Disco' })).toBeVisible();
   for (const slug of [
@@ -29,8 +40,8 @@ test('home lists all course cards', async ({ page }) => {
   }
 });
 
-test('language hub flow completes from home', async ({ page }) => {
-  await page.goto('/');
+test('language hub flow completes from the games hub', async ({ page }) => {
+  await page.goto('/games/');
 
   await page.getByTestId('tool-card-languages').click();
   await expect(
@@ -48,7 +59,25 @@ test('language hub flow completes from home', async ({ page }) => {
 });
 
 test('dictionary looks up a word', async ({ page }) => {
-  await page.goto('/languages/english/');
+  await page.route('**/words/*.json', (route) =>
+    route.fulfill({
+      contentType: 'application/json',
+      body: JSON.stringify({
+        word: 'hello',
+        results: [
+          {
+            definition: 'Used as a greeting.',
+            partOfSpeech: 'interjection',
+            synonyms: ['hi', 'hey'],
+            anonyms: [],
+            usageOf: [],
+            typeOf: [],
+          },
+        ],
+      }),
+    })
+  );
+  await page.goto('/games/languages/english/');
 
   await page.getByPlaceholder('Type a word...').fill('hello');
   await expect(page.getByRole('heading', { name: 'hello' })).toBeVisible({

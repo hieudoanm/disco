@@ -4,55 +4,55 @@
   "The branch of mathematics that began as an apology for gambling: how to
   reason about uncertainty when the future is not determined, only weighted."
 "parentLink":
-  "href": "/maths/"
+  "href": "/games/maths/"
   "label": "Maths"
 "links":
-  - "href": "/maths/probability/baccarat"
+  - "href": "/games/maths/probability/baccarat"
     "label": "Baccarat"
     "description":
       "Player, banker or tie on a six-deck shoe — the classic illustration of a
       bet whose payouts are visibly worse than its true odds."
-  - "href": "/maths/probability/card-counter"
+  - "href": "/games/maths/probability/card-counter"
     "label": "Card Counter"
     "description":
       "Track the Hi-Lo running count across a full deck and watch it return to
       zero, because every shuffle guarantees it must."
-  - "href": "/maths/probability/craps"
+  - "href": "/games/maths/probability/craps"
     "label": "Craps"
     "description":
       "The pass line is the rare casino game where the stated payout is honest —
       the edge survives only because the rules are subtler than they look."
-  - "href": "/maths/probability/hi-lo"
+  - "href": "/games/maths/probability/hi-lo"
     "label": "Hi-Lo"
     "description":
       "Guess whether the next card is higher or lower. The odds shift under your
       feet as the deck depletes, and the streak is mostly variance."
-  - "href": "/maths/probability/keno"
+  - "href": "/games/maths/probability/keno"
     "label": "Keno"
     "description":
       "Pick up to five spots from eighty, and watch a payout table reach for a
       700× multiplier it almost never pays."
-  - "href": "/maths/probability/over-under-seven"
+  - "href": "/games/maths/probability/over-under-seven"
     "label": "Over / Under Seven"
     "description":
       "Two dice, three bets, and the clearest possible demonstration that 2:1 is
       not the same thing as fifty-fifty."
-  - "href": "/maths/probability/poker-odds"
+  - "href": "/games/maths/probability/poker-odds"
     "label": "Poker Odds"
     "description":
       "Monte Carlo equity for a Texas Hold'em hand — the same technique used to
       price options and to test nuclear shielding."
-  - "href": "/maths/probability/roulette"
+  - "href": "/games/maths/probability/roulette"
     "label": "Roulette"
     "description":
       "A single-zero wheel where every outside bet pays 2:1 against a true
       probability of eighteen thirty-sevenths."
-  - "href": "/maths/probability/slot-machine"
+  - "href": "/games/maths/probability/slot-machine"
     "label": "Slot Machine"
     "description":
       "Three reels, six symbols, and a jackpot designed to be unreachable in a
       single lifetime of play."
-  - "href": "/maths/probability/war"
+  - "href": "/games/maths/probability/war"
     "label": "War"
     "description":
       "Higher card takes the pot, and a tie doubles it — a game whose expected

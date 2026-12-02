@@ -119,7 +119,8 @@ export const GamesTemplate: FC<GamesTemplateProps> = ({
                       key={href}
                       href={href}
                       data-testid={
-                        testId ?? `tool-card-${href.replace(/\//g, '')}`
+                        testId ??
+                        `tool-card-${href.replace(/^\/games\//, '/').replace(/\//g, '')}`
                       }
                       className="card border-base-content/10 hover:border-primary border transition-colors">
                       <div className="card-body items-center gap-2 text-center">

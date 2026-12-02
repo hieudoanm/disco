@@ -2,7 +2,7 @@
 "title": "GDP & National Accounts"
 "subtitle": "How economists measure the size and growth of an entire economy."
 "links":
-  - "href": "/economics/gdp-and-national-accounts/aggregate"
+  - "href": "/games/economics/gdp-and-national-accounts/aggregate"
     "label": "GDP Explorer"
     "description":
       "Build an economy with C + I + G + NX sliders, then hit target GDP figures

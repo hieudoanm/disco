@@ -4,10 +4,10 @@
   "Room-temperature, on-scalp magnetoencephalography — MEG timing and
   localization without the cryogenics or the fixed helmet."
 "parentLink":
-  "href": "/neuroscience"
+  "href": "/games/neuroscience"
   "label": "Neuroscience"
 "links":
-  - "href": "/neuroscience/opm-meg/interactive"
+  - "href": "/games/neuroscience/opm-meg/interactive"
     "label": "OPM Field & Noise Simulator"
     "description":
       "Quantify why 1/r³ makes a 0.5 cm on-scalp sensor incomparable to a 4 cm

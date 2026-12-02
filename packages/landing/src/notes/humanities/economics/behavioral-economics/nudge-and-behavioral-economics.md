@@ -4,7 +4,7 @@
   "Small changes in how choices are presented can dramatically change what
   people choose."
 "links":
-  - "href": "/economics/nudge-and-behavioral-economics/choice"
+  - "href": "/games/economics/nudge-and-behavioral-economics/choice"
     "label": "Nudge Design Lab"
     "description":
       "Design opt-in vs opt-out defaults and run an auto-enroll simulator to see

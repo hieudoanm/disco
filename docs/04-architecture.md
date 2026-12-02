@@ -16,12 +16,11 @@
 
 ```
 src/
-├── app/        # Routes: home hub, (games) tools, (info) group, (auth), error shells
+├── app/        # Routes: marketing home, games/ subject index + tools, error shells
 ├── components/
 │   ├── atoms/      # Button, Badge, OfflineBadge, ThemeToggle
 │   ├── organisms/  # Header
-│   └── templates/  # HomeTemplate, info/error templates
-├── content/    # about/download/version copy
+│   └── templates/  # GamesTemplate, theory/note/error templates
 ├── games/      # languages/ (incl. sign/, english/), music/, history/, economics/, psychology/
 │               #   — index.tsx + utils.ts each
 ├── hooks/      # useTheme, useProgress, useOffline, useSWRegister, useUpdater
@@ -34,17 +33,15 @@ src/
 
 App Router with static export:
 
-- `/` — home hub (course grid)
-- `/languages`, `/music`, `/history`, `/economics`, `/psychology` — one page per
-  game (or hub) under `(games)/`, rendering its feature directly
-- `/languages/english` — dictionary under the languages hub
-- `/languages/sign` — sign-language recognition under the languages hub
-- `/economics/<category>` — theory page (from the `economics` app's `(theory)`)
-- `/economics/<category>/<game>` — game play route (from the `economics` app's
-  `(games)`), e.g. `/economics/prisoners-dilemma/versus`
-- `(info)/about`, `(info)/downloads`, `(info)/version` — info routes
-- `(auth)/sign-in`, `(auth)/sign-up`, `(auth)/forget-password`,
-  `(auth)/reset-password`, `(auth)/profile` — auth routes
+- `/` — marketing home (hero, features, how-it-works, CTA)
+- `/games` — games hub (subject index; the former `/` course grid)
+- `/games/languages`, `/games/music`, `/games/history`, `/games/economics`, `/games/psychology` — one page per
+  game (or hub) under `games/`, rendering its feature directly
+- `/games/languages/english` — dictionary under the languages hub
+- `/games/languages/sign` — sign-language recognition under the languages hub
+- `/games/economics/<category>` — theory page (from the `economics` app's `(theory)`)
+- `/games/economics/<category>/<game>` — game play route (from the `economics` app's
+  `(games)`), e.g. `/games/economics/prisoners-dilemma/versus`
 - `error.tsx` / `not-found.tsx` / `forbidden.tsx` / `unauthorized.tsx` /
   `default.tsx` / `global-error.tsx` — error shells
 - `loading.tsx` — route-level loading state

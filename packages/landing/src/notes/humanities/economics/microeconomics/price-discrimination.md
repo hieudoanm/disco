@@ -3,7 +3,7 @@
 "subtitle":
   "Charging different people different prices—for exactly the same product."
 "links":
-  - "href": "/economics/price-discrimination/split"
+  - "href": "/games/economics/price-discrimination/split"
     "label": "Segment Pricing Lab"
     "description":
       "Charge one price or two per-segment prices and see third-degree price

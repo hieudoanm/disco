@@ -4,10 +4,10 @@
   "The sort that is O(n) on nearly-sorted input, and the method behind most
   small-array sorts."
 "parentLink":
-  "href": "/engineering"
+  "href": "/games/engineering"
   "label": "Engineering"
 "links":
-  - "href": "/engineering/insertion-sort/interactive"
+  - "href": "/games/engineering/insertion-sort/interactive"
     "label": "Insertion Sort Visualiser"
     "description":
       "Step through each insertion and watch the sorted prefix grow by one

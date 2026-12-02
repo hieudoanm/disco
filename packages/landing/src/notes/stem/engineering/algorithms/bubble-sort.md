@@ -2,10 +2,10 @@
 "title": "Bubble Sort"
 "subtitle": "The slowest comparison sort, and the clearest one to reason about."
 "parentLink":
-  "href": "/engineering"
+  "href": "/games/engineering"
   "label": "Engineering"
 "links":
-  - "href": "/engineering/bubble-sort/interactive"
+  - "href": "/games/engineering/bubble-sort/interactive"
     "label": "Bubble Sort Visualiser"
     "description":
       "Step through each pass and watch the largest unsorted value bubble to the

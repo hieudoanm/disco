@@ -4,15 +4,15 @@
   "From raw sensation to a stable world: what the eye and ear report, what the
   brain fills in, and where the filling-in goes wrong."
 "parentLink":
-  "href": "/psychology/cognitive/"
+  "href": "/games/psychology/cognitive/"
   "label": "Cognitive Psychology"
 "links":
-  - "href": "/ophthalmology/vision/snellen"
+  - "href": "/games/ophthalmology/vision/snellen"
     "label": "Snellen Chart"
     "description":
       "Measure the resolving power of the eye itself, separate from what the
       brain makes of it."
-  - "href": "/ophthalmology/vision/logmar"
+  - "href": "/games/ophthalmology/vision/logmar"
     "label": "LogMAR Chart"
     "description":
       "Per-letter scoring on logarithmic spacing for precise acuity tracking."

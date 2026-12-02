@@ -2,7 +2,7 @@
 "title": "Elasticity"
 "subtitle": "How much do buyers and sellers really respond when prices change?"
 "links":
-  - "href": "/economics/elasticity/pricing"
+  - "href": "/games/economics/elasticity/pricing"
     "label": "Revenue Explorer"
     "description":
       "Pick prices under different demand elasticities and find the

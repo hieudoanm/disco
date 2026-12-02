@@ -4,7 +4,7 @@
   "The recurring pattern of expansion and contraction that every economy
   experiences."
 "links":
-  - "href": "/economics/business-cycles/predict"
+  - "href": "/games/economics/business-cycles/predict"
     "label": "Business Cycle Forecaster"
     "description":
       "Act as an economic forecaster: use trailing growth, unemployment,

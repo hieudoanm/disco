@@ -4,7 +4,7 @@
   "When investors are not rational: how psychology creates mispricing and market
   anomalies."
 "links":
-  - "href": "/economics/behavioral-finance/bubble"
+  - "href": "/games/economics/behavioral-finance/bubble"
     "label": "Bubble Lab"
     "description":
       "Trade an asset as its price inflates beyond fundamentals, then crashes —

@@ -23,7 +23,7 @@ describe('parseNote frontmatter', () => {
     const note = parseNote(
       frontmatter({
         ...minimal,
-        parentLink: { href: '/engineering', label: 'Engineering' },
+        parentLink: { href: '/games/engineering', label: 'Engineering' },
         links: [
           { href: '/a', label: 'A', description: 'first' },
           { href: '/b', label: 'B', description: 'second' },
@@ -33,7 +33,7 @@ describe('parseNote frontmatter', () => {
     );
 
     expect(note.parentLink).toEqual({
-      href: '/engineering',
+      href: '/games/engineering',
       label: 'Engineering',
     });
     expect(note.links).toHaveLength(2);

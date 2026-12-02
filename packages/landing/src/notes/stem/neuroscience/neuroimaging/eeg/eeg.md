@@ -4,10 +4,10 @@
   "Scalp voltage from millisecond-scale cortical synchrony — the cheapest, most
   portable, and most widely used window into human brain dynamics."
 "parentLink":
-  "href": "/neuroscience"
+  "href": "/games/neuroscience"
   "label": "Neuroscience"
 "links":
-  - "href": "/neuroscience/eeg/interactive"
+  - "href": "/games/neuroscience/eeg/interactive"
     "label": "ERP & Averaging Simulator"
     "description":
       "Build a trial, inject blink, muscle, hum, and drift, then watch averaging

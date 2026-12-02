@@ -3,7 +3,7 @@
 "subtitle":
   "Why we feel losses more than gains—and how that bends every decision we make."
 "links":
-  - "href": "/economics/prospect-theory/framing"
+  - "href": "/games/economics/prospect-theory/framing"
     "label": "Framing Game"
     "description":
       "Answer Kahneman and Tversky questions and discover your own reflection

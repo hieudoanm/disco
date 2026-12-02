@@ -40,7 +40,7 @@ Digital implementation of the **Big Five Inventory** (BFI; John & Srivastava,
 ## Routes
 
 ```tsx
-// src/app/(games)/psychology/big-five-inventory/page.tsx — scale tool page
+// src/app/games/psychology/big-five-inventory/page.tsx — scale tool page
 ```
 
 ## Conventions

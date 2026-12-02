@@ -4,7 +4,7 @@
   "Are prices always right? The theory that markets instantly reflect all
   available information."
 "links":
-  - "href": "/economics/efficient-market-hypothesis/random-walk"
+  - "href": "/games/economics/efficient-market-hypothesis/random-walk"
     "label": "Random Walk Market"
     "description":
       "Simulate a weak-form efficient market where a public tip has no reliable

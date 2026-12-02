@@ -3,7 +3,7 @@
 "subtitle":
   "When your actions affect strangers who never asked—for better or worse."
 "links":
-  - "href": "/economics/externalities/pigou"
+  - "href": "/games/economics/externalities/pigou"
     "label": "Pigou's Factory"
     "description":
       "Run a polluting mill, then impose a per-ton Pigouvian tax and watch the

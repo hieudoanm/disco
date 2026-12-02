@@ -3,7 +3,7 @@
 "subtitle":
   "Using randomized experiments to discover what actually reduces poverty."
 "links":
-  - "href": "/economics/development-rcts/experiment"
+  - "href": "/games/economics/development-rcts/experiment"
     "label": "RCT Simulator"
     "description":
       "Run your own experiment: pick a sample size and allocation, observe the

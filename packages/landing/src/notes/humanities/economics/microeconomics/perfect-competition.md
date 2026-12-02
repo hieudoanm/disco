@@ -4,7 +4,7 @@
   "The idealized market where no one can influence price—and the benchmark for
   efficiency."
 "links":
-  - "href": "/economics/perfect-competition/firm"
+  - "href": "/games/economics/perfect-competition/firm"
     "label": "Competitive Firm Lab"
     "description":
       "A price-taking firm: choose output where price equals marginal cost, and

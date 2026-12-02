@@ -4,7 +4,7 @@
   "The real world lies between perfect competition and monopoly—where firms hold
   some pricing power."
 "links":
-  - "href": "/economics/imperfect-competition/lab"
+  - "href": "/games/economics/imperfect-competition/lab"
     "label": "Market Power Lab"
     "description":
       "Set product differentiation, price, and output across perfect

@@ -4,7 +4,7 @@
   "The formal study of strategy: how people make choices when the outcome
   depends on others."
 "links":
-  - "href": "/economics/game-theory-basics/matrix"
+  - "href": "/games/economics/game-theory-basics/matrix"
     "label": "Payoff Matrix Explorer"
     "description":
       "Explore six classic 2x2 games: Nash equilibria, dominant strategies, and

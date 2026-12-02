@@ -3,7 +3,7 @@
 "subtitle":
   "How you prove something about yourself when others can't see it directly."
 "links":
-  - "href": "/economics/signaling/job-market"
+  - "href": "/games/economics/signaling/job-market"
     "label": "Job Market"
     "description":
       "Set wages and learn why education only works as a signal when it costs

@@ -35,7 +35,7 @@ strongly agree).
 ## Routes
 
 ```tsx
-// src/app/(games)/psychology/satisfaction-with-life/page.tsx — scale tool page
+// src/app/games/psychology/satisfaction-with-life/page.tsx — scale tool page
 ```
 
 ## Conventions

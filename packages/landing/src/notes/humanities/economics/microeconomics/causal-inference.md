@@ -2,7 +2,7 @@
 "title": "Causal Inference & LATE"
 "subtitle": "Moving beyond correlation to understand what actually causes what."
 "links":
-  - "href": "/economics/causal-inference/experiments"
+  - "href": "/games/economics/causal-inference/experiments"
     "label": "Causation Challenge"
     "description":
       "Interactive quiz: classify six real-world correlations as causal or

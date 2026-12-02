@@ -4,13 +4,13 @@
   "A syndrome, not a mood — how clinical depression is defined, measured and
   treated, and where screening stops and diagnosis begins."
 "parentLink":
-  "href": "/psychology/"
+  "href": "/games/psychology/"
   "label": "Psychology"
 "links":
-  - "href": "/psychology/depression/beck-depression-inventory/"
+  - "href": "/games/psychology/depression/beck-depression-inventory/"
     "label": "Beck Depression Inventory (BDI-II)"
     "description": "21 items covering cognitive, affective and somatic symptoms"
-  - "href": "/psychology/depression/patient-health-questionnaire/"
+  - "href": "/games/psychology/depression/patient-health-questionnaire/"
     "label": "Patient Health Questionnaire (PHQ-9)"
     "description": "The nine DSM-aligned criteria scored for severity"
 "references":

@@ -11,7 +11,7 @@ with Tauri 2 for desktop.
 disco/
 ├── packages/
 │   └── landing/          # the app — Next.js static export + Tauri shell
-│       ├── src/          # app/(auth|games|info) routes, games/, components/
+│       ├── src/          # app/ routes (marketing home + games/), components/, games/
 │       ├── src-tauri/    # Tauri 2 shell (updater, dialog, notification)
 │       ├── public/       # manifest, sw.js, icons, data/, models/, audio/
 │       └── e2e/          # Playwright specs

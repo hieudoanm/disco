@@ -4,10 +4,10 @@
   "How the brain accumulates noisy evidence over time to reach a binary decision
   — and why speed and accuracy trade off."
 "parentLink":
-  "href": "/neuroscience"
+  "href": "/games/neuroscience"
   "label": "Neuroscience"
 "links":
-  - "href": "/neuroscience/drift-diffusion-model/interactive"
+  - "href": "/games/neuroscience/drift-diffusion-model/interactive"
     "label": "DDM Simulator"
     "description":
       "Tune drift rate, boundary, and noise in real time and watch evidence

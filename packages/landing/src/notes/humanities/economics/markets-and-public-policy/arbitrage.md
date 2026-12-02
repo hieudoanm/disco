@@ -4,7 +4,7 @@
   "Buying cheap and selling dear at the same moment—the force that keeps prices
   in line."
 "links":
-  - "href": "/economics/arbitrage/triangular"
+  - "href": "/games/economics/arbitrage/triangular"
     "label": "Triangular Arbitrage Lab"
     "description":
       "Spot a mispriced EUR/JPY cross in five FX quotes and trade a triangle to

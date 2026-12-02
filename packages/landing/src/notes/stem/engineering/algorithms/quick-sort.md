@@ -4,10 +4,10 @@
   "The practical default: in place, cache-friendly, and fast except when the
   pivot is bad."
 "parentLink":
-  "href": "/engineering"
+  "href": "/games/engineering"
   "label": "Engineering"
 "links":
-  - "href": "/engineering/quick-sort/interactive"
+  - "href": "/games/engineering/quick-sort/interactive"
     "label": "Quicksort Visualiser"
     "description":
       "Step through each partition and watch a pivot carve the array in two."

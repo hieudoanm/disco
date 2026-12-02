@@ -5,7 +5,7 @@
   scrutiny, and why the contingencies in the environment decide almost
   everything."
 "parentLink":
-  "href": "/psychology/cognitive/"
+  "href": "/games/psychology/cognitive/"
   "label": "Cognitive Psychology"
 "references":
   - "href": "https://en.wikipedia.org/wiki/Learning"

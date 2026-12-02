@@ -4,7 +4,7 @@
   "How central banks steer the economy through money, interest rates—and
   expectations."
 "links":
-  - "href": "/economics/monetary-policy/interest"
+  - "href": "/games/economics/monetary-policy/interest"
     "label": "Monetary Policy Lab"
     "description":
       "Set policy rates against the Taylor rule and steer inflation and output

@@ -10,7 +10,7 @@ Disco bundles language-learning tools in one offline-first app:
 | -------------- | ------------------------------------------------------------------------------------- |
 | **Flashcards** | Spaced-repetition style card browser over a vocabulary dataset, keyboard navigable     |
 | **Dictionary** | Word lookup with definitions grouped by part of speech and linked synonyms/antonyms   |
-| **Languages**  | 100+ language decks under `/languages`                                                |
+| **Languages**  | 100+ language decks under `/games/languages`                                                |
 | **Sign**       | Real-time sign-language letter recognition from the webcam (MediaPipe Hands + ONNX)  |
 | **Games**      | Theory pages and mini-games across economics, engineering, maths, neuroscience, …    |
 

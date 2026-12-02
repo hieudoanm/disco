@@ -2,10 +2,10 @@
 "title": "Race Models"
 "subtitle": ""
 "parentLink":
-  "href": "/neuroscience"
+  "href": "/games/neuroscience"
   "label": "Neuroscience"
 "links":
-  - "href": "/neuroscience/race-models/interactive"
+  - "href": "/games/neuroscience/race-models/interactive"
     "label": "Race Model Simulator"
     "description":
       "Run a classic independent race and observe how multiple choices affect

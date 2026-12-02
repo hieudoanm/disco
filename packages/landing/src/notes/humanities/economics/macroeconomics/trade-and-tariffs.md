@@ -2,7 +2,7 @@
 "title": "Trade & Tariffs"
 "subtitle": "Why countries benefit from trading—and what tariffs really cost."
 "links":
-  - "href": "/economics/trade-and-tariffs/lab"
+  - "href": "/games/economics/trade-and-tariffs/lab"
     "label": "Trade & Tariff Lab"
     "description":
       "Set a tariff on imports and watch consumer, producer, and government

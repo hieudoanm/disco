@@ -3,7 +3,7 @@
 "subtitle":
   "Putting a price on risk: how the expected return of an asset is determined."
 "links":
-  - "href": "/economics/capm-and-risk/portfolio"
+  - "href": "/games/economics/capm-and-risk/portfolio"
     "label": "Portfolio Lab"
     "description":
       "Blend a stock and a bond, watch risk and return trade off along the

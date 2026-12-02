@@ -4,16 +4,16 @@
   "How neurons, brains and bodies produce behaviour — and why the body is never
   out of the loop."
 "parentLink":
-  "href": "/psychology/"
+  "href": "/games/psychology/"
   "label": "Psychology"
 "links":
-  - "href": "/psychology/anxiety/generalized-anxiety-disorder/"
+  - "href": "/games/psychology/anxiety/generalized-anxiety-disorder/"
     "label": "Generalized Anxiety Disorder (GAD-7)"
     "description": "Arousal and worry measured on a validated scale"
-  - "href": "/psychology/depression/beck-depression-inventory/"
+  - "href": "/games/psychology/depression/beck-depression-inventory/"
     "label": "Beck Depression Inventory (BDI-II)"
     "description": "Mood symptoms screened over the last two weeks"
-  - "href": "/psychology/depression/patient-health-questionnaire/"
+  - "href": "/games/psychology/depression/patient-health-questionnaire/"
     "label": "Patient Health Questionnaire (PHQ-9)"
     "description": "A brief screen for depressive symptom severity"
 ---

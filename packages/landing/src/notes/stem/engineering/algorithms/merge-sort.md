@@ -4,10 +4,10 @@
   "The divide-and-conquer sort that always takes n log n and pays for it with
   memory."
 "parentLink":
-  "href": "/engineering"
+  "href": "/games/engineering"
   "label": "Engineering"
 "links":
-  - "href": "/engineering/merge-sort/interactive"
+  - "href": "/games/engineering/merge-sort/interactive"
     "label": "Merge Sort Visualiser"
     "description":
       "Step through each merge and watch two sorted runs combine through the

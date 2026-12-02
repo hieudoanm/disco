@@ -13,7 +13,7 @@ export const CEREBRUM_REGIONS: BrainRegion[] = [
       'Integrates sensation, issues voluntary action, and carries the computations we recognise as thought.',
     note: 'Its convolutions are a packaging solution: a smooth sheet of the same area would need a skull several times wider to fit.',
     seeAlso: {
-      href: '/neuroscience/mri/',
+      href: '/games/neuroscience/mri/',
       label: 'Magnetic Resonance Imaging (MRI)',
     },
   },
@@ -28,7 +28,7 @@ export const CEREBRUM_REGIONS: BrainRegion[] = [
       'Six stacked layers of neurons wired into vertical columns, performing perception, control, and association.',
     note: 'The sheet’s outline is the least informative part of it. An area is defined by its microarchitecture and connectivity — which is why Brodmann mapped cell types rather than boundaries.',
     seeAlso: {
-      href: '/neuroscience/eeg/',
+      href: '/games/neuroscience/eeg/',
       label: 'Electroencephalography (EEG)',
     },
   },
@@ -44,7 +44,7 @@ export const CEREBRUM_REGIONS: BrainRegion[] = [
     note: 'Dorsolateral prefrontal activity is the usual imaging signature of working-memory load, and is what a 2-back block reliably recruits.',
     anchor: { x: 0.24, y: 0.34 },
     seeAlso: {
-      href: '/neuroscience/numerical-comparison/',
+      href: '/games/neuroscience/numerical-comparison/',
       label: 'Numerical Comparison',
     },
   },
@@ -82,7 +82,7 @@ export const CEREBRUM_REGIONS: BrainRegion[] = [
       'Visual reception, branching from primary visual cortex into a dorsal “where” and a ventral “what” stream.',
     note: 'The ventral occipitotemporal stream is the route the N170 face effect travels, and the substrate the visual-search task probes.',
     anchor: { x: 0.8, y: 0.3 },
-    seeAlso: { href: '/neuroscience/visual-search/', label: 'Visual Search' },
+    seeAlso: { href: '/games/neuroscience/visual-search/', label: 'Visual Search' },
   },
   {
     id: 'insular-lobe',
@@ -107,7 +107,7 @@ export const CEREBRUM_REGIONS: BrainRegion[] = [
       'Carries signals between areas, and between the hemispheres, at far higher bandwidth than grey matter alone.',
     note: 'Diffusion MRI reconstructs these tracts, which is the basis for structural connectivity and for the tractography half of the MRI story.',
     seeAlso: {
-      href: '/neuroscience/mri/',
+      href: '/games/neuroscience/mri/',
       label: 'Magnetic Resonance Imaging (MRI)',
     },
   },
@@ -144,7 +144,7 @@ export const CEREBRUM_REGIONS: BrainRegion[] = [
       'Binds context and episodes together into new long-term declarative memory.',
     note: 'It is what the Old/New judgement in a recognition-memory task is actually testing — and the first structure to fail in hippocampal damage.',
     seeAlso: {
-      href: '/neuroscience/memory-recognition/',
+      href: '/games/neuroscience/memory-recognition/',
       label: 'Memory Recognition',
     },
   },
@@ -169,7 +169,7 @@ export const CEREBRUM_REGIONS: BrainRegion[] = [
     function:
       'Conflict monitoring, error detection, and the regulation of affect and effort.',
     note: 'The anterior midcingulate supplies the error-related negativity, the most reliable conflict signal in the flanker and Stroop tasks.',
-    seeAlso: { href: '/neuroscience/flanker-task/', label: 'Flanker Task' },
+    seeAlso: { href: '/games/neuroscience/flanker-task/', label: 'Flanker Task' },
   },
   {
     id: 'corpus-callosum',
