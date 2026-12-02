@@ -15,7 +15,7 @@ Change a token here, then change it in both places.
 ## Brand
 
 Product name: **Simple Machine Learning** (short: **SML**). Wordmark in the UI
-navbar; no third-party AutoML marks. See [`brand/README.md`](../brand/README.md)
+navbar; no third-party AutoML marks. See [`brand/README.md`](../../../assets/branding/)
 for the marks themselves.
 
 ## Colour

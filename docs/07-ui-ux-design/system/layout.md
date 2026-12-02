@@ -4,7 +4,7 @@ _Part of [07-ui-ux-design.md](../../07-ui-ux-design.md)._
 
 ## Shell
 
-- Top navbar (sticky): the SML [mark](../brand/README.md) plus wordmark linking
+- Top navbar (sticky): the SML [mark](../../../assets/branding/) plus wordmark linking
   home, links **Home** / **New job** / **Jobs**, and a theme toggle.
 - Main: `max-w-5xl mx-auto` for forms and detail; `max-w-6xl` for the history
   table.
