@@ -2,10 +2,11 @@ import { fireEvent, render, screen } from '@testing-library/react';
 
 import { MemoryMatch } from '..';
 import { useMemoryMatch } from '../useMemoryMatch';
+import { vi } from 'vitest';
 
-jest.mock('../useMemoryMatch');
+vi.mock('../useMemoryMatch');
 
-const mockedHook = jest.mocked(useMemoryMatch);
+const mockedHook = vi.mocked(useMemoryMatch, true);
 
 const buildState = (overrides = {}) => ({
   cards: [
@@ -22,11 +23,11 @@ const buildState = (overrides = {}) => ({
   timer: 5,
   won: false,
   category: 'animals',
-  handleCardClick: jest.fn(),
-  handleRowChange: jest.fn(),
-  handleColChange: jest.fn(),
-  handleCategoryChange: jest.fn(),
-  newGame: jest.fn(),
+  handleCardClick: vi.fn(),
+  handleRowChange: vi.fn(),
+  handleColChange: vi.fn(),
+  handleCategoryChange: vi.fn(),
+  newGame: vi.fn(),
   ...overrides,
 });
 

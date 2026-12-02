@@ -8,17 +8,18 @@ import {
   updateParticles,
 } from '../utils/renderer';
 import type { AttractorType, ParticleData, Transition } from '../types';
+import { vi, type Mock } from 'vitest';
 
-jest.mock('three', () => mockThree);
+vi.mock('three', () => mockThree);
 
 const ref = <T>(value: T): MutableRefObject<T> => ({ current: value });
 
 const buildParticles = (): {
   particlesRef: MutableRefObject<{ geometry: unknown } | null>;
-  sceneRef: MutableRefObject<{ add: jest.Mock; remove: jest.Mock } | null>;
+  sceneRef: MutableRefObject<{ add: Mock; remove: Mock } | null>;
   particleDataRef: MutableRefObject<ParticleData[]>;
 } => {
-  const scene = { add: jest.fn(), remove: jest.fn() };
+  const scene = { add: vi.fn(), remove: vi.fn() };
   const sceneRef = ref(scene);
   const particlesRef = ref<{ geometry: unknown } | null>(null);
   const particleDataRef = ref<ParticleData[]>([]);
@@ -44,7 +45,7 @@ describe('createParticles', () => {
   });
 
   it('releases the previous particle set before creating a new one', () => {
-    const scene = { add: jest.fn(), remove: jest.fn() };
+    const scene = { add: vi.fn(), remove: vi.fn() };
     const sceneRef = ref(scene);
     const particlesRef = ref<{ geometry: unknown } | null>(null);
     const particleDataRef = ref<ParticleData[]>([]);
@@ -65,8 +66,8 @@ describe('createParticles', () => {
       particleDataRef
     );
     expect(scene.remove).toHaveBeenCalledWith(first);
-    expect(first.geometry.dispose as jest.Mock).toHaveBeenCalled();
-    expect(first.material.dispose as jest.Mock).toHaveBeenCalled();
+    expect(first.geometry.dispose as Mock).toHaveBeenCalled();
+    expect(first.material.dispose as Mock).toHaveBeenCalled();
   });
 });
 

@@ -1,6 +1,7 @@
 import { createInitialState, gameReducer, GameState } from '../reducer';
+import { vi } from 'vitest';
 
-jest.mock('../game', () => ({
+vi.mock('../game', () => ({
   randomThreshold: () => 30,
   offerFor: (keep: number) => 100 - keep,
   resolve: (keep: number, threshold: number) => {

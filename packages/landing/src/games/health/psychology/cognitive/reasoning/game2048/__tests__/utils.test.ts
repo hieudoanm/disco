@@ -1,4 +1,4 @@
-jest.mock('../constants', () => ({
+vi.mock('../constants', () => ({
   SIZE: 4,
 }));
 
@@ -12,6 +12,7 @@ import {
   randomEmpty,
   spawn,
 } from '../utils';
+import { vi } from 'vitest';
 
 describe('empty', () => {
   it('creates 4x4 grid of zeros', () => {

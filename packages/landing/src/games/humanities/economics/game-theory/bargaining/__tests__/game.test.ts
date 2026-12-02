@@ -1,13 +1,14 @@
 import { formatCurrency, offerFor, randomThreshold, resolve } from '../game';
 import { MAX_THRESHOLD, MIN_THRESHOLD, POOL } from '../constants';
+import { vi } from 'vitest';
 
 describe('randomThreshold', () => {
   it('returns a value within [MIN_THRESHOLD, MAX_THRESHOLD]', () => {
-    jest.spyOn(Math, 'random').mockReturnValue(0);
+    vi.spyOn(Math, 'random').mockReturnValue(0);
     expect(randomThreshold()).toBe(MIN_THRESHOLD);
-    jest.spyOn(Math, 'random').mockReturnValue(0.999);
+    vi.spyOn(Math, 'random').mockReturnValue(0.999);
     expect(randomThreshold()).toBe(MAX_THRESHOLD);
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 });
 

@@ -8,6 +8,7 @@ import {
   validateRegion,
 } from '../utils';
 import { Clue, Point } from '../types';
+import { vi } from 'vitest';
 
 describe('Shikaku utils', () => {
   describe('constants', () => {
@@ -33,11 +34,11 @@ describe('Shikaku utils', () => {
 
   describe('generateRegions', () => {
     beforeEach(() => {
-      jest.spyOn(Math, 'random').mockReturnValue(0.5);
+      vi.spyOn(Math, 'random').mockReturnValue(0.5);
     });
 
     afterEach(() => {
-      jest.restoreAllMocks();
+      vi.restoreAllMocks();
     });
 
     it('returns non-empty array of regions', () => {
@@ -64,21 +65,21 @@ describe('Shikaku utils', () => {
 
   describe('placeClues', () => {
     it('creates one clue per region', () => {
-      jest.spyOn(Math, 'random').mockReturnValue(0.5);
+      vi.spyOn(Math, 'random').mockReturnValue(0.5);
       const regions = generateRegions(ROWS, COLS);
       const clues = placeClues(regions);
       expect(clues.length).toBe(regions.length);
-      jest.restoreAllMocks();
+      vi.restoreAllMocks();
     });
 
     it('clue value equals region area', () => {
-      jest.spyOn(Math, 'random').mockReturnValue(0.5);
+      vi.spyOn(Math, 'random').mockReturnValue(0.5);
       const regions = generateRegions(ROWS, COLS);
       const clues = placeClues(regions);
       for (let i = 0; i < regions.length; i++) {
         expect(clues[i].value).toBe(regions[i].width * regions[i].height);
       }
-      jest.restoreAllMocks();
+      vi.restoreAllMocks();
     });
   });
 

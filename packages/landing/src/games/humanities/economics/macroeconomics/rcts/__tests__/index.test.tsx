@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { TOTAL_ROUNDS } from '../constants';
 import { RctSimulatorGame } from '../index';
+import { vi } from 'vitest';
 
 const runRandomizedStudy = () => {
   fireEvent.click(screen.getByRole('button', { name: /Study B/ }));
@@ -18,11 +19,11 @@ const playRound = () => {
 
 describe('RctSimulatorGame', () => {
   beforeEach(() => {
-    jest.spyOn(Math, 'random').mockReturnValue(0.25);
+    vi.spyOn(Math, 'random').mockReturnValue(0.25);
   });
 
   afterEach(() => {
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   it('shows trial designer controls after picking a study', () => {

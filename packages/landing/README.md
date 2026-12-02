@@ -11,7 +11,7 @@ Deployed to GitHub Pages under `/disco/` (`BASE_PATH`).
 pnpm install
 pnpm dev             # dev server on :3000
 pnpm build           # static export → out/
-pnpm test            # Jest (80% coverage thresholds)
+pnpm test            # Vitest (80% coverage thresholds)
 pnpm test:e2e        # Playwright
 pnpm lint
 pnpm tauri dev|build # desktop shell

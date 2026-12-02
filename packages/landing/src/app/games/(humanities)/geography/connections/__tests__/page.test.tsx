@@ -1,7 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import ConnectionsPage from '../page';
+import { vi } from 'vitest';
 
-jest.mock('@/games/humanities/geography/nyt-connections', () => ({
+vi.mock('@/games/humanities/geography/nyt-connections', () => ({
   Connections: () => <div data-testid="connections-mock" />,
 }));
 

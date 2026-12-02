@@ -1,22 +1,23 @@
-jest.mock('../useShikaku', () => ({
-  useShikaku: jest.fn(),
+vi.mock('../useShikaku', () => ({
+  useShikaku: vi.fn(),
 }));
 
 import { render, screen } from '@testing-library/react';
 import { useShikaku } from '../useShikaku';
 import { Shikaku } from '..';
+import { vi } from 'vitest';
 
-jest.mock('../utils', () => ({
+vi.mock('../utils', () => ({
   ROWS: 6,
   COLS: 6,
   getRegionColor: () => 'oklch(0.85 0.15 250)',
-  generateRegions: jest.fn(),
-  placeClues: jest.fn(),
-  getRectangleCells: jest.fn(),
-  validateRegion: jest.fn(),
+  generateRegions: vi.fn(),
+  placeClues: vi.fn(),
+  getRectangleCells: vi.fn(),
+  validateRegion: vi.fn(),
 }));
 
-const mockedHook = jest.mocked(useShikaku);
+const mockedHook = vi.mocked(useShikaku, true);
 
 const baseReturn = {
   clues: [
@@ -30,14 +31,14 @@ const baseReturn = {
   wrongFlash: null,
   isComplete: false,
   autoSolving: false,
-  handleCellClick: jest.fn(),
-  undo: jest.fn(),
-  autoSolve: jest.fn(),
-  newGame: jest.fn(),
+  handleCellClick: vi.fn(),
+  undo: vi.fn(),
+  autoSolve: vi.fn(),
+  newGame: vi.fn(),
 };
 
 beforeEach(() => {
-  jest.clearAllMocks();
+  vi.clearAllMocks();
   mockedHook.mockReturnValue({ ...baseReturn });
 });
 

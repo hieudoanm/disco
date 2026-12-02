@@ -1,5 +1,6 @@
 import { SIZE, generatePuzzle, checkWin } from '../utils';
 import { Grid, Room } from '../types';
+import { vi } from 'vitest';
 
 describe('Heyawake utils', () => {
   describe('SIZE', () => {
@@ -10,11 +11,11 @@ describe('Heyawake utils', () => {
 
   describe('generatePuzzle', () => {
     beforeEach(() => {
-      jest.spyOn(Math, 'random').mockReturnValue(0.5);
+      vi.spyOn(Math, 'random').mockReturnValue(0.5);
     });
 
     afterEach(() => {
-      jest.restoreAllMocks();
+      vi.restoreAllMocks();
     });
 
     it('returns grid and rooms', () => {
@@ -215,8 +216,8 @@ describe('Heyawake utils', () => {
     });
 
     it('generatePuzzle with Math.random returning 0', () => {
-      jest.restoreAllMocks();
-      jest.spyOn(Math, 'random').mockReturnValue(0);
+      vi.restoreAllMocks();
+      vi.spyOn(Math, 'random').mockReturnValue(0);
       const { grid, rooms } = generatePuzzle();
       expect(grid).toHaveLength(SIZE);
       expect(rooms.length).toBeGreaterThan(0);
@@ -228,8 +229,8 @@ describe('Heyawake utils', () => {
     });
 
     it('generatePuzzle with Math.random returning 0.9', () => {
-      jest.restoreAllMocks();
-      jest.spyOn(Math, 'random').mockReturnValue(0.9);
+      vi.restoreAllMocks();
+      vi.spyOn(Math, 'random').mockReturnValue(0.9);
       const { grid, rooms } = generatePuzzle();
       expect(grid).toHaveLength(SIZE);
       expect(rooms.length).toBeGreaterThan(0);

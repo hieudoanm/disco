@@ -1,3 +1,4 @@
+import { vi } from 'vitest';
 class MockVector3 {
   x: number;
   y: number;
@@ -35,15 +36,15 @@ class MockColor {
 
 class MockScene {
   background: unknown = null;
-  add = jest.fn();
-  remove = jest.fn();
+  add = vi.fn();
+  remove = vi.fn();
 }
 
 class MockPerspectiveCamera {
   position = new MockVector3(0, 0, 1);
   aspect = 1;
-  updateProjectionMatrix = jest.fn();
-  lookAt = jest.fn();
+  updateProjectionMatrix = vi.fn();
+  lookAt = vi.fn();
 }
 
 class MockBufferGeometry {
@@ -55,7 +56,7 @@ class MockBufferGeometry {
     return this;
   }
 
-  dispose = jest.fn();
+  dispose = vi.fn();
 }
 
 class MockBufferAttribute {
@@ -73,7 +74,7 @@ class MockShaderMaterial {
     Object.assign(this, params);
   }
 
-  dispose = jest.fn();
+  dispose = vi.fn();
 }
 
 class MockPoints {
@@ -88,10 +89,10 @@ class MockPoints {
 
 class MockWebGLRenderer {
   domElement = document.createElement('canvas');
-  setSize = jest.fn();
-  setPixelRatio = jest.fn();
-  render = jest.fn();
-  dispose = jest.fn();
+  setSize = vi.fn();
+  setPixelRatio = vi.fn();
+  render = vi.fn();
+  dispose = vi.fn();
 }
 
 export const mockThree = {

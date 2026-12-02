@@ -1,6 +1,7 @@
 import { chooseOpponent, formatScore, pickStrategy } from '../game';
 import { STRATEGIES } from '../constants';
 import type { Move, Round } from '../types';
+import { vi } from 'vitest';
 
 describe('pickStrategy', () => {
   it('returns a valid strategy id', () => {
@@ -89,9 +90,9 @@ describe('chooseOpponent', () => {
   });
 
   it('randomizes moves', () => {
-    jest.spyOn(Math, 'random').mockReturnValueOnce(0.4);
+    vi.spyOn(Math, 'random').mockReturnValueOnce(0.4);
     expect(chooseOpponent('random', [], [])).toBe('cooperate');
-    jest.spyOn(Math, 'random').mockReturnValueOnce(0.6);
+    vi.spyOn(Math, 'random').mockReturnValueOnce(0.6);
     expect(chooseOpponent('random', [], [])).toBe('defect');
   });
 });

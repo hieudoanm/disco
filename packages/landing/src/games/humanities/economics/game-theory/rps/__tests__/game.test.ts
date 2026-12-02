@@ -11,6 +11,7 @@ import {
   statisticianMove,
 } from '../game';
 import type { Move, Outcome } from '../types';
+import { vi } from 'vitest';
 
 describe('outcome', () => {
   it('declares a draw when moves match', () => {
@@ -123,13 +124,13 @@ describe('botMove', () => {
   });
 
   it('uses a mockable random for the randomizer', () => {
-    jest.spyOn(Math, 'random').mockReturnValue(0.1);
+    vi.spyOn(Math, 'random').mockReturnValue(0.1);
     expect(botMove('randomizer', 1, [])).toBe('rock');
-    jest.spyOn(Math, 'random').mockReturnValue(0.6);
+    vi.spyOn(Math, 'random').mockReturnValue(0.6);
     expect(botMove('randomizer', 1, [])).toBe('paper');
-    jest.spyOn(Math, 'random').mockReturnValue(0.9);
+    vi.spyOn(Math, 'random').mockReturnValue(0.9);
     expect(botMove('randomizer', 1, [])).toBe('scissors');
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 });
 

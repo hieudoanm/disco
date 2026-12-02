@@ -10,6 +10,7 @@ import {
   votersFrom,
 } from '../game';
 import type { ParadoxOption, Voter } from '../types';
+import { vi } from 'vitest';
 
 const options: ParadoxOption[] = [
   { id: 'A', name: 'Roads', emoji: '🛣️' },
@@ -108,10 +109,10 @@ describe('expectedPayoff', () => {
 
 describe('drawWin', () => {
   it('resolves draws using the win probability', () => {
-    jest.spyOn(Math, 'random').mockReturnValue(0.4);
+    vi.spyOn(Math, 'random').mockReturnValue(0.4);
     expect(drawWin(0.5)).toBe(true);
-    jest.spyOn(Math, 'random').mockReturnValue(0.9);
+    vi.spyOn(Math, 'random').mockReturnValue(0.9);
     expect(drawWin(0.5)).toBe(false);
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 });

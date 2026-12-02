@@ -1,10 +1,11 @@
 import { act, renderHook } from '@testing-library/react';
 import { useShikaku } from '../useShikaku';
 import * as utils from '../utils';
+import { vi } from 'vitest';
 
-jest.mock('../utils');
+vi.mock('../utils');
 
-const mockedUtils = jest.mocked(utils);
+const mockedUtils = vi.mocked(utils, true);
 
 const defaultRegions = [
   { id: 0, row: 0, col: 0, width: 3, height: 2 },
@@ -21,8 +22,8 @@ const defaultClues = [
 ];
 
 beforeEach(() => {
-  jest.clearAllMocks();
-  jest.useFakeTimers();
+  vi.clearAllMocks();
+  vi.useFakeTimers();
   mockedUtils.ROWS = 6;
   mockedUtils.COLS = 6;
   mockedUtils.generateRegions.mockReturnValue(defaultRegions);
@@ -32,7 +33,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  jest.useRealTimers();
+  vi.useRealTimers();
 });
 
 describe('useShikaku', () => {
@@ -170,7 +171,7 @@ describe('useShikaku', () => {
     });
     for (let i = 0; i < 10; i++) {
       act(() => {
-        jest.advanceTimersByTime(200);
+        vi.advanceTimersByTime(200);
       });
     }
     expect(result.current.autoSolving).toBe(false);

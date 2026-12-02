@@ -2,10 +2,11 @@ import { act, renderHook } from '@testing-library/react';
 import { useNurikabe } from '../useNurikabe';
 import type { Grid } from '../types';
 import * as utils from '../utils';
+import { vi } from 'vitest';
 
-jest.mock('../utils');
+vi.mock('../utils');
 
-const mockedUtils = jest.mocked(utils);
+const mockedUtils = vi.mocked(utils, true);
 
 const mockSolution: Grid = Array.from({ length: 6 }, () =>
   Array.from({ length: 6 }, () => ({
@@ -18,7 +19,7 @@ mockSolution[0][0] = { state: 'numbered', value: 2, islandId: 0 };
 mockSolution[0][1] = { state: 'numbered', value: 2, islandId: 0 };
 
 beforeEach(() => {
-  jest.clearAllMocks();
+  vi.clearAllMocks();
   mockedUtils.SIZE = 6;
   mockedUtils.generatePuzzle.mockReturnValue(mockSolution);
   mockedUtils.checkWin.mockReturnValue(false);
@@ -92,7 +93,7 @@ describe('useNurikabe', () => {
   });
 
   it('autoSolve starts and stops', () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     const { result } = renderHook(() => useNurikabe());
     act(() => {
       result.current.autoSolve();
@@ -102,21 +103,21 @@ describe('useNurikabe', () => {
       result.current.autoSolve();
     });
     expect(result.current.autoSolving).toBe(false);
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('autoSolve runs to completion advancing timers', () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     const { result } = renderHook(() => useNurikabe());
     act(() => {
       result.current.autoSolve();
     });
     for (let i = 0; i < 80; i++) {
       act(() => {
-        jest.advanceTimersByTime(200);
+        vi.advanceTimersByTime(200);
       });
     }
     expect(result.current.autoSolving).toBe(false);
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 });

@@ -16,6 +16,7 @@ import {
   rowBestResponses,
 } from '../game';
 import type { GameId } from '../types';
+import { vi } from 'vitest';
 
 describe('gameById', () => {
   it('returns a preset game by id', () => {
@@ -195,12 +196,12 @@ describe('quizFeedback', () => {
 
 describe('randomGame', () => {
   it('generates a deterministic challenge when randomness is fixed', () => {
-    jest.spyOn(Math, 'random').mockReturnValue(0.999);
+    vi.spyOn(Math, 'random').mockReturnValue(0.999);
     const game = randomGame();
     expect(game.id).toBe('challenge');
     expect(game.name).toBe('Random Challenge');
     expect(game.rowStrategies[0].label).toBe('Attack');
     expect(game.payoffs[0][0][0]).toBe(4);
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 });

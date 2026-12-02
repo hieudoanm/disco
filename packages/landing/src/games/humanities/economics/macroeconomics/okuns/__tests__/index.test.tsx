@@ -1,8 +1,9 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { OkunLab } from '../index';
+import { vi } from 'vitest';
 
-jest.mock('../game', () => {
-  const actual = jest.requireActual('../game');
+vi.mock('../game', async () => {
+  const actual = await vi.importActual<typeof import('../game')>('../game');
   return {
     ...actual,
     sampleStartGap: () => 1,

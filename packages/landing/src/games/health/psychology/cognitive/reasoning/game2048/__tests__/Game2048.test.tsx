@@ -1,13 +1,14 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { Game2048 } from '..';
+import { vi } from 'vitest';
 
 describe('Game2048', () => {
   beforeEach(() => {
-    jest.spyOn(Math, 'random').mockReturnValue(0.5);
+    vi.spyOn(Math, 'random').mockReturnValue(0.5);
   });
 
   afterEach(() => {
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   it('renders the scoreboard', () => {
@@ -83,26 +84,26 @@ describe('Game2048', () => {
   });
 
   it('starts and stops auto play with the Auto/Stop button', () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     render(<Game2048 />);
     fireEvent.click(screen.getByText('Auto'));
     act(() => {
-      jest.advanceTimersByTime(150);
+      vi.advanceTimersByTime(150);
     });
     expect(screen.getByText('Stop')).toBeInTheDocument();
     fireEvent.click(screen.getByText('Stop'));
     expect(screen.getByText('Auto')).toBeInTheDocument();
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('toggles auto play with the a key', () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     render(<Game2048 />);
     const wrapper = screen.getByText('Score:').closest('div')?.parentElement;
     if (wrapper) fireEvent.keyDown(wrapper, { key: 'a' });
     expect(screen.getByText('Stop')).toBeInTheDocument();
     if (wrapper) fireEvent.keyDown(wrapper, { key: 'a' });
     expect(screen.getByText('Auto')).toBeInTheDocument();
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 });

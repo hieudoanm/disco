@@ -10,7 +10,7 @@
 | Data      | TanStack Query (fetch), IndexedDB via `idb` (store) |
 | ML        | ONNX Runtime Web + MediaPipe Hands                  |
 | Desktop   | Tauri 2 (updater, dialog, notification plugins)     |
-| Testing   | Jest (+ React Testing Library), Playwright          |
+| Testing   | Vitest (+ React Testing Library), Playwright        |
 
 ## Directory Structure
 
@@ -35,13 +35,15 @@ App Router with static export:
 
 - `/` — marketing home (hero, features, how-it-works, CTA)
 - `/games` — games hub (subject index; the former `/` course grid)
-- `/games/languages`, `/games/music`, `/games/history`, `/games/economics`, `/games/psychology` — one page per
-  game (or hub) under `games/`, rendering its feature directly
+- `/games/languages`, `/games/music`, `/games/history`, `/games/economics`,
+  `/games/psychology` — one page per game (or hub) under `games/`, rendering its
+  feature directly
 - `/games/languages/english` — dictionary under the languages hub
 - `/games/languages/sign` — sign-language recognition under the languages hub
-- `/games/economics/<category>` — theory page (from the `economics` app's `(theory)`)
-- `/games/economics/<category>/<game>` — game play route (from the `economics` app's
-  `(games)`), e.g. `/games/economics/prisoners-dilemma/versus`
+- `/games/economics/<category>` — theory page (from the `economics` app's
+  `(theory)`)
+- `/games/economics/<category>/<game>` — game play route (from the `economics`
+  app's `(games)`), e.g. `/games/economics/prisoners-dilemma/versus`
 - `error.tsx` / `not-found.tsx` / `forbidden.tsx` / `unauthorized.tsx` /
   `default.tsx` / `global-error.tsx` — error shells
 - `loading.tsx` — route-level loading state

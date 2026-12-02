@@ -1,7 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { SnellenChart } from '../index';
+import { vi } from 'vitest';
 
-jest.spyOn(Math, 'random').mockReturnValue(0.5);
+vi.spyOn(Math, 'random').mockReturnValue(0.5);
 
 describe('SnellenChart', () => {
   it('renders the chart header', () => {

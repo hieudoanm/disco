@@ -1,5 +1,6 @@
 import { SIZE, generatePuzzle, isComplete } from '../utils';
 import { Grid } from '../types';
+import { vi } from 'vitest';
 
 describe('Fillomino utils', () => {
   describe('SIZE', () => {
@@ -33,19 +34,19 @@ describe('Fillomino utils', () => {
     });
 
     it('generates different puzzles with different random seeds', () => {
-      jest.spyOn(Math, 'random').mockReturnValue(0.1);
+      vi.spyOn(Math, 'random').mockReturnValue(0.1);
       const first = generatePuzzle();
-      jest.restoreAllMocks();
-      jest.spyOn(Math, 'random').mockReturnValue(0.9);
+      vi.restoreAllMocks();
+      vi.spyOn(Math, 'random').mockReturnValue(0.9);
       const second = generatePuzzle();
-      jest.restoreAllMocks();
+      vi.restoreAllMocks();
       expect(first.solution).not.toEqual(second.solution);
     });
 
     it('fits=false path triggered when out of bounds', () => {
-      jest.spyOn(Math, 'random').mockReturnValue(0.1);
+      vi.spyOn(Math, 'random').mockReturnValue(0.1);
       const { solution } = generatePuzzle();
-      jest.restoreAllMocks();
+      vi.restoreAllMocks();
       for (const row of solution) {
         for (const cell of row) {
           expect(cell).not.toBeNull();
@@ -60,9 +61,9 @@ describe('Fillomino utils', () => {
     });
 
     it('region size correction loop runs', () => {
-      jest.spyOn(Math, 'random').mockReturnValue(0.7);
+      vi.spyOn(Math, 'random').mockReturnValue(0.7);
       const { solution } = generatePuzzle();
-      jest.restoreAllMocks();
+      vi.restoreAllMocks();
       for (const row of solution) {
         for (const cell of row) {
           expect(cell).not.toBeNull();
@@ -71,9 +72,9 @@ describe('Fillomino utils', () => {
     });
 
     it('horizontal placement preferred with low random', () => {
-      jest.spyOn(Math, 'random').mockReturnValue(0.1);
+      vi.spyOn(Math, 'random').mockReturnValue(0.1);
       const { solution } = generatePuzzle();
-      jest.restoreAllMocks();
+      vi.restoreAllMocks();
       for (const row of solution) {
         for (const cell of row) {
           expect(cell).not.toBeNull();
@@ -82,9 +83,9 @@ describe('Fillomino utils', () => {
     });
 
     it('vertical placement preferred with high random', () => {
-      jest.spyOn(Math, 'random').mockReturnValue(0.8);
+      vi.spyOn(Math, 'random').mockReturnValue(0.8);
       const { solution } = generatePuzzle();
-      jest.restoreAllMocks();
+      vi.restoreAllMocks();
       for (const row of solution) {
         for (const cell of row) {
           expect(cell).not.toBeNull();
@@ -94,12 +95,12 @@ describe('Fillomino utils', () => {
 
     it('fits=false path triggered when occupied', () => {
       let callCount = 0;
-      jest.spyOn(Math, 'random').mockImplementation(() => {
+      vi.spyOn(Math, 'random').mockImplementation(() => {
         callCount++;
         return callCount % 2 === 0 ? 0.1 : 0.9;
       });
       const { solution } = generatePuzzle();
-      jest.restoreAllMocks();
+      vi.restoreAllMocks();
       for (const row of solution) {
         for (const cell of row) {
           expect(cell).not.toBeNull();

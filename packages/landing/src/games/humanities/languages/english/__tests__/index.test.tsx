@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { FC, ReactNode } from 'react';
 import { LanguagesEnglish } from '../index';
+import { vi } from 'vitest';
 
 const WORD_DATA = {
   word: 'hello',
@@ -17,7 +18,7 @@ const WORD_DATA = {
   ],
 };
 
-const fetchMock = jest.fn();
+const fetchMock = vi.fn();
 
 global.fetch = fetchMock as unknown as typeof global.fetch;
 
@@ -31,7 +32,7 @@ const Wrapper: FC<{ children: ReactNode }> = ({ children }) => {
 };
 
 beforeEach(() => {
-  jest.clearAllMocks();
+  vi.clearAllMocks();
   fetchMock.mockResolvedValue({
     ok: true,
     json: async () => WORD_DATA,

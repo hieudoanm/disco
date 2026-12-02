@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen, waitFor } from '@testing-library/react';
 import { FC, ReactNode } from 'react';
 import LanguagePage, { generateStaticParams } from '../page';
+import { vi } from 'vitest';
 
 const WORDS = [
   { language: 'korean', front: '안녕', back: 'hello' },
@@ -9,7 +10,7 @@ const WORDS = [
   { language: 'spanish', front: 'hola', back: 'hello' },
 ];
 
-const fetchMock = jest.fn().mockResolvedValue({
+const fetchMock = vi.fn().mockResolvedValue({
   ok: true,
   json: async () => WORDS,
 });

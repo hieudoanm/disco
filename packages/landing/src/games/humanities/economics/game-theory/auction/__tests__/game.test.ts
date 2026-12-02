@@ -8,24 +8,25 @@ import {
   sampleTrueValue,
   shadeBid,
 } from '../game';
+import { vi } from 'vitest';
 
 describe('sampleTrueValue', () => {
   it('returns a value within the auctionable range', () => {
-    jest.spyOn(Math, 'random').mockReturnValue(0);
+    vi.spyOn(Math, 'random').mockReturnValue(0);
     expect(sampleTrueValue()).toBe(MIN_VALUE);
-    jest.spyOn(Math, 'random').mockReturnValue(0.999);
+    vi.spyOn(Math, 'random').mockReturnValue(0.999);
     expect(sampleTrueValue()).toBe(MAX_VALUE);
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 });
 
 describe('sampleEstimate', () => {
   it('returns an estimate near the true value but never below 1', () => {
-    jest.spyOn(Math, 'random').mockReturnValue(0);
+    vi.spyOn(Math, 'random').mockReturnValue(0);
     expect(sampleEstimate(100)).toBe(75);
-    jest.spyOn(Math, 'random').mockReturnValue(0.999);
+    vi.spyOn(Math, 'random').mockReturnValue(0.999);
     expect(sampleEstimate(1)).toBe(26);
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 });
 

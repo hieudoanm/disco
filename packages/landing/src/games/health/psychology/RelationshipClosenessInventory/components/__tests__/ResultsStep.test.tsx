@@ -1,10 +1,11 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { ResultsStep } from '../ResultsStep';
 import { INFLUENCE_ITEMS, PLAN_ITEMS, computeScores } from '../../utils';
+import { vi } from 'vitest';
 
 describe('ResultsStep', () => {
   it('summarises subscales and resets', () => {
-    const onReset = jest.fn();
+    const onReset = vi.fn();
     render(
       <ResultsStep
         scores={computeScores(

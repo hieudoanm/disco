@@ -1,14 +1,17 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { Roulette } from '../index';
 import { spinNumber } from '../utils';
+import { vi, type Mock } from 'vitest';
 
-jest.mock('../utils', () => {
-  const actual = jest.requireActual('../utils');
-  return { ...actual, spinNumber: jest.fn() };
+vi.mock('../utils', async () => {
+  const actual = await vi.importActual<typeof import('../utils')>('../utils');
+  return { ...actual, spinNumber: vi.fn() };
 });
 
-const { spinNumber: mockedSpin } = jest.requireMock('../utils') as {
-  spinNumber: jest.Mock;
+const { spinNumber: mockedSpin } = (await vi.importMock<
+  typeof import('../utils')
+>('../utils')) as {
+  spinNumber: Mock;
 };
 
 describe('Roulette', () => {

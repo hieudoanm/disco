@@ -1,10 +1,11 @@
 import { act, renderHook } from '@testing-library/react';
 import { useMasyu } from '../useMasyu';
 import * as utils from '../utils';
+import { vi } from 'vitest';
 
-jest.mock('../utils');
+vi.mock('../utils');
 
-const mockedUtils = jest.mocked(utils);
+const mockedUtils = vi.mocked(utils, true);
 
 const mockSolution = Array.from({ length: 7 }, () => Array(7).fill(false));
 mockSolution[2][2] = true;
@@ -22,7 +23,7 @@ const mockPearls = [
 ];
 
 beforeEach(() => {
-  jest.clearAllMocks();
+  vi.clearAllMocks();
   mockedUtils.SIZE = 7;
   mockedUtils.generatePuzzle.mockReturnValue({
     pearls: mockPearls,
@@ -92,7 +93,7 @@ describe('useMasyu', () => {
   });
 
   it('autoSolve starts and stops', () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     const { result } = renderHook(() => useMasyu());
     act(() => {
       result.current.autoSolve();
@@ -102,26 +103,26 @@ describe('useMasyu', () => {
       result.current.autoSolve();
     });
     expect(result.current.autoSolving).toBe(false);
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('autoSolve runs to completion advancing timers', () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     const { result } = renderHook(() => useMasyu());
     act(() => {
       result.current.autoSolve();
     });
     for (let i = 0; i < 60; i++) {
       act(() => {
-        jest.advanceTimersByTime(200);
+        vi.advanceTimersByTime(200);
       });
     }
     expect(result.current.autoSolving).toBe(false);
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('autoSolve triggers win during playback', () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     let callCount = 0;
     mockedUtils.checkWin.mockImplementation(() => {
       callCount++;
@@ -133,11 +134,11 @@ describe('useMasyu', () => {
     });
     for (let i = 0; i < 20; i++) {
       act(() => {
-        jest.advanceTimersByTime(200);
+        vi.advanceTimersByTime(200);
       });
       if (result.current.won) break;
     }
     expect(result.current.won).toBe(true);
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 });

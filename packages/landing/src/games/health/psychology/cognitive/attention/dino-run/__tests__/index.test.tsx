@@ -2,10 +2,11 @@ import { fireEvent, render, screen } from '@testing-library/react';
 
 import { DinoRun } from '..';
 import { useDinoRun } from '../useDinoRun';
+import { vi } from 'vitest';
 
-jest.mock('../useDinoRun');
+vi.mock('../useDinoRun');
 
-const mockedHook = jest.mocked(useDinoRun);
+const mockedHook = vi.mocked(useDinoRun, true);
 
 const buildState = (overrides = {}) => ({
   canvasRef: { current: document.createElement('canvas') },
@@ -14,9 +15,9 @@ const buildState = (overrides = {}) => ({
   best: 0,
   tier: 1,
   load: 'Calm',
-  hop: jest.fn(),
-  start: jest.fn(),
-  onKeyDown: jest.fn(),
+  hop: vi.fn(),
+  start: vi.fn(),
+  onKeyDown: vi.fn(),
   ...overrides,
 });
 
@@ -28,7 +29,7 @@ const mockState = (overrides = {}) => {
 };
 
 beforeEach(() => {
-  jest.clearAllMocks();
+  vi.clearAllMocks();
   mockState();
 });
 

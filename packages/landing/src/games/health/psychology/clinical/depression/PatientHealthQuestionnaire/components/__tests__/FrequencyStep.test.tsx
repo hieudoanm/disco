@@ -1,10 +1,11 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { FrequencyStep } from '../FrequencyStep';
 import { PHQ_ITEMS, PHQ_OPTIONS } from '../../utils';
+import { vi } from 'vitest';
 
 describe('FrequencyStep', () => {
   it('reports frequency clicks', () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     render(
       <FrequencyStep
         items={PHQ_ITEMS}

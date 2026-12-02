@@ -3,24 +3,25 @@ import { act, renderHook } from '@testing-library/react';
 import * as draw from '../draw';
 import * as game from '../game';
 import { attentionLoad, useDinoRun } from '../useDinoRun';
+import { vi, type MockInstance, type Mock } from 'vitest';
 
-jest.mock('../draw', () => ({
-  ...jest.requireActual('../draw'),
-  draw: jest.fn(),
+vi.mock('../draw', async () => ({
+  ...(await vi.importActual<typeof import('../draw')>('../draw')),
+  draw: vi.fn(),
 }));
 
-jest.mock('../game', () => ({
-  ...jest.requireActual('../game'),
-  checkCollision: jest.fn(() => false),
+vi.mock('../game', async () => ({
+  ...(await vi.importActual<typeof import('../game')>('../game')),
+  checkCollision: vi.fn(() => false),
 }));
 
 const stubContext = () =>
   ({
-    clearRect: jest.fn(),
-    fillRect: jest.fn(),
-    save: jest.fn(),
-    restore: jest.fn(),
-    scale: jest.fn(),
+    clearRect: vi.fn(),
+    fillRect: vi.fn(),
+    save: vi.fn(),
+    restore: vi.fn(),
+    scale: vi.fn(),
     fillStyle: '',
     globalAlpha: 1,
   }) as unknown as CanvasRenderingContext2D;
@@ -28,9 +29,9 @@ const stubContext = () =>
 const makeCanvas = (withContext = true): HTMLCanvasElement => {
   const canvas = document.createElement('canvas');
 
-  jest
-    .spyOn(canvas, 'getContext')
-    .mockReturnValue(withContext ? stubContext() : (null as never));
+  vi.spyOn(canvas, 'getContext').mockReturnValue(
+    withContext ? stubContext() : (null as never)
+  );
 
   return canvas;
 };
@@ -40,23 +41,23 @@ const COLLIDE_AFTER = 12;
 const key = (value: string) =>
   ({
     key: value,
-    preventDefault: jest.fn(),
+    preventDefault: vi.fn(),
   }) as unknown as React.KeyboardEvent;
 
 describe('useDinoRun', () => {
-  let frames: jest.SpyInstance<number, [FrameRequestCallback]>;
+  let frames: MockInstance<typeof requestAnimationFrame>;
 
   beforeEach(() => {
-    jest.clearAllMocks();
-    jest.mocked(game.checkCollision).mockReturnValue(false);
-    frames = jest
+    vi.clearAllMocks();
+    vi.mocked(game.checkCollision, true).mockReturnValue(false);
+    frames = vi
       .spyOn(window, 'requestAnimationFrame')
       .mockImplementation(() => 1);
-    jest.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {});
+    vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {});
   });
 
   afterEach(() => {
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   const flush = (result: { current: ReturnType<typeof useDinoRun> }) => {
@@ -125,7 +126,7 @@ describe('useDinoRun', () => {
   it('ends the run on a collision and banks the best score', () => {
     let steps = 0;
 
-    jest.mocked(game.checkCollision).mockImplementation(() => {
+    vi.mocked(game.checkCollision, true).mockImplementation(() => {
       steps += 1;
 
       return steps > COLLIDE_AFTER;
@@ -150,7 +151,7 @@ describe('useDinoRun', () => {
   });
 
   it('does not jump once the run is over', () => {
-    jest.mocked(game.checkCollision).mockReturnValue(true);
+    vi.mocked(game.checkCollision, true).mockReturnValue(true);
     const { result } = mount();
 
     act(() => {
@@ -208,7 +209,7 @@ describe('useDinoRun', () => {
     });
 
     expect(
-      (event as unknown as { preventDefault: jest.Mock }).preventDefault
+      (event as unknown as { preventDefault: Mock }).preventDefault
     ).toHaveBeenCalled();
     expect(result.current.phase).toBe('running');
   });
@@ -223,7 +224,7 @@ describe('useDinoRun', () => {
 
     expect(result.current.phase).toBe('idle');
     expect(
-      (event as unknown as { preventDefault: jest.Mock }).preventDefault
+      (event as unknown as { preventDefault: Mock }).preventDefault
     ).not.toHaveBeenCalled();
   });
 

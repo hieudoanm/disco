@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { FC, ReactNode } from 'react';
 import { Languages } from '../index';
 import { FlashCard } from '../utils';
+import { vi } from 'vitest';
 
 const WORDS: FlashCard[] = [
   { language: 'korean', front: '안녕', back: 'hello' },
@@ -10,7 +11,7 @@ const WORDS: FlashCard[] = [
   { language: 'spanish', front: 'hola', back: 'hello' },
 ];
 
-const fetchMock = jest.fn().mockResolvedValue({
+const fetchMock = vi.fn().mockResolvedValue({
   ok: true,
   json: async () => WORDS,
 });

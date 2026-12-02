@@ -3,13 +3,14 @@ import { act, renderHook } from '@testing-library/react';
 import { MATCH_FLIP_DELAY, MISS_FLIP_DELAY, TICK_INTERVAL } from '../constants';
 import { useMemoryMatch } from '../useMemoryMatch';
 import { Card, createCards } from '../utils';
+import { vi } from 'vitest';
 
-jest.mock('../utils', () => ({
-  ...jest.requireActual<typeof import('../utils')>('../utils'),
-  createCards: jest.fn(),
+vi.mock('../utils', async () => ({
+  ...(await vi.importActual<typeof import('../utils')>('../utils')),
+  createCards: vi.fn(),
 }));
 
-const mockedCreateCards = jest.mocked(createCards);
+const mockedCreateCards = vi.mocked(createCards, true);
 
 const buildCards = (pairs: number): Card[] =>
   Array.from({ length: pairs * 2 }, (_, index) => ({
@@ -35,19 +36,19 @@ const clearBoard = (result: { current: ReturnType<typeof useMemoryMatch> }) => {
     clickIn(result, index);
     clickIn(result, index + 1);
     act(() => {
-      jest.advanceTimersByTime(MATCH_FLIP_DELAY);
+      vi.advanceTimersByTime(MATCH_FLIP_DELAY);
     });
   }
 };
 
 beforeEach(() => {
-  jest.useFakeTimers();
+  vi.useFakeTimers();
   mockedCreateCards.mockReset();
   mockedCreateCards.mockReturnValue(TWO_PAIRS);
 });
 
 afterEach(() => {
-  jest.useRealTimers();
+  vi.useRealTimers();
 });
 
 describe('useMemoryMatch setup', () => {
@@ -70,7 +71,7 @@ describe('useMemoryMatch setup', () => {
     const { result } = renderHook(() => useMemoryMatch());
 
     act(() => {
-      jest.advanceTimersByTime(TICK_INTERVAL * 3);
+      vi.advanceTimersByTime(TICK_INTERVAL * 3);
     });
 
     expect(result.current.timer).toBe(3);
@@ -81,7 +82,7 @@ describe('useMemoryMatch setup', () => {
 
     unmount();
 
-    expect(() => jest.advanceTimersByTime(TICK_INTERVAL * 5)).not.toThrow();
+    expect(() => vi.advanceTimersByTime(TICK_INTERVAL * 5)).not.toThrow();
   });
 });
 
@@ -111,7 +112,7 @@ describe('useMemoryMatch card clicks', () => {
     clickIn(result, 0);
     clickIn(result, 1);
     act(() => {
-      jest.advanceTimersByTime(MATCH_FLIP_DELAY);
+      vi.advanceTimersByTime(MATCH_FLIP_DELAY);
     });
 
     const pair = result.current.cards.filter((card) =>
@@ -128,7 +129,7 @@ describe('useMemoryMatch card clicks', () => {
     clickIn(result, 0);
     clickIn(result, 2);
     act(() => {
-      jest.advanceTimersByTime(MISS_FLIP_DELAY);
+      vi.advanceTimersByTime(MISS_FLIP_DELAY);
     });
 
     expect(result.current.cards.some((card) => card.flipped)).toBe(false);
@@ -148,7 +149,7 @@ describe('useMemoryMatch card clicks', () => {
     const timer = result.current.timer;
 
     act(() => {
-      jest.advanceTimersByTime(TICK_INTERVAL * 3);
+      vi.advanceTimersByTime(TICK_INTERVAL * 3);
     });
 
     expect(result.current.timer).toBe(timer);
@@ -177,7 +178,7 @@ describe('useMemoryMatch card clicks', () => {
     clickIn(result, 0);
     clickIn(result, 1);
     act(() => {
-      jest.advanceTimersByTime(MATCH_FLIP_DELAY);
+      vi.advanceTimersByTime(MATCH_FLIP_DELAY);
     });
     clickIn(result, 0);
 
@@ -262,7 +263,7 @@ describe('useMemoryMatch settings', () => {
     clickIn(result, 0);
     clickIn(result, 2);
     act(() => {
-      jest.advanceTimersByTime(MISS_FLIP_DELAY);
+      vi.advanceTimersByTime(MISS_FLIP_DELAY);
     });
     act(() => {
       result.current.newGame();

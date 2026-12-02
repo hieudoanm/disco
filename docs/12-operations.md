@@ -9,15 +9,15 @@ pnpm dev   # dev server on :3000
 
 ## Commands
 
-| Command                               | Purpose                                   |
-| ------------------------------------- | ----------------------------------------- |
-| `pnpm dev`                            | Next.js dev server (Turbopack)            |
-| `pnpm build`                          | Static export to `out/`                   |
-| `pnpm test`                           | Jest unit tests (80% coverage thresholds) |
-| `pnpm test:e2e`                       | Playwright e2e tests                      |
-| `pnpm lint`                           | ESLint with auto-fix                      |
-| `pnpm format`                         | Prettier                                  |
-| `pnpm tauri dev` / `pnpm tauri build` | Desktop shell                             |
+| Command                               | Purpose                                     |
+| ------------------------------------- | ------------------------------------------- |
+| `pnpm dev`                            | Next.js dev server (Turbopack)              |
+| `pnpm build`                          | Static export to `out/`                     |
+| `pnpm test`                           | Vitest unit tests (80% coverage thresholds) |
+| `pnpm test:e2e`                       | Playwright e2e tests                        |
+| `pnpm lint`                           | ESLint with auto-fix                        |
+| `pnpm format`                         | Prettier                                    |
+| `pnpm tauri dev` / `pnpm tauri build` | Desktop shell                               |
 
 ## Coding Conventions
 
@@ -42,13 +42,13 @@ pnpm dev   # dev server on :3000
   each page (`page.test.tsx`, `error.test.tsx`, `not-found.test.tsx`); pages in
   route groups (`(app)`, `(info)`) colocate `__tests__/page.test.tsx` in the
   same folder.
-- Jest treats every file inside `__tests__/` as a suite: keep shared fixtures in
-  `<feature>/testing/`, not in `__tests__/`.
+- Vitest treats every file inside `__tests__/` as a suite: keep shared fixtures
+  in `<feature>/testing/`, not in `__tests__/`.
 - Name tests as behaviour specs; pure utils get exhaustive edge-case tests;
   component tests assert user-visible output via Testing Library queries.
-- IndexedDB is available in Jest through `fake-indexeddb` (auto-loaded in
-  `jest.setup.ts`)
-- Keep global coverage ≥ 80% — enforced by `jest.config.ts`
+- IndexedDB is available in Vitest through `fake-indexeddb` (auto-loaded in
+  `vitest.setup.ts`)
+- Keep global coverage ≥ 80% — enforced by `vitest.config.ts`
 
 ## Docs
 

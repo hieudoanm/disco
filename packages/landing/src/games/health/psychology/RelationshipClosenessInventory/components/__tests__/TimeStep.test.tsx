@@ -1,10 +1,11 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { TimeStep } from '../TimeStep';
 import { TIME_SLOTS } from '../../utils';
+import { vi } from 'vitest';
 
 describe('TimeStep', () => {
   it('clamps hour entries to zero or above', () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     render(
       <TimeStep
         values={TIME_SLOTS.map(() => ({ hours: 0, minutes: 0 }))}

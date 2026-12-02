@@ -1,17 +1,20 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { freshShuffledDeck } from '../utils';
 import { HiLo } from '../index';
+import { vi, type Mock } from 'vitest';
 
-jest.mock('../utils', () => {
-  const actual = jest.requireActual('../utils');
+vi.mock('../utils', async () => {
+  const actual = await vi.importActual<typeof import('../utils')>('../utils');
   return {
     ...actual,
-    freshShuffledDeck: jest.fn(() => actual.freshShuffledDeck()),
+    freshShuffledDeck: vi.fn(() => actual.freshShuffledDeck()),
   };
 });
 
-const { freshShuffledDeck: mockedDeck } = jest.requireMock('../utils') as {
-  freshShuffledDeck: jest.Mock;
+const { freshShuffledDeck: mockedDeck } = (await vi.importMock<
+  typeof import('../utils')
+>('../utils')) as {
+  freshShuffledDeck: Mock;
 };
 
 describe('HiLo', () => {

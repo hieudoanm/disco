@@ -9,6 +9,7 @@ import {
   shouldMove,
   simulateMacro,
 } from '../game';
+import { vi } from 'vitest';
 
 describe('computeNPV', () => {
   it('discounts the expected wage gap over the horizon minus the moving cost', () => {
@@ -85,7 +86,7 @@ describe('simulateMacro', () => {
 
 describe('generateQuizParams', () => {
   it('draws parameters within the configured ranges', () => {
-    jest.spyOn(Math, 'random').mockReturnValue(0.5);
+    vi.spyOn(Math, 'random').mockReturnValue(0.5);
     const params = generateQuizParams();
     expect(params.w0).toBeGreaterThanOrEqual(20000);
     expect(params.w0).toBeLessThanOrEqual(50000);
@@ -95,7 +96,7 @@ describe('generateQuizParams', () => {
     expect(params.m).toBeLessThanOrEqual(15000);
     expect(params.p).toBeGreaterThanOrEqual(0.7);
     expect(params.p).toBeLessThanOrEqual(1);
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 });
 

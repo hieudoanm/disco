@@ -2,27 +2,28 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 
 import { mockThree } from '../three.mock';
 import { Attractors } from '../index';
+import { vi } from 'vitest';
 
-jest.mock('three', () => mockThree);
-jest.mock('three/addons/controls/OrbitControls.js', () => ({
+vi.mock('three', () => mockThree);
+vi.mock('three/addons/controls/OrbitControls.js', () => ({
   OrbitControls: class MockOrbitControls {
     enableDamping = false;
     dampingFactor = 0;
     autoRotate = false;
     autoRotateSpeed = 0;
-    update = jest.fn();
+    update = vi.fn();
   },
 }));
 
 describe('Attractors', () => {
   beforeEach(() => {
-    window.requestAnimationFrame = jest.fn(() => 1) as never;
-    window.cancelAnimationFrame = jest.fn() as never;
+    window.requestAnimationFrame = vi.fn(() => 1) as never;
+    window.cancelAnimationFrame = vi.fn() as never;
   });
 
   afterEach(() => {
     cleanup();
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   it('renders the scene container and an attractor select', () => {

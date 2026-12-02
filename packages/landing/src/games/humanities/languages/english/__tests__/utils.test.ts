@@ -1,4 +1,5 @@
 import { fetchWord, groupByPartOfSpeech, wordUrl, Word } from '../utils';
+import { vi } from 'vitest';
 
 describe('wordUrl', () => {
   it('builds lowercased trimmed url', () => {
@@ -15,7 +16,7 @@ describe('fetchWord', () => {
 
   it('returns parsed word', async () => {
     const data: Word = { word: 'hi', results: [] };
-    global.fetch = jest.fn().mockResolvedValue({
+    global.fetch = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => data,
     }) as unknown as typeof global.fetch;
@@ -23,7 +24,7 @@ describe('fetchWord', () => {
   });
 
   it('maps network failure to Fetch Error', async () => {
-    global.fetch = jest
+    global.fetch = vi
       .fn()
       .mockRejectedValue(
         new TypeError('offline')
@@ -32,7 +33,7 @@ describe('fetchWord', () => {
   });
 
   it('maps bad json to JSON Error', async () => {
-    global.fetch = jest.fn().mockResolvedValue({
+    global.fetch = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => {
         throw new SyntaxError('unexpected token');

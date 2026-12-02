@@ -1,8 +1,9 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MigrationGame } from '../index';
+import { vi } from 'vitest';
 
-jest.mock('../game', () => {
-  const actual = jest.requireActual('../game');
+vi.mock('../game', async () => {
+  const actual = await vi.importActual<typeof import('../game')>('../game');
   return {
     ...actual,
     generateQuizParams: () => ({ w0: 30000, w1: 46000, m: 5000, p: 0.8 }),

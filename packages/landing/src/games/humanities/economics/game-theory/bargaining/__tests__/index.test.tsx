@@ -1,8 +1,9 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { UltimatumGame } from '../index';
+import { vi } from 'vitest';
 
-jest.mock('../game', () => ({
-  ...jest.requireActual('../game'),
+vi.mock('../game', async () => ({
+  ...(await vi.importActual<typeof import('../game')>('../game')),
   randomThreshold: () => 30,
 }));
 

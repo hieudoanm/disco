@@ -1,9 +1,10 @@
 import { TOTAL_ROUNDS } from '../constants';
 import { createInitialState, gameReducer, RpsState } from '../reducer';
 import type { Move } from '../types';
+import { vi } from 'vitest';
 
-jest.mock('../game', () => {
-  const actual = jest.requireActual('../game');
+vi.mock('../game', async () => {
+  const actual = await vi.importActual<typeof import('../game')>('../game');
   return {
     ...actual,
     botMove: (_id: unknown, _round: number, _history: Move[]) => 'scissors',

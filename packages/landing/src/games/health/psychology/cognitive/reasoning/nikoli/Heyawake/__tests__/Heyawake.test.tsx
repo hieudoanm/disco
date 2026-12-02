@@ -1,12 +1,13 @@
-jest.mock('../useHeyawake', () => ({
-  useHeyawake: jest.fn(),
+vi.mock('../useHeyawake', () => ({
+  useHeyawake: vi.fn(),
 }));
 
 import { render, screen } from '@testing-library/react';
 import { useHeyawake } from '../useHeyawake';
 import { Heyawake } from '..';
+import { vi } from 'vitest';
 
-const mockedHook = jest.mocked(useHeyawake);
+const mockedHook = vi.mocked(useHeyawake, true);
 
 const baseReturn = {
   grid: Array.from({ length: 6 }, () =>
@@ -22,14 +23,14 @@ const baseReturn = {
   won: false,
   size: 6,
   autoSolving: false,
-  toggle: jest.fn(),
-  undo: jest.fn(),
-  autoSolve: jest.fn(),
-  newGame: jest.fn(),
+  toggle: vi.fn(),
+  undo: vi.fn(),
+  autoSolve: vi.fn(),
+  newGame: vi.fn(),
 };
 
 beforeEach(() => {
-  jest.clearAllMocks();
+  vi.clearAllMocks();
   mockedHook.mockReturnValue({ ...baseReturn });
 });
 

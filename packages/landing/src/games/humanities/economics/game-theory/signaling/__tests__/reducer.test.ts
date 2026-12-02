@@ -1,7 +1,8 @@
 import { createInitialState, gameReducer, GameState } from '../reducer';
+import { vi } from 'vitest';
 
-jest.mock('../game', () => {
-  const actual = jest.requireActual('../game');
+vi.mock('../game', async () => {
+  const actual = await vi.importActual<typeof import('../game')>('../game');
   return {
     ...actual,
     scheduleCandidates: () => [

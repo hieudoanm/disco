@@ -1,7 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import WordlePage from '../page';
+import { vi } from 'vitest';
 
-jest.mock('@/games/humanities/geography/nyt-wordle', () => ({
+vi.mock('@/games/humanities/geography/nyt-wordle', () => ({
   Wordle: () => <div data-testid="wordle-mock" />,
 }));
 

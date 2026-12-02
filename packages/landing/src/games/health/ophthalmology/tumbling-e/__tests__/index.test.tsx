@@ -1,8 +1,9 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { TumblingEChart } from '../index';
+import { vi } from 'vitest';
 
-jest.mock('../utils', () => ({
-  generateChart: jest.fn().mockReturnValue([
+vi.mock('../utils', () => ({
+  generateChart: vi.fn().mockReturnValue([
     { size: 'text-[9rem]', count: 1, label: '20/200', directions: ['up'] },
     {
       size: 'text-[6rem]',

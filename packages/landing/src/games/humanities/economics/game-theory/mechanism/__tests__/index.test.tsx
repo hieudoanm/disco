@@ -1,17 +1,17 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { RevelationGame } from '../index';
+import { vi } from 'vitest';
 
 const mockValues = (values: number[]): void => {
   const sequence = values.map((v) => v / 100);
-  jest
-    .spyOn(Math, 'random')
+  vi.spyOn(Math, 'random')
     .mockReturnValueOnce(sequence[0])
     .mockReturnValueOnce(sequence[1])
     .mockReturnValueOnce(sequence[2]);
 };
 
 afterEach(() => {
-  jest.restoreAllMocks();
+  vi.restoreAllMocks();
 });
 
 describe('RevelationGame', () => {
@@ -68,7 +68,7 @@ describe('RevelationGame', () => {
   });
 
   it('reaches the results screen after all rounds and restarts', () => {
-    jest.spyOn(Math, 'random').mockImplementation(() => 0.9);
+    vi.spyOn(Math, 'random').mockImplementation(() => 0.9);
     render(<RevelationGame />);
     for (let round = 0; round < 5; round++) {
       fireEvent.click(screen.getByTestId('rule-equal'));

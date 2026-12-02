@@ -1,10 +1,11 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { OptionsStep } from '../OptionsStep';
 import { DAS_ITEMS } from '../../utils';
+import { vi } from 'vitest';
 
 describe('OptionsStep', () => {
   it('reports option clicks by index', () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     render(
       <OptionsStep
         items={DAS_ITEMS}

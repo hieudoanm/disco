@@ -1,12 +1,13 @@
-jest.mock('../useNorinori', () => ({
-  useNorinori: jest.fn(),
+vi.mock('../useNorinori', () => ({
+  useNorinori: vi.fn(),
 }));
 
 import { render, screen } from '@testing-library/react';
 import { useNorinori } from '../useNorinori';
 import { Norinori } from '..';
+import { vi } from 'vitest';
 
-const mockedHook = jest.mocked(useNorinori);
+const mockedHook = vi.mocked(useNorinori, true);
 
 const baseReturn = {
   grid: Array.from({ length: 6 }, () => Array(6).fill(false)),
@@ -14,14 +15,14 @@ const baseReturn = {
   won: false,
   size: 6,
   autoSolving: false,
-  toggle: jest.fn(),
-  undo: jest.fn(),
-  autoSolve: jest.fn(),
-  newGame: jest.fn(),
+  toggle: vi.fn(),
+  undo: vi.fn(),
+  autoSolve: vi.fn(),
+  newGame: vi.fn(),
 };
 
 beforeEach(() => {
-  jest.clearAllMocks();
+  vi.clearAllMocks();
   mockedHook.mockReturnValue({ ...baseReturn });
 });
 

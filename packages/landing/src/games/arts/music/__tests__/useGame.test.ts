@@ -1,16 +1,17 @@
 import { act, renderHook } from '@testing-library/react';
 import { useGame } from '../useGame';
+import { vi, type Mock } from 'vitest';
 
-const playTone = jest.fn();
+const playTone = vi.fn();
 
 describe('useGame', () => {
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
     localStorage.removeItem('music-high-score');
-    jest.spyOn(Math, 'random').mockReturnValue(0);
+    vi.spyOn(Math, 'random').mockReturnValue(0);
   });
   afterEach(() => {
-    (Math.random as jest.Mock).mockRestore();
+    (Math.random as Mock).mockRestore();
   });
 
   it('restores a saved high score on mount', () => {
@@ -31,7 +32,7 @@ describe('useGame', () => {
   });
 
   it('advances to a new round after a correct guess', async () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     const { result } = renderHook(() => useGame(playTone));
     act(() => {
       result.current.startGame();
@@ -44,11 +45,11 @@ describe('useGame', () => {
     expect(result.current.score).toBe(1);
 
     await act(async () => {
-      await jest.advanceTimersByTimeAsync(700);
+      await vi.advanceTimersByTimeAsync(700);
     });
     expect(result.current.feedback).toBeNull();
     expect(playTone).toHaveBeenCalledTimes(2);
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('levels up every ten correct answers', () => {
@@ -65,7 +66,7 @@ describe('useGame', () => {
   });
 
   it('ends the game and saves the high score after a wrong guess', async () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     localStorage.setItem('music-high-score', '1');
     const { result } = renderHook(() => useGame(playTone));
     act(() => {
@@ -76,7 +77,7 @@ describe('useGame', () => {
         result.current.handleGuess('c');
       });
       await act(async () => {
-        await jest.advanceTimersByTimeAsync(700);
+        await vi.advanceTimersByTimeAsync(700);
       });
     }
     expect(result.current.score).toBe(3);
@@ -90,13 +91,13 @@ describe('useGame', () => {
     });
 
     await act(async () => {
-      await jest.advanceTimersByTimeAsync(900);
+      await vi.advanceTimersByTimeAsync(900);
     });
     expect(result.current.started).toBe(false);
     expect(result.current.target).toBeNull();
     expect(result.current.highScore).toBe(3);
     expect(localStorage.getItem('music-high-score')).toBe('3');
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('ignores guesses before starting', () => {

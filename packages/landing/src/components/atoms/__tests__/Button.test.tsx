@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { Button } from '../Button';
+import { vi } from 'vitest';
 
 describe('Button', () => {
   it('applies variant and size classes', () => {
@@ -19,7 +20,7 @@ describe('Button', () => {
   });
 
   it('forwards native props and handles clicks', () => {
-    const onClick = jest.fn();
+    const onClick = vi.fn();
     render(<Button onClick={onClick}>go</Button>);
     fireEvent.click(screen.getByText('go'));
     expect(onClick).toHaveBeenCalled();

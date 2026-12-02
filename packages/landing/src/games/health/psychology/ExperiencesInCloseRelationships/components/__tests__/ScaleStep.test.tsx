@@ -1,10 +1,11 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { ScaleStep } from '../ScaleStep';
 import { ECR_ITEMS } from '../../utils';
+import { vi } from 'vitest';
 
 describe('ScaleStep', () => {
   it('reports rating clicks', () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     render(
       <ScaleStep
         items={ECR_ITEMS.slice(0, 12)}

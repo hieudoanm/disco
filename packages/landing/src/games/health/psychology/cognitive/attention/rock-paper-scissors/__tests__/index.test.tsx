@@ -3,10 +3,11 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { RockPaperScissors } from '..';
 import { summarize } from '../utils';
 import { useReactionMatch } from '../useReactionMatch';
+import { vi } from 'vitest';
 
-jest.mock('../useReactionMatch');
+vi.mock('../useReactionMatch');
 
-const mockedHook = jest.mocked(useReactionMatch);
+const mockedHook = vi.mocked(useReactionMatch, true);
 
 const buildState = (overrides = {}) => ({
   phase: 'idle' as 'idle' | 'awaiting' | 'feedback' | 'done',
@@ -15,12 +16,12 @@ const buildState = (overrides = {}) => ({
   trials: [],
   summary: summarize([]),
   totalTrials: 20,
-  setTotalTrials: jest.fn(),
-  start: jest.fn(),
-  respond: jest.fn(),
-  advance: jest.fn(),
-  reset: jest.fn(),
-  onKeyDown: jest.fn(),
+  setTotalTrials: vi.fn(),
+  start: vi.fn(),
+  respond: vi.fn(),
+  advance: vi.fn(),
+  reset: vi.fn(),
+  onKeyDown: vi.fn(),
   ...overrides,
 });
 
@@ -34,7 +35,7 @@ const mockState = (overrides = {}) => {
 };
 
 beforeEach(() => {
-  jest.clearAllMocks();
+  vi.clearAllMocks();
   mockState();
 });
 

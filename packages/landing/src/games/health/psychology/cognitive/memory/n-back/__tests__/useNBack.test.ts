@@ -7,6 +7,7 @@ import {
   TOTAL_STIMULI,
 } from '../constants';
 import { useNBack } from '../useNBack';
+import { vi } from 'vitest';
 
 type Hook = ReturnType<typeof useNBack>;
 
@@ -36,11 +37,11 @@ const firstNonTarget = (trials: Hook['trials']): number =>
   trials.findIndex((trial) => !trial.isTarget);
 
 beforeEach(() => {
-  jest.useFakeTimers();
+  vi.useFakeTimers();
 });
 
 afterEach(() => {
-  jest.useRealTimers();
+  vi.useRealTimers();
 });
 
 describe('useNBack lifecycle', () => {
@@ -139,7 +140,7 @@ describe('useNBack lifecycle', () => {
       result.current.start();
     });
     act(() => {
-      jest.advanceTimersByTime(STIMULUS_DURATION);
+      vi.advanceTimersByTime(STIMULUS_DURATION);
     });
 
     expect(result.current.currentIdx).toBe(1);
@@ -276,7 +277,7 @@ describe('useNBack lifecycle', () => {
     unmount();
 
     expect(() =>
-      jest.advanceTimersByTime(TOTAL_STIMULI * (INTERVAL_DURATION * 4))
+      vi.advanceTimersByTime(TOTAL_STIMULI * (INTERVAL_DURATION * 4))
     ).not.toThrow();
   });
 });

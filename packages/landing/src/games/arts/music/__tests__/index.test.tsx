@@ -1,7 +1,8 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { Music } from '../index';
+import { vi, type Mock } from 'vitest';
 
-jest.mock('../useAudio', () => ({
+vi.mock('../useAudio', () => ({
   useAudio: () => {
     let ripple = false;
     return {
@@ -16,18 +17,19 @@ jest.mock('../useAudio', () => ({
   },
 }));
 
-jest.mock('../useGame', () => {
-  const actual = jest.requireActual('../useGame');
+vi.mock('../useGame', async () => {
+  const actual =
+    await vi.importActual<typeof import('../useGame')>('../useGame');
   return actual;
 });
 
 describe('Music', () => {
   beforeEach(() => {
     localStorage.removeItem('music-high-score');
-    jest.spyOn(Math, 'random').mockReturnValue(0);
+    vi.spyOn(Math, 'random').mockReturnValue(0);
   });
   afterEach(() => {
-    (Math.random as jest.Mock).mockRestore();
+    (Math.random as Mock).mockRestore();
   });
 
   it('renders level, score and piano keys before starting', () => {
@@ -54,17 +56,17 @@ describe('Music', () => {
   });
 
   it('runs practice and twinkle sequences with fake timers', async () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     render(<Music />);
     fireEvent.click(screen.getByRole('button', { name: /Practice/i }));
     await act(async () => {
-      await jest.advanceTimersByTimeAsync(800);
+      await vi.advanceTimersByTimeAsync(800);
     });
     expect(screen.getByRole('button', { name: /Twinkle/i })).toBeDisabled();
     await act(async () => {
-      await jest.runAllTimersAsync();
+      await vi.runAllTimersAsync();
     });
     expect(screen.getByRole('button', { name: /Twinkle/i })).not.toBeDisabled();
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 });

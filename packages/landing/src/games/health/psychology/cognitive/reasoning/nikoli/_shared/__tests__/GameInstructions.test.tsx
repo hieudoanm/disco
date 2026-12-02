@@ -1,17 +1,18 @@
 import { render, screen } from '@testing-library/react';
 import { GameInstructions } from '../GameInstructions';
+import { vi } from 'vitest';
 
 describe('GameInstructions', () => {
   const defaultProps = {
     isOpen: true,
-    onClose: jest.fn(),
+    onClose: vi.fn(),
     title: 'Sudoku',
     subtitle: '数独',
     instructions: ['Fill rows', 'Fill columns', 'Fill boxes'],
     visualization: <div>vis</div>,
   };
 
-  beforeEach(() => jest.clearAllMocks());
+  beforeEach(() => vi.clearAllMocks());
 
   it('renders nothing when closed', () => {
     const { container } = render(

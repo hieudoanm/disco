@@ -1,23 +1,24 @@
 import { render, screen } from '@testing-library/react';
 
-jest.mock('@/styles/globals.css', () => ({}));
-jest.mock('@/providers/NativeProvider', () => ({
+vi.mock('@/styles/globals.css', () => ({}));
+vi.mock('@/providers/NativeProvider', () => ({
   NativeProvider: ({ children }: { children: React.ReactNode }) => (
     <div>{children}</div>
   ),
 }));
-jest.mock('@/providers/QueryProvider', () => ({
+vi.mock('@/providers/QueryProvider', () => ({
   QueryProvider: ({ children }: { children: React.ReactNode }) => (
     <div>{children}</div>
   ),
 }));
-jest.mock('@/providers/SWProvider', () => ({
+vi.mock('@/providers/SWProvider', () => ({
   SWProvider: ({ children }: { children: React.ReactNode }) => (
     <div>{children}</div>
   ),
 }));
 
 import RootLayout, { metadata, viewport } from '../layout';
+import { vi } from 'vitest';
 
 describe('RootLayout', () => {
   it('renders children', () => {

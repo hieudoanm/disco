@@ -9,6 +9,7 @@ import {
   pivotTaxFor,
   sampleValues,
 } from '../game';
+import { vi } from 'vitest';
 
 describe('sampleValues', () => {
   it('uses the injectable rand to draw three values in range', () => {
@@ -18,9 +19,9 @@ describe('sampleValues', () => {
   });
 
   it('defaults to Math.random', () => {
-    jest.spyOn(Math, 'random').mockReturnValue(0.2);
+    vi.spyOn(Math, 'random').mockReturnValue(0.2);
     expect(sampleValues()).toEqual([20, 20, 20]);
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   it('honors the value bounds', () => {

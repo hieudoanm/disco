@@ -2,27 +2,28 @@ import { cleanup, render, screen } from '@testing-library/react';
 
 import { mockThree } from '@/games/stem/maths/attractors/three.mock';
 import AttractorsPage from '../page';
+import { vi } from 'vitest';
 
-jest.mock('three', () => mockThree);
-jest.mock('three/addons/controls/OrbitControls.js', () => ({
+vi.mock('three', () => mockThree);
+vi.mock('three/addons/controls/OrbitControls.js', () => ({
   OrbitControls: class MockOrbitControls {
     enableDamping = false;
     dampingFactor = 0;
     autoRotate = false;
     autoRotateSpeed = 0;
-    update = jest.fn();
+    update = vi.fn();
   },
 }));
 
 describe('AttractorsPage', () => {
   beforeEach(() => {
-    window.requestAnimationFrame = jest.fn(() => 1) as never;
-    window.cancelAnimationFrame = jest.fn() as never;
+    window.requestAnimationFrame = vi.fn(() => 1) as never;
+    window.cancelAnimationFrame = vi.fn() as never;
   });
 
   afterEach(() => {
     cleanup();
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   it('renders the attractor page', () => {

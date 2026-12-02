@@ -2,28 +2,29 @@ import { fireEvent, render, screen } from '@testing-library/react';
 
 import { Recall } from '..';
 import { useRecall } from '../useRecall';
+import { vi } from 'vitest';
 
-jest.mock('../useRecall');
+vi.mock('../useRecall');
 
-const mockedHook = jest.mocked(useRecall);
+const mockedHook = vi.mocked(useRecall, true);
 
 const buildState = (overrides = {}) => ({
   phase: 'ready' as 'ready' | 'show' | 'input' | 'result',
   level: 1,
   number: '1234',
   input: '',
-  setInput: jest.fn(),
+  setInput: vi.fn(),
   countdown: 2,
   mask: false,
-  setMask: jest.fn(),
+  setMask: vi.fn(),
   highStreak: 3,
   inputRef: { current: null },
   containerRef: { current: null },
   lastRoundFailed: false,
-  start: jest.fn(),
-  submit: jest.fn(),
-  next: jest.fn(),
-  onKeyDown: jest.fn(),
+  start: vi.fn(),
+  submit: vi.fn(),
+  next: vi.fn(),
+  onKeyDown: vi.fn(),
   ...overrides,
 });
 

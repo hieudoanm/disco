@@ -1,5 +1,6 @@
 import { SIZE, generatePuzzle, isAdjacentToShaded, validate } from '../utils';
 import { Grid } from '../types';
+import { vi } from 'vitest';
 
 describe('Norinori utils', () => {
   describe('SIZE', () => {
@@ -10,11 +11,11 @@ describe('Norinori utils', () => {
 
   describe('generatePuzzle', () => {
     beforeEach(() => {
-      jest.spyOn(Math, 'random').mockReturnValue(0.5);
+      vi.spyOn(Math, 'random').mockReturnValue(0.5);
     });
 
     afterEach(() => {
-      jest.restoreAllMocks();
+      vi.restoreAllMocks();
     });
 
     it('returns solution and clues', () => {

@@ -11,9 +11,10 @@ import {
   mistakesOf,
   showDuration,
 } from '../utils';
+import { vi } from 'vitest';
 
 afterEach(() => {
-  jest.restoreAllMocks();
+  vi.restoreAllMocks();
 });
 
 describe('chunkDigits', () => {

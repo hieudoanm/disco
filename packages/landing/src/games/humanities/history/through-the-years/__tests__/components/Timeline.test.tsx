@@ -1,10 +1,11 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { Timeline } from '../../components/components/Timeline';
 import { EVENT_A, EVENT_B, EVENT_C } from '../../testing/fixtures';
+import { vi } from 'vitest';
 
 describe('Timeline', () => {
   it('renders one placement slot per gap while playing', () => {
-    const onPlace = jest.fn();
+    const onPlace = vi.fn();
     render(
       <Timeline
         events={[EVENT_A, EVENT_B]}
@@ -29,7 +30,7 @@ describe('Timeline', () => {
         currentCard={EVENT_C}
         phase="reveal"
         lastResult={{ correct: false, correctIndex: 1, event: EVENT_C }}
-        onPlace={jest.fn()}
+        onPlace={vi.fn()}
       />
     );
     expect(screen.getByText('Correct position')).toBeInTheDocument();
@@ -43,7 +44,7 @@ describe('Timeline', () => {
         currentCard={null}
         phase="reveal"
         lastResult={null}
-        onPlace={jest.fn()}
+        onPlace={vi.fn()}
       />
     );
     expect(screen.queryByRole('button')).toBeNull();

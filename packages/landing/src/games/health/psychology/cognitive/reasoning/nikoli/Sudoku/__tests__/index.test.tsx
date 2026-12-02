@@ -1,4 +1,4 @@
-jest.mock('../utils/sudoku', () => ({
+vi.mock('../utils/sudoku', () => ({
   createEmptyGrid: (size: number) => {
     const n = size * size;
     return Array.from({ length: n }, () => Array(n).fill(0));
@@ -16,16 +16,17 @@ jest.mock('../utils/sudoku', () => ({
 
 import { render, fireEvent, screen } from '@testing-library/react';
 import { Sudoku } from '../index';
+import { vi } from 'vitest';
 
 describe('Sudoku', () => {
   beforeEach(() => {
-    jest.spyOn(Math, 'random').mockReturnValue(0.5);
-    jest.useFakeTimers();
+    vi.spyOn(Math, 'random').mockReturnValue(0.5);
+    vi.useFakeTimers();
   });
 
   afterEach(() => {
-    jest.restoreAllMocks();
-    jest.useRealTimers();
+    vi.restoreAllMocks();
+    vi.useRealTimers();
   });
 
   it('should render correctly', () => {

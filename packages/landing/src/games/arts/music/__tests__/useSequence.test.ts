@@ -1,11 +1,12 @@
 import { act, renderHook } from '@testing-library/react';
 import { whiteKeys } from '../constants';
 import { useSequence } from '../useSequence';
+import { vi } from 'vitest';
 
 describe('useSequence', () => {
   it('walks through the practice scale highlighting each key', async () => {
-    jest.useFakeTimers();
-    const playTone = jest.fn();
+    vi.useFakeTimers();
+    const playTone = vi.fn();
     const { result } = renderHook(() => useSequence(playTone));
     expect(result.current.isPracticing).toBe(false);
 
@@ -19,22 +20,22 @@ describe('useSequence', () => {
 
     for (const { id } of whiteKeys) {
       await act(async () => {
-        await jest.advanceTimersByTimeAsync(800);
+        await vi.advanceTimersByTimeAsync(800);
       });
       expect(playTone).toHaveBeenCalledWith(id);
     }
     await act(async () => {
-      await jest.runAllTimersAsync();
+      await vi.runAllTimersAsync();
     });
     expect(done).toBe(true);
     expect(result.current.highlightedKey).toBeNull();
     expect(result.current.isPracticing).toBe(false);
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('ignores overlapping sequences', async () => {
-    jest.useFakeTimers();
-    const playTone = jest.fn();
+    vi.useFakeTimers();
+    const playTone = vi.fn();
     const { result } = renderHook(() => useSequence(playTone));
 
     act(() => {
@@ -45,9 +46,9 @@ describe('useSequence', () => {
     });
 
     await act(async () => {
-      await jest.runAllTimersAsync();
+      await vi.runAllTimersAsync();
     });
     expect(result.current.isPracticing).toBe(false);
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 });

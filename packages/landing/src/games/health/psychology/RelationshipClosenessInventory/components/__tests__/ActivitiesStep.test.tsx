@@ -1,10 +1,11 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { ActivitiesStep } from '../ActivitiesStep';
 import { ACTIVITIES } from '../../utils';
+import { vi } from 'vitest';
 
 describe('ActivitiesStep', () => {
   it('toggles activities', () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     render(
       <ActivitiesStep
         values={ACTIVITIES.map(() => false)}

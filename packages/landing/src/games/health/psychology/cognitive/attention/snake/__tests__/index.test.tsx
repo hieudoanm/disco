@@ -4,10 +4,11 @@ import { GRID } from '../constants';
 import { Snake } from '..';
 import { buildBoard, createState } from '../snake';
 import { useSnake } from '../useSnake';
+import { vi } from 'vitest';
 
-jest.mock('../useSnake');
+vi.mock('../useSnake');
 
-const mockedHook = jest.mocked(useSnake);
+const mockedHook = vi.mocked(useSnake, true);
 
 const buildState = (overrides = {}) => {
   const base = createState();
@@ -23,11 +24,11 @@ const buildState = (overrides = {}) => {
     running: false,
     speed: 2,
     label: 'EASY',
-    start: jest.fn(),
-    togglePause: jest.fn(),
-    handleSpeed: jest.fn(),
-    handleDir: jest.fn(),
-    onKeyDown: jest.fn(),
+    start: vi.fn(),
+    togglePause: vi.fn(),
+    handleSpeed: vi.fn(),
+    handleDir: vi.fn(),
+    onKeyDown: vi.fn(),
     speeds: [1, 2, 3, 4, 5],
     ...overrides,
   };
@@ -41,7 +42,7 @@ const mockState = (overrides = {}) => {
 };
 
 beforeEach(() => {
-  jest.clearAllMocks();
+  vi.clearAllMocks();
   mockState();
 });
 

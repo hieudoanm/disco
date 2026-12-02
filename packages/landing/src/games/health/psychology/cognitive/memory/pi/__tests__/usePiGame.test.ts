@@ -2,14 +2,15 @@ import { act, renderHook } from '@testing-library/react';
 
 import { ADVANCE_DELAY, HIGH_SCORE_KEY } from '../constants';
 import { usePiGame } from '../usePiGame';
+import { vi } from 'vitest';
 
 beforeEach(() => {
   localStorage.clear();
-  jest.useFakeTimers();
+  vi.useFakeTimers();
 });
 
 afterEach(() => {
-  jest.useRealTimers();
+  vi.useRealTimers();
 });
 
 describe('usePiGame practice mode', () => {
@@ -90,7 +91,7 @@ describe('usePiGame game mode', () => {
     expect(result.current.lastResult).toBe('correct');
 
     act(() => {
-      jest.advanceTimersByTime(ADVANCE_DELAY);
+      vi.advanceTimersByTime(ADVANCE_DELAY);
     });
 
     expect(result.current.index).toBe(1);
@@ -104,7 +105,7 @@ describe('usePiGame game mode', () => {
       result.current.handleKey('3');
     });
     act(() => {
-      jest.advanceTimersByTime(ADVANCE_DELAY);
+      vi.advanceTimersByTime(ADVANCE_DELAY);
     });
     act(() => {
       result.current.handleKey('.');
@@ -113,7 +114,7 @@ describe('usePiGame game mode', () => {
     expect(result.current.lastResult).toBe('correct');
 
     act(() => {
-      jest.advanceTimersByTime(ADVANCE_DELAY);
+      vi.advanceTimersByTime(ADVANCE_DELAY);
     });
 
     expect(result.current.index).toBe(2);
@@ -140,7 +141,7 @@ describe('usePiGame game mode', () => {
       result.current.handleKey('7');
     });
     act(() => {
-      jest.advanceTimersByTime(ADVANCE_DELAY * 3);
+      vi.advanceTimersByTime(ADVANCE_DELAY * 3);
     });
 
     expect(result.current.index).toBe(0);
@@ -154,7 +155,7 @@ describe('usePiGame game mode', () => {
       result.current.handleKey('3');
     });
     act(() => {
-      jest.advanceTimersByTime(ADVANCE_DELAY);
+      vi.advanceTimersByTime(ADVANCE_DELAY);
     });
     act(() => {
       result.current.handleKey('9');
@@ -179,7 +180,7 @@ describe('usePiGame game mode', () => {
       result.current.handleKey('3');
     });
     act(() => {
-      jest.advanceTimersByTime(ADVANCE_DELAY);
+      vi.advanceTimersByTime(ADVANCE_DELAY);
     });
     act(() => {
       result.current.handleKey('9');

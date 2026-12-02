@@ -1,22 +1,22 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { Craps } from '../index';
 import { playComeOut, playPoint } from '../utils';
+import { vi, type Mock } from 'vitest';
 
-jest.mock('../utils', () => {
-  const actual = jest.requireActual('../utils');
+vi.mock('../utils', async () => {
+  const actual = await vi.importActual<typeof import('../utils')>('../utils');
   return {
     ...actual,
-    playComeOut: jest.fn(actual.playComeOut),
-    playPoint: jest.fn(actual.playPoint),
+    playComeOut: vi.fn(actual.playComeOut),
+    playPoint: vi.fn(actual.playPoint),
   };
 });
 
-const { playComeOut: mockedComeOut, playPoint: mockedPoint } = jest.requireMock(
-  '../utils'
-) as {
-  playComeOut: jest.Mock;
-  playPoint: jest.Mock;
-};
+const { playComeOut: mockedComeOut, playPoint: mockedPoint } =
+  (await vi.importMock<typeof import('../utils')>('../utils')) as {
+    playComeOut: Mock;
+    playPoint: Mock;
+  };
 
 describe('Craps', () => {
   it('shows the come-out prompt and roll button', () => {

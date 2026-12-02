@@ -1,14 +1,17 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { SlotMachine } from '../index';
 import { randomSymbols } from '../utils';
+import { vi, type Mock } from 'vitest';
 
-jest.mock('../utils', () => {
-  const actual = jest.requireActual('../utils');
-  return { ...actual, randomSymbols: jest.fn() };
+vi.mock('../utils', async () => {
+  const actual = await vi.importActual<typeof import('../utils')>('../utils');
+  return { ...actual, randomSymbols: vi.fn() };
 });
 
-const { randomSymbols: mockedRandom } = jest.requireMock('../utils') as {
-  randomSymbols: jest.Mock;
+const { randomSymbols: mockedRandom } = (await vi.importMock<
+  typeof import('../utils')
+>('../utils')) as {
+  randomSymbols: Mock;
 };
 
 describe('SlotMachine', () => {

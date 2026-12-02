@@ -1,23 +1,24 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { useUpdater } from '../useUpdater';
+import { vi } from 'vitest';
 
-const check = jest.fn();
-const downloadAndInstall = jest.fn();
-const ask = jest.fn();
-const message = jest.fn();
+const check = vi.fn();
+const downloadAndInstall = vi.fn();
+const ask = vi.fn();
+const message = vi.fn();
 
-jest.mock('@tauri-apps/plugin-updater', () => ({
+vi.mock('@tauri-apps/plugin-updater', () => ({
   check: (...args: unknown[]) => check(...args),
 }));
 
-jest.mock('@tauri-apps/plugin-dialog', () => ({
+vi.mock('@tauri-apps/plugin-dialog', () => ({
   ask: (...args: unknown[]) => ask(...args),
   message: (...args: unknown[]) => message(...args),
 }));
 
 describe('useUpdater', () => {
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
     downloadAndInstall.mockResolvedValue(undefined);
     delete (window as { __TAURI_INTERNALS__?: unknown }).__TAURI_INTERNALS__;
   });

@@ -7,6 +7,7 @@ import {
   scoreRound,
   withinTolerance,
 } from '../game';
+import { vi } from 'vitest';
 
 describe('meanDiff', () => {
   it('subtracts the control mean from the treated mean', () => {
@@ -63,11 +64,11 @@ describe('runTrial', () => {
   const study = ROUNDS[0].studies[1];
 
   beforeEach(() => {
-    jest.spyOn(Math, 'random').mockReturnValue(0.5);
+    vi.spyOn(Math, 'random').mockReturnValue(0.5);
   });
 
   afterEach(() => {
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   it('allocates the sample between treatment and control', () => {

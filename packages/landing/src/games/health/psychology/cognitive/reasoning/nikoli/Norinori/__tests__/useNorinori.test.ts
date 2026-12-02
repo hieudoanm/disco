@@ -1,13 +1,14 @@
 import { act, renderHook } from '@testing-library/react';
 import { useNorinori } from '../useNorinori';
 import * as utils from '../utils';
+import { vi } from 'vitest';
 
-jest.mock('../utils');
+vi.mock('../utils');
 
-const mockedUtils = jest.mocked(utils);
+const mockedUtils = vi.mocked(utils, true);
 
 beforeEach(() => {
-  jest.clearAllMocks();
+  vi.clearAllMocks();
   mockedUtils.SIZE = 6;
   mockedUtils.generatePuzzle.mockReturnValue({
     solution: [
@@ -86,7 +87,7 @@ describe('useNorinori', () => {
   });
 
   it('autoSolve starts and stops', () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     const { result } = renderHook(() => useNorinori());
     act(() => {
       result.current.autoSolve();
@@ -96,22 +97,22 @@ describe('useNorinori', () => {
       result.current.autoSolve();
     });
     expect(result.current.autoSolving).toBe(false);
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('autoSolve runs to completion advancing timers', () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     const { result } = renderHook(() => useNorinori());
     act(() => {
       result.current.autoSolve();
     });
     for (let i = 0; i < 80; i++) {
       act(() => {
-        jest.advanceTimersByTime(200);
+        vi.advanceTimersByTime(200);
       });
     }
     expect(result.current.autoSolving).toBe(false);
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('autoSolve with no diff cells returns early', () => {
@@ -122,17 +123,17 @@ describe('useNorinori', () => {
         cols: [0, 0, 0, 0, 0, 0],
       },
     });
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     const { result } = renderHook(() => useNorinori());
     act(() => {
       result.current.autoSolve();
     });
     expect(result.current.autoSolving).toBe(false);
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('autoSolve triggers win during playback', () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     let callCount = 0;
     mockedUtils.validate.mockImplementation(() => {
       callCount++;
@@ -144,16 +145,16 @@ describe('useNorinori', () => {
     });
     for (let i = 0; i < 60; i++) {
       act(() => {
-        jest.advanceTimersByTime(200);
+        vi.advanceTimersByTime(200);
       });
       if (result.current.won) break;
     }
     expect(result.current.won).toBe(true);
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('undo does nothing when autoSolving', () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     const { result } = renderHook(() => useNorinori());
     act(() => {
       result.current.toggle(0, 0);
@@ -164,6 +165,6 @@ describe('useNorinori', () => {
     act(() => {
       result.current.undo();
     });
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 });

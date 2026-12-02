@@ -2,10 +2,11 @@ import { act, renderHook } from '@testing-library/react';
 
 import { FEEDBACK_MS, LAPSE_MS } from '../constants';
 import { useReactionMatch } from '../useReactionMatch';
+import { vi } from 'vitest';
 
-jest.mock('../utils', () => ({
-  ...jest.requireActual('../utils'),
-  randomChoice: jest.fn(() => 'rock'),
+vi.mock('../utils', async () => ({
+  ...(await vi.importActual<typeof import('../utils')>('../utils')),
+  randomChoice: vi.fn(() => 'rock'),
 }));
 
 let clock = 0;
@@ -15,21 +16,21 @@ const now = () => clock;
 const key = (value: string) =>
   ({
     key: value,
-    preventDefault: jest.fn(),
+    preventDefault: vi.fn(),
   }) as unknown as React.KeyboardEvent;
 
 describe('useReactionMatch', () => {
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
     clock = 0;
-    jest.useFakeTimers();
+    vi.useFakeTimers();
   });
 
   afterEach(() => {
     act(() => {
-      jest.runOnlyPendingTimers();
+      vi.runOnlyPendingTimers();
     });
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   const mount = () => renderHook(() => useReactionMatch({ now }));
@@ -139,13 +140,13 @@ describe('useReactionMatch', () => {
     });
 
     act(() => {
-      jest.advanceTimersByTime(FEEDBACK_MS - 1);
+      vi.advanceTimersByTime(FEEDBACK_MS - 1);
     });
 
     expect(result.current.phase).toBe('feedback');
 
     act(() => {
-      jest.advanceTimersByTime(1);
+      vi.advanceTimersByTime(1);
     });
 
     expect(result.current.phase).toBe('awaiting');
@@ -160,13 +161,13 @@ describe('useReactionMatch', () => {
 
     for (let i = 0; i < result.current.totalTrials; i++) {
       act(() => {
-        jest.advanceTimersByTime(i * 100 + 500);
+        vi.advanceTimersByTime(i * 100 + 500);
       });
       act(() => {
         result.current.respond('paper');
       });
       act(() => {
-        jest.advanceTimersByTime(FEEDBACK_MS);
+        vi.advanceTimersByTime(FEEDBACK_MS);
       });
     }
 
@@ -187,7 +188,7 @@ describe('useReactionMatch', () => {
 
     for (let i = 0; i < 10; i++) {
       act(() => {
-        jest.advanceTimersByTime(i * 120 + 400);
+        vi.advanceTimersByTime(i * 120 + 400);
       });
       act(() => {
         result.current.respond('paper');

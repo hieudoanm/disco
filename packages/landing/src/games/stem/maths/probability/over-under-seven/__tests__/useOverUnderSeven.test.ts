@@ -1,14 +1,17 @@
 import { act, renderHook } from '@testing-library/react';
 import { playRound } from '../utils';
 import { useOverUnderSeven } from '../useOverUnderSeven';
+import { vi, type Mock } from 'vitest';
 
-jest.mock('../utils', () => {
-  const actual = jest.requireActual('../utils');
-  return { ...actual, playRound: jest.fn(actual.playRound) };
+vi.mock('../utils', async () => {
+  const actual = await vi.importActual<typeof import('../utils')>('../utils');
+  return { ...actual, playRound: vi.fn(actual.playRound) };
 });
 
-const { playRound: mockedPlay } = jest.requireMock('../utils') as {
-  playRound: jest.Mock;
+const { playRound: mockedPlay } = (await vi.importMock<
+  typeof import('../utils')
+>('../utils')) as {
+  playRound: Mock;
 };
 
 describe('useOverUnderSeven', () => {

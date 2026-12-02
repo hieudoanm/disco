@@ -1,14 +1,17 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { drawNumbers } from '../utils';
 import { Keno } from '../index';
+import { vi, type Mock } from 'vitest';
 
-jest.mock('../utils', () => {
-  const actual = jest.requireActual('../utils');
-  return { ...actual, drawNumbers: jest.fn(() => actual.drawNumbers()) };
+vi.mock('../utils', async () => {
+  const actual = await vi.importActual<typeof import('../utils')>('../utils');
+  return { ...actual, drawNumbers: vi.fn(() => actual.drawNumbers()) };
 });
 
-const { drawNumbers: mockedDraw } = jest.requireMock('../utils') as {
-  drawNumbers: jest.Mock;
+const { drawNumbers: mockedDraw } = (await vi.importMock<
+  typeof import('../utils')
+>('../utils')) as {
+  drawNumbers: Mock;
 };
 
 describe('Keno', () => {

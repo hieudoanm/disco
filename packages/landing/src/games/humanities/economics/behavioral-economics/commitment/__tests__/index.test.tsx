@@ -1,9 +1,10 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { CommitmentDevice } from '../index';
 import { TOTAL_DAYS } from '../constants';
+import { vi } from 'vitest';
 
-jest.mock('../game', () => {
-  const actual = jest.requireActual('../game');
+vi.mock('../game', async () => {
+  const actual = await vi.importActual<typeof import('../game')>('../game');
   return {
     ...actual,
     tempted: (_r: number, save: number, commitment: boolean) =>

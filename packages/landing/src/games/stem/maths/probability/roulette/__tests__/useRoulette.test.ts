@@ -1,14 +1,17 @@
 import { act, renderHook } from '@testing-library/react';
 import { playSpin } from '../utils';
 import { useRoulette } from '../useRoulette';
+import { vi, type Mock } from 'vitest';
 
-jest.mock('../utils', () => {
-  const actual = jest.requireActual('../utils');
-  return { ...actual, spinNumber: jest.fn() };
+vi.mock('../utils', async () => {
+  const actual = await vi.importActual<typeof import('../utils')>('../utils');
+  return { ...actual, spinNumber: vi.fn() };
 });
 
-const { spinNumber } = jest.requireMock('../utils') as {
-  spinNumber: jest.Mock;
+const { spinNumber } = (await vi.importMock<typeof import('../utils')>(
+  '../utils'
+)) as {
+  spinNumber: Mock;
 };
 
 describe('useRoulette', () => {

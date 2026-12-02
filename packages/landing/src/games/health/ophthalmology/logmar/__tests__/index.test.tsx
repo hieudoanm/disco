@@ -1,8 +1,9 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { LogMARChart } from '../index';
+import { vi } from 'vitest';
 
-jest.mock('../utils', () => ({
-  generateChart: jest.fn().mockReturnValue([
+vi.mock('../utils', () => ({
+  generateChart: vi.fn().mockReturnValue([
     {
       size: 'text-[2rem]',
       logmar: '0.0',

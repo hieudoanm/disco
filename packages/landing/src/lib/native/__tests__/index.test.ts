@@ -6,18 +6,19 @@ import {
   nativeSaveProject,
   readLaunchProject,
 } from '../index';
+import { vi } from 'vitest';
 
-const invoke = jest.fn();
+const invoke = vi.fn();
 
-jest.mock('@tauri-apps/api/core', () => ({
+vi.mock('@tauri-apps/api/core', () => ({
   invoke: (...args: unknown[]) => invoke(...args),
 }));
 
-const isPermissionGranted = jest.fn();
-const requestPermission = jest.fn();
-const sendNotification = jest.fn();
+const isPermissionGranted = vi.fn();
+const requestPermission = vi.fn();
+const sendNotification = vi.fn();
 
-jest.mock('@tauri-apps/plugin-notification', () => ({
+vi.mock('@tauri-apps/plugin-notification', () => ({
   isPermissionGranted: () => isPermissionGranted(),
   requestPermission: () => requestPermission(),
   sendNotification: (options: unknown) => sendNotification(options),
@@ -25,7 +26,7 @@ jest.mock('@tauri-apps/plugin-notification', () => ({
 
 describe('native bridge', () => {
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
     delete (window as { __TAURI_INTERNALS__?: unknown }).__TAURI_INTERNALS__;
   });
 

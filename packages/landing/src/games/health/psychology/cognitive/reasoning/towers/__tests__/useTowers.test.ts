@@ -2,6 +2,7 @@ import { act, renderHook } from '@testing-library/react';
 
 import { useTowers } from '../useTowers';
 import { isSolved } from '../utils';
+import { vi } from 'vitest';
 
 describe('useTowers', () => {
   it('stacks every disk on the first peg', () => {
@@ -97,33 +98,33 @@ describe('useTowers', () => {
   });
 
   it('reaches the optimum with the automatic solution', () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     const { result } = renderHook(() => useTowers());
 
     act(() => result.current.startAutoSolve());
     expect(result.current.autoPlaying).toBe(true);
 
     act(() => {
-      jest.runAllTimers();
+      vi.runAllTimers();
     });
 
     expect(result.current.autoPlaying).toBe(false);
     expect(isSolved(result.current.towers, 3)).toBe(true);
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('stops the automatic solution part way through', () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     const { result } = renderHook(() => useTowers());
 
     act(() => result.current.startAutoSolve());
     act(() => {
-      jest.advanceTimersByTime(500);
+      vi.advanceTimersByTime(500);
     });
     act(() => result.current.stopAutoSolve());
 
     expect(result.current.autoPlaying).toBe(false);
     expect(isSolved(result.current.towers, 3)).toBe(false);
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 });

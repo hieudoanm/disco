@@ -1,11 +1,12 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { InstitutionsGame } from '../index';
+import { vi } from 'vitest';
 
-jest.mock('../game', () => {
-  const actual = jest.requireActual('../game');
+vi.mock('../game', async () => {
+  const actual = await vi.importActual<typeof import('../game')>('../game');
   return {
     ...actual,
-    runSimulation: jest.fn(() => ({
+    runSimulation: vi.fn(() => ({
       years: [
         { year: 1, tfp: 120, capital: 1000, gdp: 1500 },
         { year: 10, tfp: 120, capital: 2000, gdp: 1500 },

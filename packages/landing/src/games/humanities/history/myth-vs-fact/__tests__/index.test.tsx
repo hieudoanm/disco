@@ -1,8 +1,10 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MythVsFact } from '../index';
+import { vi } from 'vitest';
 
-jest.mock('../constants', () => {
-  const actual = jest.requireActual('../constants');
+vi.mock('../constants', async () => {
+  const actual =
+    await vi.importActual<typeof import('../constants')>('../constants');
   return {
     ...actual,
     ITEMS: [

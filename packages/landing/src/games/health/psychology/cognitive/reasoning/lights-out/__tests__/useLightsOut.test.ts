@@ -3,6 +3,7 @@ import { act, renderHook } from '@testing-library/react';
 import { initialDifficulty } from '../constants';
 import { useLightsOut } from '../useLightsOut';
 import { isSolved } from '../utils';
+import { vi } from 'vitest';
 
 describe('useLightsOut', () => {
   it('starts on a board of the default size with no moves', () => {
@@ -25,12 +26,12 @@ describe('useLightsOut', () => {
   });
 
   it('locks input once the puzzle is solved', () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     const { result } = renderHook(() => useLightsOut());
 
     act(() => result.current.toggleAutoSolve());
     act(() => {
-      jest.runAllTimers();
+      vi.runAllTimers();
     });
 
     const movesWhenSolved = result.current.moves;
@@ -38,7 +39,7 @@ describe('useLightsOut', () => {
 
     expect(result.current.solved).toBe(true);
     expect(result.current.moves).toBe(movesWhenSolved);
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('starts a new board on every new game', () => {
@@ -52,17 +53,17 @@ describe('useLightsOut', () => {
   });
 
   it('reaches an all-dark board once the solution is played out', () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     const { result } = renderHook(() => useLightsOut());
 
     act(() => result.current.toggleAutoSolve());
     act(() => {
-      jest.runAllTimers();
+      vi.runAllTimers();
     });
 
     expect(isSolved(result.current.board)).toBe(true);
     expect(result.current.lit).toBe(0);
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('starts a fresh puzzle with moves reset to zero', () => {
@@ -86,29 +87,29 @@ describe('useLightsOut', () => {
   });
 
   it('plays the solution to completion when auto solve starts', () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     const { result } = renderHook(() => useLightsOut());
 
     act(() => result.current.toggleAutoSolve());
     expect(result.current.autoSolving).toBe(true);
 
     act(() => {
-      jest.runAllTimers();
+      vi.runAllTimers();
     });
 
     expect(result.current.autoSolving).toBe(false);
     expect(isSolved(result.current.board)).toBe(true);
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('stops an in-flight auto solve on request', () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     const { result } = renderHook(() => useLightsOut());
 
     act(() => result.current.toggleAutoSolve());
     act(() => result.current.toggleAutoSolve());
 
     expect(result.current.autoSolving).toBe(false);
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 });

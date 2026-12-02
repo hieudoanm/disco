@@ -3,14 +3,15 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { NBack } from '..';
 import { DEFAULT_N, N_OPTIONS, TOTAL_STIMULI } from '../constants';
 import { useNBack } from '../useNBack';
+import { vi } from 'vitest';
 
-jest.mock('../useNBack');
+vi.mock('../useNBack');
 
-const mockedHook = jest.mocked(useNBack);
+const mockedHook = vi.mocked(useNBack, true);
 
 const buildState = (overrides = {}) => ({
   n: 2,
-  setN: jest.fn(),
+  setN: vi.fn(),
   trials: [],
   currentIdx: -1,
   phase: 'ready' as 'ready' | 'running' | 'result',
@@ -20,9 +21,9 @@ const buildState = (overrides = {}) => ({
   showStimulus: false,
   totalTargets: 0,
   accuracy: 0,
-  start: jest.fn(),
-  respond: jest.fn(),
-  onKeyDown: jest.fn(),
+  start: vi.fn(),
+  respond: vi.fn(),
+  onKeyDown: vi.fn(),
   ...overrides,
 });
 

@@ -42,9 +42,7 @@ describe('DivisionPage', () => {
   });
 
   it('throws on an unknown division so a typo fails the build', () => {
-    const spy = jest
-      .spyOn(console, 'error')
-      .mockImplementation(() => undefined);
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     expect(() =>
       render(<DivisionPage divisionId="not-a-region" subtitle="x" />)
     ).toThrow(/not-a-region/);

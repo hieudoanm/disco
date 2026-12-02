@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { BrainOutline } from '../components';
 import { HEIGHT, WIDTH, toX, toY } from '../outline-geometry';
 import type { BrainRegion } from '../types';
+import { vi, type MockInstance } from 'vitest';
 
 const region = (id: string, x: number, y: number): BrainRegion => ({
   id,
@@ -17,8 +18,8 @@ const region = (id: string, x: number, y: number): BrainRegion => ({
 const regions = [region('frontal', 0.2, 0.2), region('occipital', 0.8, 0.3)];
 
 /** jsdom reports a zero-sized box, which would short-circuit every click. */
-const stubBox = (width: number, height: number): jest.SpyInstance =>
-  jest
+const stubBox = (width: number, height: number): MockInstance =>
+  vi
     .spyOn(HTMLCanvasElement.prototype, 'getBoundingClientRect')
     .mockReturnValue({
       width,
@@ -33,7 +34,7 @@ const stubBox = (width: number, height: number): jest.SpyInstance =>
     } as DOMRect);
 
 const setup = (boxW = WIDTH, boxH = HEIGHT) => {
-  const onSelect = jest.fn();
+  const onSelect = vi.fn();
   const view = render(
     <BrainOutline
       regions={regions}
@@ -46,7 +47,7 @@ const setup = (boxW = WIDTH, boxH = HEIGHT) => {
   return { onSelect, canvas: view.container.querySelector('canvas')! };
 };
 
-afterEach(() => jest.restoreAllMocks());
+afterEach(() => vi.restoreAllMocks());
 
 describe('BrainOutline', () => {
   it('exposes the canvas as an image with a description', () => {
@@ -55,7 +56,7 @@ describe('BrainOutline', () => {
         regions={regions}
         buried={[]}
         selectedId={null}
-        onSelect={jest.fn()}
+        onSelect={vi.fn()}
       />
     );
     expect(screen.getByRole('img')).toBeInTheDocument();
@@ -87,7 +88,7 @@ describe('BrainOutline', () => {
   });
 
   it('ignores structures with no anchor when picking', () => {
-    const onSelect = jest.fn();
+    const onSelect = vi.fn();
     const unanchored: BrainRegion = { ...region('deep', 0.2, 0.2) };
     delete unanchored.anchor;
     const { container } = render(

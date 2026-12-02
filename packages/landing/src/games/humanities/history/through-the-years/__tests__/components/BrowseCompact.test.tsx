@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { BrowseCompact } from '../../components/components/BrowseCompact';
 import { EVENT_A, EVENT_B, EVENT_BC, makeEvent } from '../../testing/fixtures';
+import { vi } from 'vitest';
 
 describe('BrowseCompact', () => {
   it('groups events by century with labels and counts', () => {
@@ -8,7 +9,7 @@ describe('BrowseCompact', () => {
       <BrowseCompact
         events={[EVENT_A, EVENT_B, EVENT_BC]}
         selectedId={null}
-        onSelect={jest.fn()}
+        onSelect={vi.fn()}
       />
     );
     expect(screen.getByText('5th century BC')).toBeInTheDocument();
@@ -17,7 +18,7 @@ describe('BrowseCompact', () => {
   });
 
   it('selects an event on click', () => {
-    const onSelect = jest.fn();
+    const onSelect = vi.fn();
     render(
       <BrowseCompact
         events={[EVENT_A, EVENT_B]}
@@ -34,7 +35,7 @@ describe('BrowseCompact', () => {
       <BrowseCompact
         events={[makeEvent('d', 1955)]}
         selectedId="d"
-        onSelect={jest.fn()}
+        onSelect={vi.fn()}
       />
     );
     const chip = screen.getByRole('button');

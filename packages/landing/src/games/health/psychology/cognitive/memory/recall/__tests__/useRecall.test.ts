@@ -3,6 +3,7 @@ import { act, renderHook } from '@testing-library/react';
 import { MAX_TIME, MIN_TIME } from '../constants';
 import { useHighStreak } from '../useHighStreak';
 import { useRecall } from '../useRecall';
+import { vi } from 'vitest';
 
 type RecallHook = ReturnType<typeof useRecall>;
 
@@ -22,7 +23,7 @@ const playRound = (result: { current: RecallHook }, correct = true) => {
     result.current.start();
   });
   act(() => {
-    jest.advanceTimersByTime(MAX_TIME);
+    vi.advanceTimersByTime(MAX_TIME);
   });
   submitAnswer(
     result,
@@ -32,11 +33,11 @@ const playRound = (result: { current: RecallHook }, correct = true) => {
 
 beforeEach(() => {
   localStorage.clear();
-  jest.useFakeTimers();
+  vi.useFakeTimers();
 });
 
 afterEach(() => {
-  jest.useRealTimers();
+  vi.useRealTimers();
 });
 
 describe('useRecall round flow', () => {
@@ -66,7 +67,7 @@ describe('useRecall round flow', () => {
       result.current.start();
     });
     act(() => {
-      jest.advanceTimersByTime(1000);
+      vi.advanceTimersByTime(1000);
     });
 
     expect(result.current.countdown).toBe(1);
@@ -79,7 +80,7 @@ describe('useRecall round flow', () => {
       result.current.start();
     });
     act(() => {
-      jest.advanceTimersByTime(MIN_TIME);
+      vi.advanceTimersByTime(MIN_TIME);
     });
 
     expect(result.current.phase).toBe('input');
@@ -210,7 +211,7 @@ describe('useRecall round flow', () => {
 
     unmount();
 
-    expect(() => jest.advanceTimersByTime(MAX_TIME * 3)).not.toThrow();
+    expect(() => vi.advanceTimersByTime(MAX_TIME * 3)).not.toThrow();
   });
 });
 

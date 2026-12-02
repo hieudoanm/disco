@@ -24,9 +24,10 @@ import {
   tick,
 } from '../game';
 import { Obstacle, World } from '../types';
+import { vi } from 'vitest';
 
 const withRandom = <T>(value: number, run: () => T): T => {
-  const spy = jest.spyOn(Math, 'random').mockReturnValue(value);
+  const spy = vi.spyOn(Math, 'random').mockReturnValue(value);
 
   try {
     return run();
@@ -51,11 +52,11 @@ const world = (overrides: Partial<World> = {}): World => ({
 
 const stubContext = () =>
   ({
-    clearRect: jest.fn(),
-    fillRect: jest.fn(),
-    save: jest.fn(),
-    restore: jest.fn(),
-    scale: jest.fn(),
+    clearRect: vi.fn(),
+    fillRect: vi.fn(),
+    save: vi.fn(),
+    restore: vi.fn(),
+    scale: vi.fn(),
     fillStyle: '',
     globalAlpha: 1,
   }) as unknown as CanvasRenderingContext2D;

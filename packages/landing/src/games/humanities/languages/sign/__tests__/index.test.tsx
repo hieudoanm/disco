@@ -1,59 +1,64 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
 import { Sign } from '../index';
+import { vi } from 'vitest';
 
-const mockCreate = jest.fn();
-jest.mock('onnxruntime-web', () => ({
+const mockCreate = vi.fn();
+vi.mock('onnxruntime-web', () => ({
   InferenceSession: { create: (...args: unknown[]) => mockCreate(...args) },
-  Tensor: jest.fn(),
+  Tensor: vi.fn(),
 }));
 
-const handsOnResults = jest.fn();
-jest.mock('@mediapipe/hands', () => ({
-  Hands: jest.fn(() => ({
-    setOptions: jest.fn(),
-    onResults: (callback: unknown) => handsOnResults(callback),
-    send: jest.fn().mockResolvedValue(undefined),
-  })),
+const handsOnResults = vi.fn();
+vi.mock('@mediapipe/hands', () => ({
+  Hands: vi.fn(function () {
+    return {
+      setOptions: vi.fn(),
+      onResults: (callback: unknown) => handsOnResults(callback),
+      send: vi.fn().mockResolvedValue(undefined),
+    };
+  }),
   HAND_CONNECTIONS: Array.from({ length: 21 }, (_, i) => [i, (i + 1) % 21]) as [
     number,
     number,
   ][],
 }));
 
-jest.mock('@mediapipe/camera_utils', () => ({
-  Camera: jest.fn(() => ({
-    start: jest.fn().mockResolvedValue(undefined),
-    stop: jest.fn(),
-  })),
+vi.mock('@mediapipe/camera_utils', () => ({
+  Camera: vi.fn(function () {
+    return {
+      start: vi.fn().mockResolvedValue(undefined),
+      stop: vi.fn(),
+    };
+  }),
 }));
 
-const drawConnectors = jest.fn();
-const drawLandmarks = jest.fn();
-jest.mock('@mediapipe/drawing_utils', () => ({
+const drawConnectors = vi.fn();
+const drawLandmarks = vi.fn();
+vi.mock('@mediapipe/drawing_utils', () => ({
   drawConnectors: (...args: unknown[]) => drawConnectors(...args),
   drawLandmarks: (...args: unknown[]) => drawLandmarks(...args),
 }));
 
-jest.mock('next/navigation', () => ({ useRouter: () => ({}) }));
+vi.mock('next/navigation', () => ({ useRouter: () => ({}) }));
 
 describe('Sign', () => {
   beforeEach(() => {
-    jest.useFakeTimers();
-    jest.clearAllMocks();
+    vi.useFakeTimers();
+    vi.clearAllMocks();
     mockCreate.mockResolvedValue({
       inputNames: ['input'],
-      run: jest.fn().mockResolvedValue({ output_label: { cpuData: ['A'] } }),
+      run: vi.fn().mockResolvedValue({ output_label: { cpuData: ['A'] } }),
     });
   });
 
   afterEach(() => {
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   const loadComponent = async (): Promise<void> => {
     render(<Sign />);
     await act(async () => {
-      await jest.advanceTimersByTimeAsync(1000);
+      await vi.advanceTimersByTimeAsync(1000);
     });
   };
 
@@ -146,7 +151,7 @@ describe('Sign', () => {
   it('continues after inference errors', async () => {
     mockCreate.mockResolvedValue({
       inputNames: ['input'],
-      run: jest.fn().mockRejectedValue(new Error('inference failed')),
+      run: vi.fn().mockRejectedValue(new Error('inference failed')),
     });
     await loadComponent();
 

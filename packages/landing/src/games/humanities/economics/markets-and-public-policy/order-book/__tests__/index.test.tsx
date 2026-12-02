@@ -2,14 +2,15 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { OrderBookGame } from '../index';
 import * as game from '../game';
 import { TOTAL_ROUNDS } from '../constants';
+import { vi, type Mock } from 'vitest';
 
-jest.mock('../game', () => {
-  const actual = jest.requireActual('../game');
-  return { ...actual, sampleStep: jest.fn(() => 1) };
+vi.mock('../game', async () => {
+  const actual = await vi.importActual<typeof import('../game')>('../game');
+  return { ...actual, sampleStep: vi.fn(() => 1) };
 });
 
 const mockStep = (step: 1 | -1): void => {
-  (game.sampleStep as jest.Mock).mockReturnValue(step);
+  (game.sampleStep as Mock).mockReturnValue(step);
 };
 
 const findByTextContent = (text: string): HTMLElement =>

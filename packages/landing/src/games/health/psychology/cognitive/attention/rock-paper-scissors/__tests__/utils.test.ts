@@ -25,6 +25,7 @@ import {
   summarize,
 } from '../utils';
 import { Choice, Trial } from '../types';
+import { vi } from 'vitest';
 
 const trial = (overrides: Partial<Trial> = {}): Trial => ({
   index: 0,
@@ -338,7 +339,7 @@ describe('choice metadata', () => {
   });
 
   it('picks uniformly at random', () => {
-    const spy = jest.spyOn(Math, 'random');
+    const spy = vi.spyOn(Math, 'random');
 
     spy.mockReturnValue(0);
     expect(randomChoice()).toBe('rock');

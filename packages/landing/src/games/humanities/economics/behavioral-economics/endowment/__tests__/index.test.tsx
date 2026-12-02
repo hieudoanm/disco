@@ -1,10 +1,12 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { TOTAL_ROUNDS } from '../constants';
 import { EndowmentGame } from '../index';
+import { vi } from 'vitest';
 
-jest.mock('../game', () => {
-  const actual = jest.requireActual('../game');
-  const { ITEMS } = jest.requireActual('../constants');
+vi.mock('../game', async () => {
+  const actual = await vi.importActual<typeof import('../game')>('../game');
+  const { ITEMS } =
+    await vi.importActual<typeof import('../constants')>('../constants');
   return {
     ...actual,
     nextItem: () => ITEMS[0],

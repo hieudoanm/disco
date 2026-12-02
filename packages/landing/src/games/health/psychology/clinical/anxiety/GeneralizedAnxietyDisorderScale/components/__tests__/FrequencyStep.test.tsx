@@ -1,10 +1,11 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { FrequencyStep } from '../FrequencyStep';
 import { GAD_ITEMS, GAD_OPTIONS } from '../../utils';
+import { vi } from 'vitest';
 
 describe('FrequencyStep', () => {
   it('reports frequency clicks', () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     render(
       <FrequencyStep
         items={GAD_ITEMS}

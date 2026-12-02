@@ -1,17 +1,18 @@
 import { act, renderHook } from '@testing-library/react';
 import { useSudoku } from '../useSudoku';
 import * as sudoku from '../utils/sudoku';
+import { vi } from 'vitest';
 
-jest.mock('../utils/sudoku');
+vi.mock('../utils/sudoku');
 
-const mockedSudoku = jest.mocked(sudoku);
+const mockedSudoku = vi.mocked(sudoku, true);
 
 const emptyGrid = (n: number) =>
   Array.from({ length: n * n }, () => Array(n * n).fill(0));
 
 beforeEach(() => {
-  jest.clearAllMocks();
-  jest.useFakeTimers();
+  vi.clearAllMocks();
+  vi.useFakeTimers();
   mockedSudoku.createEmptyGrid.mockImplementation(emptyGrid);
   mockedSudoku.generatePuzzle.mockReturnValue({
     puzzle: emptyGrid(3),
@@ -22,7 +23,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  jest.useRealTimers();
+  vi.useRealTimers();
 });
 
 describe('useSudoku', () => {
@@ -195,13 +196,13 @@ describe('useSudoku', () => {
   it('timer increments', () => {
     const { result } = renderHook(() => useSudoku(3, 0.5));
     act(() => {
-      jest.advanceTimersByTime(3000);
+      vi.advanceTimersByTime(3000);
     });
     expect(result.current.timer).toBe(3);
   });
 
   it('cleans up interval on unmount', () => {
-    const clearIntervalSpy = jest.spyOn(global, 'clearInterval');
+    const clearIntervalSpy = vi.spyOn(global, 'clearInterval');
     const { unmount } = renderHook(() => useSudoku(3, 0.5));
     unmount();
     expect(clearIntervalSpy).toHaveBeenCalled();

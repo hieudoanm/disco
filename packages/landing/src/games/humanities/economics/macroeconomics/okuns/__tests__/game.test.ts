@@ -14,14 +14,15 @@ import {
   sampleTrueCoef,
   steerScore,
 } from '../game';
+import { vi } from 'vitest';
 
 describe('rand', () => {
   it('returns a value within the requested range', () => {
-    jest.spyOn(Math, 'random').mockReturnValue(0);
+    vi.spyOn(Math, 'random').mockReturnValue(0);
     expect(rand(-1, 5)).toBe(-1);
-    jest.spyOn(Math, 'random').mockReturnValue(0.999);
+    vi.spyOn(Math, 'random').mockReturnValue(0.999);
     expect(rand(-1, 5)).toBe(5);
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 });
 
@@ -70,31 +71,31 @@ describe('projectUnemployment', () => {
 
 describe('sampleStartGap', () => {
   it('returns a signed gap away from zero', () => {
-    jest.spyOn(Math, 'random').mockReturnValue(0);
+    vi.spyOn(Math, 'random').mockReturnValue(0);
     expect(sampleStartGap()).toBe(-0.5);
-    jest.spyOn(Math, 'random').mockReturnValue(0.999);
+    vi.spyOn(Math, 'random').mockReturnValue(0.999);
     expect(sampleStartGap()).toBe(1.5);
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 });
 
 describe('sampleTrueCoef', () => {
   it('picks one of the coefficient choices', () => {
-    jest.spyOn(Math, 'random').mockReturnValue(0);
+    vi.spyOn(Math, 'random').mockReturnValue(0);
     expect(sampleTrueCoef()).toBe(0.2);
-    jest.spyOn(Math, 'random').mockReturnValue(0.999);
+    vi.spyOn(Math, 'random').mockReturnValue(0.999);
     expect(sampleTrueCoef()).toBe(0.6);
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 });
 
 describe('generateDataset', () => {
   it('builds ten growth and unemployment-change observations', () => {
-    jest.spyOn(Math, 'random').mockReturnValue(0);
+    vi.spyOn(Math, 'random').mockReturnValue(0);
     const dataset = generateDataset(0.5);
     expect(dataset).toHaveLength(10);
     expect(dataset[0]).toEqual({ growth: -1, du: 1.65 });
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 });
 

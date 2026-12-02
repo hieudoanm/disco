@@ -1,10 +1,11 @@
 import { render, screen } from '@testing-library/react';
 
 import NikoliSudokuPage from '@/app/games/(health)/psychology/(theory)/cognitive/reasoning/nikoli/sudoku/page';
+import { vi } from 'vitest';
 
 describe('NikoliSudokuPage', () => {
-  beforeEach(() => jest.useFakeTimers());
-  afterEach(() => jest.useRealTimers());
+  beforeEach(() => vi.useFakeTimers());
+  afterEach(() => vi.useRealTimers());
 
   it('names the puzzle', () => {
     render(<NikoliSudokuPage />);

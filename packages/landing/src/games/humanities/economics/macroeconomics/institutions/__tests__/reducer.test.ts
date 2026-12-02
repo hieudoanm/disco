@@ -1,12 +1,13 @@
 import { createInitialState, gameReducer } from '../reducer';
 import { runSimulation } from '../game';
 import type { Institutions } from '../types';
+import { vi } from 'vitest';
 
-jest.mock('../game', () => {
-  const actual = jest.requireActual('../game');
+vi.mock('../game', async () => {
+  const actual = await vi.importActual<typeof import('../game')>('../game');
   return {
     ...actual,
-    runSimulation: jest.fn((institutions: Institutions) => ({
+    runSimulation: vi.fn((institutions: Institutions) => ({
       years: [],
       gdpPerCapita: 1500,
       growthPct: 50,

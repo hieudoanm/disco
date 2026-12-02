@@ -2,6 +2,7 @@ import { act, renderHook } from '@testing-library/react';
 
 import { DEFAULT_SIZE } from '../constants';
 import { useMaze } from '../useMaze';
+import { vi } from 'vitest';
 
 describe('useMaze', () => {
   it('starts with a grid of the default size', () => {
@@ -44,49 +45,49 @@ describe('useMaze', () => {
   });
 
   it('reveals the whole path when solving runs to completion', () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     const { result } = renderHook(() => useMaze());
 
     act(() => result.current.toggleSolve());
     expect(result.current.solving).toBe(true);
 
     act(() => {
-      jest.runAllTimers();
+      vi.runAllTimers();
     });
 
     expect(result.current.solving).toBe(false);
     expect(result.current.solved).toBe(true);
     expect(result.current.revealed).toBe(result.current.path.length);
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('stops part way through the path', () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     const { result } = renderHook(() => useMaze());
 
     act(() => result.current.toggleSolve());
     act(() => {
-      jest.advanceTimersByTime(60);
+      vi.advanceTimersByTime(60);
     });
     act(() => result.current.toggleSolve());
 
     expect(result.current.solving).toBe(false);
     expect(result.current.solved).toBe(false);
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('clears a solved path when a new maze is generated', () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     const { result } = renderHook(() => useMaze());
 
     act(() => result.current.toggleSolve());
     act(() => {
-      jest.runAllTimers();
+      vi.runAllTimers();
     });
     act(() => result.current.newMaze());
 
     expect(result.current.path).toEqual([]);
     expect(result.current.revealed).toBe(0);
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 });

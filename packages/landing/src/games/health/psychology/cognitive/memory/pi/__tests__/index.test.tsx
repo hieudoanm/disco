@@ -3,10 +3,11 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { Pi } from '..';
 import { KEYPAD } from '../constants';
 import { usePiGame } from '../usePiGame';
+import { vi } from 'vitest';
 
-jest.mock('../usePiGame');
+vi.mock('../usePiGame');
 
-const mockedHook = jest.mocked(usePiGame);
+const mockedHook = vi.mocked(usePiGame, true);
 
 const DIGITS = ['3', '.', '1', '4', '5', '9', '2', '6'];
 
@@ -15,15 +16,15 @@ const buildState = (overrides = {}) => ({
   containerRef: { current: null },
   index: 2,
   mode: 'practice' as 'practice' | 'game',
-  setMode: jest.fn(),
+  setMode: vi.fn(),
   locked: false,
   lastResult: null as 'correct' | 'wrong' | null,
   revealedIndex: null as number | null,
   highScore: 0,
-  retry: jest.fn(),
-  switchToGame: jest.fn(),
-  handleKey: jest.fn(),
-  onKeyDown: jest.fn(),
+  retry: vi.fn(),
+  switchToGame: vi.fn(),
+  handleKey: vi.fn(),
+  onKeyDown: vi.fn(),
   ...overrides,
 });
 

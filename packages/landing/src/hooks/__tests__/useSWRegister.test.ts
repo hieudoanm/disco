@@ -1,16 +1,17 @@
 import { renderHook, waitFor } from '@testing-library/react';
 import { useSWRegister } from '../useSWRegister';
+import { vi } from 'vitest';
 
 describe('useSWRegister', () => {
-  const unregister = jest.fn().mockResolvedValue(undefined);
-  const register = jest.fn().mockResolvedValue({ scope: '/' });
+  const unregister = vi.fn().mockResolvedValue(undefined);
+  const register = vi.fn().mockResolvedValue({ scope: '/' });
   const serviceWorker = {
-    getRegistrations: jest.fn().mockResolvedValue([{ unregister }]),
+    getRegistrations: vi.fn().mockResolvedValue([{ unregister }]),
     register,
   };
   const cachesMock = {
-    keys: jest.fn().mockResolvedValue(['old']),
-    delete: jest.fn().mockResolvedValue(true),
+    keys: vi.fn().mockResolvedValue(['old']),
+    delete: vi.fn().mockResolvedValue(true),
   };
 
   const originalEnv = process.env.NODE_ENV;
@@ -18,12 +19,14 @@ describe('useSWRegister', () => {
   const setEnv = (value: string): void => {
     Object.defineProperty(process.env, 'NODE_ENV', {
       configurable: true,
+      writable: true,
+      enumerable: true,
       value,
     });
   };
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
     Object.defineProperty(navigator, 'serviceWorker', {
       configurable: true,
       value: serviceWorker,

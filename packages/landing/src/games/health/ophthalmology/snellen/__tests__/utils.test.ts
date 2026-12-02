@@ -1,4 +1,5 @@
 import { LETTERS, SNELLEN_LINES, generateChart, randomLetters } from '../utils';
+import { vi } from 'vitest';
 
 describe('SNELLEN_LINES', () => {
   it('has ten lines from 20/200 down to 20/10', () => {
@@ -18,7 +19,7 @@ describe('randomLetters', () => {
 
 describe('generateChart', () => {
   it('assigns one letter per line count', () => {
-    const randomSpy = jest.spyOn(Math, 'random').mockReturnValue(0);
+    const randomSpy = vi.spyOn(Math, 'random').mockReturnValue(0);
     const chart = generateChart();
     chart.forEach((line, i) => {
       expect(line.letters).toHaveLength(SNELLEN_LINES[i].count);

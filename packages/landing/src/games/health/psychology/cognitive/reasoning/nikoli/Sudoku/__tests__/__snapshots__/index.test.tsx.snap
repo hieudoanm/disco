@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Sudoku should render correctly 1`] = `
+exports[`Sudoku > should render correctly 1`] = `
 <div>
   <div
     class="flex flex-1 flex-col gap-4 overflow-y-auto p-4"

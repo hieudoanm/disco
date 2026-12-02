@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { Card } from '../../components/components/Card';
 import { EVENT_A, makeEvent } from '../../testing/fixtures';
+import { vi } from 'vitest';
 
 describe('Card', () => {
   it('hides the year while playing and shows category and difficulty', () => {
@@ -10,7 +11,7 @@ describe('Card', () => {
         showYear={false}
         hintText=""
         hintLevel={0}
-        onHint={jest.fn()}
+        onHint={vi.fn()}
       />
     );
     expect(screen.getByText('Event A')).toBeInTheDocument();
@@ -30,7 +31,7 @@ describe('Card', () => {
         showYear
         hintText="40s BC"
         hintLevel={1}
-        onHint={jest.fn()}
+        onHint={vi.fn()}
       />
     );
     expect(screen.getByText('44 BC')).toBeInTheDocument();
@@ -39,7 +40,7 @@ describe('Card', () => {
   });
 
   it('calls onHint when the hint button is clicked', () => {
-    const onHint = jest.fn();
+    const onHint = vi.fn();
     render(
       <Card
         event={EVENT_A}

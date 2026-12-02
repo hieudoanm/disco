@@ -2,9 +2,10 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { RpsGame } from '../index';
 import { TOTAL_ROUNDS } from '../constants';
 import type { Move } from '../types';
+import { vi } from 'vitest';
 
-jest.mock('../game', () => {
-  const actual = jest.requireActual('../game');
+vi.mock('../game', async () => {
+  const actual = await vi.importActual<typeof import('../game')>('../game');
   return {
     ...actual,
     botMove: (_id: unknown, _round: number, _history: Move[]) => 'scissors',

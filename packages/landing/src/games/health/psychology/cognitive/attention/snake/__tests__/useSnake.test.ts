@@ -2,23 +2,24 @@ import { act, renderHook } from '@testing-library/react';
 
 import { DIR_KEYS, TICK_BASE } from '../constants';
 import { useSnake } from '../useSnake';
+import { vi, type Mock } from 'vitest';
 
 const key = (value: string) =>
   ({
     key: value,
-    preventDefault: jest.fn(),
+    preventDefault: vi.fn(),
   }) as unknown as React.KeyboardEvent;
 
 describe('useSnake', () => {
   beforeEach(() => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
   });
 
   afterEach(() => {
     act(() => {
-      jest.runOnlyPendingTimers();
+      vi.runOnlyPendingTimers();
     });
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('starts paused on a fresh board', () => {
@@ -43,7 +44,7 @@ describe('useSnake', () => {
     expect(result.current.running).toBe(true);
 
     act(() => {
-      jest.advanceTimersByTime(TICK_BASE);
+      vi.advanceTimersByTime(TICK_BASE);
     });
 
     expect(result.current.snake[0]).not.toEqual({ r: 6, c: 6 });
@@ -60,7 +61,7 @@ describe('useSnake', () => {
     const before = result.current.snake[0];
 
     act(() => {
-      jest.advanceTimersByTime(TICK_BASE * 3);
+      vi.advanceTimersByTime(TICK_BASE * 3);
     });
 
     expect(result.current.snake[0]).toEqual(before);
@@ -107,7 +108,7 @@ describe('useSnake', () => {
       result.current.handleDir('DOWN');
     });
     act(() => {
-      jest.advanceTimersByTime(TICK_BASE);
+      vi.advanceTimersByTime(TICK_BASE);
     });
 
     expect(result.current.snake[0]).toEqual({ r: 7, c: 6 });
@@ -123,7 +124,7 @@ describe('useSnake', () => {
       result.current.handleDir('LEFT');
     });
     act(() => {
-      jest.advanceTimersByTime(TICK_BASE);
+      vi.advanceTimersByTime(TICK_BASE);
     });
 
     expect(result.current.snake[0]).toEqual({ r: 6, c: 7 });
@@ -154,7 +155,7 @@ describe('useSnake', () => {
     });
 
     expect(
-      (event as unknown as { preventDefault: jest.Mock }).preventDefault
+      (event as unknown as { preventDefault: Mock }).preventDefault
     ).toHaveBeenCalled();
   });
 
@@ -186,7 +187,7 @@ describe('useSnake', () => {
       result.current.start();
     });
     act(() => {
-      jest.advanceTimersByTime(TICK_BASE * 4);
+      vi.advanceTimersByTime(TICK_BASE * 4);
     });
 
     expect(result.current.snake.length).toBe(3);
@@ -207,7 +208,7 @@ describe('useSnake', () => {
     });
 
     act(() => {
-      jest.advanceTimersByTime(TICK_BASE * 200);
+      vi.advanceTimersByTime(TICK_BASE * 200);
     });
 
     expect(result.current.status).toBe('over');

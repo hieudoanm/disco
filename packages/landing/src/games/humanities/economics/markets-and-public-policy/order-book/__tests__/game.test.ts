@@ -10,6 +10,7 @@ import {
   roundTripCost,
   sampleStep,
 } from '../game';
+import { vi } from 'vitest';
 
 describe('bidFor', () => {
   it('places the best bid two ticks below the mid', () => {
@@ -39,11 +40,11 @@ describe('randomWalkStep', () => {
 
 describe('sampleStep', () => {
   it('wraps Math.random into a ±1 step in both directions', () => {
-    jest.spyOn(Math, 'random').mockReturnValue(0);
+    vi.spyOn(Math, 'random').mockReturnValue(0);
     expect(sampleStep()).toBe(1);
-    jest.spyOn(Math, 'random').mockReturnValue(0.5);
+    vi.spyOn(Math, 'random').mockReturnValue(0.5);
     expect(sampleStep()).toBe(-1);
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 });
 

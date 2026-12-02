@@ -10,8 +10,9 @@ import { ATTRACTOR_LIST, NUM_PARTICLES, SETTINGS } from '../constants';
 import { mockThree } from '../three.mock';
 import { resetParticle, seedParticle } from '../utils/renderer';
 import type { AttractorFn } from '../types';
+import { vi } from 'vitest';
 
-jest.mock('three', () => mockThree);
+vi.mock('three', () => mockThree);
 
 const isFiniteTriplet = (v: readonly [number, number, number]): boolean =>
   v.every((n) => Number.isFinite(n));
@@ -84,11 +85,11 @@ describe('SETTINGS', () => {
 
 describe('particle seeding helpers', () => {
   beforeEach(() => {
-    jest.spyOn(Math, 'random').mockReturnValue(0.5);
+    vi.spyOn(Math, 'random').mockReturnValue(0.5);
   });
 
   afterEach(() => {
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   it('resets a particle to finite simulated coordinates', () => {

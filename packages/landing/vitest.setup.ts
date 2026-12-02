@@ -1,8 +1,9 @@
-import '@testing-library/jest-dom';
+import { TextDecoder, TextEncoder } from 'node:util';
+import { vi } from 'vitest';
+import '@testing-library/jest-dom/vitest';
 import 'fake-indexeddb/auto';
 
 if (typeof global.TextEncoder === 'undefined') {
-  const { TextEncoder, TextDecoder } = require('node:util');
   global.TextEncoder = TextEncoder;
   global.TextDecoder = TextDecoder as typeof global.TextDecoder;
 }
@@ -19,9 +20,9 @@ if (typeof window.structuredClone !== 'function') {
 Element.prototype.scrollIntoView = () => {};
 
 class ResizeObserverMock {
-  observe = jest.fn();
-  unobserve = jest.fn();
-  disconnect = jest.fn();
+  observe = vi.fn();
+  unobserve = vi.fn();
+  disconnect = vi.fn();
 }
 
 global.ResizeObserver = ResizeObserverMock as unknown as typeof ResizeObserver;
@@ -31,39 +32,39 @@ global.ResizeObserver = ResizeObserverMock as unknown as typeof ResizeObserver;
 // than mocking per test.
 const canvasContextMock = {
   // Transform / lifecycle
-  save: jest.fn(),
-  restore: jest.fn(),
-  scale: jest.fn(),
-  translate: jest.fn(),
-  rotate: jest.fn(),
-  setTransform: jest.fn(),
-  resetTransform: jest.fn(),
-  drawImage: jest.fn(),
+  save: vi.fn(),
+  restore: vi.fn(),
+  scale: vi.fn(),
+  translate: vi.fn(),
+  rotate: vi.fn(),
+  setTransform: vi.fn(),
+  resetTransform: vi.fn(),
+  drawImage: vi.fn(),
   // Path construction
-  beginPath: jest.fn(),
-  closePath: jest.fn(),
-  moveTo: jest.fn(),
-  lineTo: jest.fn(),
-  arc: jest.fn(),
-  arcTo: jest.fn(),
-  ellipse: jest.fn(),
-  rect: jest.fn(),
-  fillRect: jest.fn(),
-  strokeRect: jest.fn(),
-  clearRect: jest.fn(),
-  quadraticCurveTo: jest.fn(),
-  bezierCurveTo: jest.fn(),
+  beginPath: vi.fn(),
+  closePath: vi.fn(),
+  moveTo: vi.fn(),
+  lineTo: vi.fn(),
+  arc: vi.fn(),
+  arcTo: vi.fn(),
+  ellipse: vi.fn(),
+  rect: vi.fn(),
+  fillRect: vi.fn(),
+  strokeRect: vi.fn(),
+  clearRect: vi.fn(),
+  quadraticCurveTo: vi.fn(),
+  bezierCurveTo: vi.fn(),
   // Path rendering
-  stroke: jest.fn(),
-  fill: jest.fn(),
-  clip: jest.fn(),
-  setLineDash: jest.fn(),
-  getLineDash: jest.fn(() => []),
-  isPointInPath: jest.fn(() => false),
+  stroke: vi.fn(),
+  fill: vi.fn(),
+  clip: vi.fn(),
+  setLineDash: vi.fn(),
+  getLineDash: vi.fn(() => []),
+  isPointInPath: vi.fn(() => false),
   // Text
-  fillText: jest.fn(),
-  strokeText: jest.fn(),
-  measureText: jest.fn(() => ({ width: 0 })),
+  fillText: vi.fn(),
+  strokeText: vi.fn(),
+  measureText: vi.fn(() => ({ width: 0 })),
   // Style properties, assigned directly by the components under test
   fillStyle: '',
   strokeStyle: '',
@@ -79,3 +80,9 @@ HTMLCanvasElement.prototype.getContext = (() =>
 
 HTMLMediaElement.prototype.play = () => Promise.resolve();
 HTMLMediaElement.prototype.pause = () => {};
+
+// @testing-library/dom detects fake timers through the `jest` global and
+// calls `jest.advanceTimersByTime` inside waitFor — bridge it to vitest.
+(globalThis as Record<string, unknown>).jest = {
+  advanceTimersByTime: (ms: number) => vi.advanceTimersByTime(ms),
+};

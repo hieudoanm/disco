@@ -1,13 +1,14 @@
 import { act, renderHook } from '@testing-library/react';
 import { useFillomino } from '../useFillomino';
 import * as utils from '../utils';
+import { vi } from 'vitest';
 
-jest.mock('../utils');
+vi.mock('../utils');
 
-const mockedUtils = jest.mocked(utils);
+const mockedUtils = vi.mocked(utils, true);
 
 beforeEach(() => {
-  jest.clearAllMocks();
+  vi.clearAllMocks();
   mockedUtils.SIZE = 6;
   mockedUtils.generatePuzzle.mockReturnValue({
     solution: [
@@ -122,7 +123,7 @@ describe('useFillomino', () => {
   });
 
   it('autoSolve starts and stops', () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     const { result } = renderHook(() => useFillomino());
     act(() => {
       result.current.autoSolve();
@@ -132,22 +133,22 @@ describe('useFillomino', () => {
       result.current.autoSolve();
     });
     expect(result.current.autoSolving).toBe(false);
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('autoSolve runs to completion advancing timers', () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     const { result } = renderHook(() => useFillomino());
     act(() => {
       result.current.autoSolve();
     });
     for (let i = 0; i < 80; i++) {
       act(() => {
-        jest.advanceTimersByTime(200);
+        vi.advanceTimersByTime(200);
       });
     }
     expect(result.current.autoSolving).toBe(false);
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('autoSolve with no empty cells returns early', () => {
@@ -169,13 +170,13 @@ describe('useFillomino', () => {
         [1, 1, 1, 1, 1, 1],
       ],
     });
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     const { result } = renderHook(() => useFillomino());
     act(() => {
       result.current.autoSolve();
     });
     expect(result.current.autoSolving).toBe(false);
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('autoSolve does not start when already won', () => {
@@ -232,7 +233,7 @@ describe('useFillomino', () => {
   });
 
   it('undo does nothing when autoSolving', () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     const { result } = renderHook(() => useFillomino());
     act(() => {
       result.current.handleCellClick(0, 1);
@@ -246,11 +247,11 @@ describe('useFillomino', () => {
     act(() => {
       result.current.undo();
     });
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('handleCellClick ignored when autoSolving', () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     const { result } = renderHook(() => useFillomino());
     act(() => {
       result.current.autoSolve();
@@ -259,11 +260,11 @@ describe('useFillomino', () => {
       result.current.handleCellClick(0, 1);
     });
     expect(result.current.selected).toBeNull();
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('setCell ignored when autoSolving', () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     const { result } = renderHook(() => useFillomino());
     act(() => {
       result.current.handleCellClick(0, 1);
@@ -274,7 +275,7 @@ describe('useFillomino', () => {
     act(() => {
       result.current.setCell(3);
     });
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('emptyCount tracks null cells', () => {

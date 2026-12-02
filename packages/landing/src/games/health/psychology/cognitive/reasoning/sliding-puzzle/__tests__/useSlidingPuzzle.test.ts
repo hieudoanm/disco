@@ -1,13 +1,14 @@
 import { act, renderHook } from '@testing-library/react';
 import { useSlidingPuzzle } from '../useSlidingPuzzle';
 import * as utils from '../utils';
+import { vi } from 'vitest';
 
-jest.mock('../utils');
+vi.mock('../utils');
 
-const mockedUtils = jest.mocked(utils);
+const mockedUtils = vi.mocked(utils, true);
 
 beforeAll(() => {
-  jest.useFakeTimers();
+  vi.useFakeTimers();
   (global as any).Image = class {
     _onload: (() => void) | null = null;
     get onload() {
@@ -26,7 +27,7 @@ beforeAll(() => {
 });
 
 beforeEach(() => {
-  jest.clearAllMocks();
+  vi.clearAllMocks();
   mockedUtils.cropToCenterSquare.mockResolvedValue(
     'data:image/png;base64,fake'
   );
@@ -55,8 +56,8 @@ beforeEach(() => {
 });
 
 afterAll(() => {
-  jest.useRealTimers();
-  jest.restoreAllMocks();
+  vi.useRealTimers();
+  vi.restoreAllMocks();
 });
 
 async function setupBoard() {
@@ -66,7 +67,7 @@ async function setupBoard() {
     await result.current.handleFile(file);
   });
   await act(async () => {
-    jest.runAllTimers();
+    vi.runAllTimers();
   });
   return result;
 }
@@ -137,7 +138,7 @@ describe('useSlidingPuzzle', () => {
         result.current.handleGridSizeChange(4);
       });
       await act(async () => {
-        jest.runAllTimers();
+        vi.runAllTimers();
       });
 
       expect(mockedUtils.shuffleBoard).toHaveBeenCalledWith(4);
@@ -195,7 +196,7 @@ describe('useSlidingPuzzle', () => {
         result.current.handleNewGame();
       });
       await act(async () => {
-        jest.runAllTimers();
+        vi.runAllTimers();
       });
 
       expect(mockedUtils.shuffleBoard).toHaveBeenCalledTimes(1);
@@ -250,12 +251,12 @@ describe('useSlidingPuzzle', () => {
       });
 
       await act(async () => {
-        jest.advanceTimersByTime(80);
+        vi.advanceTimersByTime(80);
       });
       expect(result.current.tiles).not.toEqual(initialTiles);
 
       await act(async () => {
-        jest.advanceTimersByTime(80);
+        vi.advanceTimersByTime(80);
       });
       expect(result.current.autoSolving).toBe(false);
     });
@@ -264,7 +265,7 @@ describe('useSlidingPuzzle', () => {
   describe('drag handlers', () => {
     it('handleDragOver sets dragging and prevents default', () => {
       const { result } = renderHook(() => useSlidingPuzzle());
-      const preventDefault = jest.fn();
+      const preventDefault = vi.fn();
       act(() => {
         result.current.handleDragOver({ preventDefault } as any);
       });
@@ -275,7 +276,7 @@ describe('useSlidingPuzzle', () => {
     it('handleDragLeave clears dragging', () => {
       const { result } = renderHook(() => useSlidingPuzzle());
       act(() => {
-        result.current.handleDragOver({ preventDefault: jest.fn() } as any);
+        result.current.handleDragOver({ preventDefault: vi.fn() } as any);
       });
       act(() => {
         result.current.handleDragLeave();
@@ -286,7 +287,7 @@ describe('useSlidingPuzzle', () => {
     it('handleDrop processes dropped image', async () => {
       const { result } = renderHook(() => useSlidingPuzzle());
       const file = new File([''], 'drop.png', { type: 'image/png' });
-      const preventDefault = jest.fn();
+      const preventDefault = vi.fn();
       await act(async () => {
         result.current.handleDrop({
           preventDefault,

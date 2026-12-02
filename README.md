@@ -6,13 +6,13 @@
 
 Disco bundles language-learning tools in one offline-first app:
 
-| Feature        | What it does                                                                          |
-| -------------- | ------------------------------------------------------------------------------------- |
-| **Flashcards** | Spaced-repetition style card browser over a vocabulary dataset, keyboard navigable     |
-| **Dictionary** | Word lookup with definitions grouped by part of speech and linked synonyms/antonyms   |
-| **Languages**  | 100+ language decks under `/games/languages`                                                |
-| **Sign**       | Real-time sign-language letter recognition from the webcam (MediaPipe Hands + ONNX)  |
-| **Games**      | Theory pages and mini-games across economics, engineering, maths, neuroscience, …    |
+| Feature        | What it does                                                                        |
+| -------------- | ----------------------------------------------------------------------------------- |
+| **Flashcards** | Spaced-repetition style card browser over a vocabulary dataset, keyboard navigable  |
+| **Dictionary** | Word lookup with definitions grouped by part of speech and linked synonyms/antonyms |
+| **Languages**  | 100+ language decks under `/games/languages`                                        |
+| **Sign**       | Real-time sign-language letter recognition from the webcam (MediaPipe Hands + ONNX) |
+| **Games**      | Theory pages and mini-games across economics, engineering, maths, neuroscience, …   |
 
 A shared gamification layer tracks XP and daily streaks in IndexedDB.
 
@@ -29,7 +29,7 @@ A shared gamification layer tracks XP and daily streaks in IndexedDB.
 pnpm install          # pnpm 12 + Node 26
 pnpm dev              # http://localhost:3000
 pnpm build            # static export → packages/landing/out/
-pnpm test             # Jest unit tests
+pnpm test             # Vitest unit tests
 pnpm test:e2e         # Playwright (from packages/landing)
 ```
 
@@ -39,5 +39,5 @@ Desktop app: `pnpm --filter @disco/landing tauri dev|build`, or
 
 Deployed web export: <https://hieudoanm.github.io/disco/>
 
-See [`docs/`](./docs/) for the spec docs and [`AGENTS.md`](./AGENTS.md) for
-repo conventions.
+See [`docs/`](./docs/) for the spec docs and [`AGENTS.md`](./AGENTS.md) for repo
+conventions.

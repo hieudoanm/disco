@@ -1,12 +1,13 @@
-jest.mock('../useMasyu', () => ({
-  useMasyu: jest.fn(),
+vi.mock('../useMasyu', () => ({
+  useMasyu: vi.fn(),
 }));
 
 import { render, screen } from '@testing-library/react';
 import { useMasyu } from '../useMasyu';
 import { Masyu } from '..';
+import { vi } from 'vitest';
 
-const mockedHook = jest.mocked(useMasyu);
+const mockedHook = vi.mocked(useMasyu, true);
 
 const baseReturn = {
   pearls: [
@@ -17,14 +18,14 @@ const baseReturn = {
   won: false,
   size: 7,
   autoSolving: false,
-  toggle: jest.fn(),
-  undo: jest.fn(),
-  autoSolve: jest.fn(),
-  newGame: jest.fn(),
+  toggle: vi.fn(),
+  undo: vi.fn(),
+  autoSolve: vi.fn(),
+  newGame: vi.fn(),
 };
 
 beforeEach(() => {
-  jest.clearAllMocks();
+  vi.clearAllMocks();
   mockedHook.mockReturnValue({ ...baseReturn });
 });
 

@@ -4,6 +4,7 @@ import {
   isSolved,
   shuffleBoard,
 } from '../utils';
+import { vi } from 'vitest';
 
 describe('getAdjacent', () => {
   it('returns 4 neighbors for a center cell in 3x3', () => {
@@ -75,11 +76,11 @@ describe('createSolvedBoard', () => {
 
 describe('shuffleBoard', () => {
   beforeEach(() => {
-    jest.spyOn(Math, 'random').mockReturnValue(0.5);
+    vi.spyOn(Math, 'random').mockReturnValue(0.5);
   });
 
   afterEach(() => {
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   it('returns array of correct length', () => {
