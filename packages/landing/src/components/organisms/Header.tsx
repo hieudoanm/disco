@@ -37,7 +37,7 @@ export const Header: FC = () => {
             href="/"
             className="text-base-content flex items-center gap-2 text-sm font-bold">
             <img
-              src={`${PUBLIC_BASE}/icons/icon.svg`}
+              src={`${PUBLIC_BASE}/logo.svg`}
               alt=""
               aria-hidden="true"
               className="h-6 w-6 rounded-md"
