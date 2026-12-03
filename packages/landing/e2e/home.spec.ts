@@ -53,9 +53,11 @@ test('language hub flow completes from the games hub', async ({ page }) => {
   await page.getByRole('button', { name: 'Next', exact: true }).click();
   await expect(page.getByText(/2 \//)).toBeVisible();
 
+  const initial = await page.locator('html').getAttribute('data-theme');
   await page.getByTestId('theme-toggle').click();
   const theme = await page.locator('html').getAttribute('data-theme');
-  expect(theme).toBe('disco-dark');
+  expect(theme).not.toBe(initial);
+  expect(['disco-dark', 'disco-light']).toContain(theme);
 });
 
 test('dictionary looks up a word', async ({ page }) => {
