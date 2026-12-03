@@ -5,12 +5,12 @@ import { useEffect, useState } from 'react';
 export type Theme = 'disco-light' | 'disco-dark';
 
 const THEME_KEY = 'disco:theme';
-const DEFAULT_THEME: Theme = 'disco-light';
+const DEFAULT_THEME: Theme = 'disco-dark';
 
 const readStoredTheme = (): Theme => {
   try {
     const raw = window.localStorage.getItem(THEME_KEY);
-    return raw === 'disco-dark' ? 'disco-dark' : DEFAULT_THEME;
+    return raw === 'disco-light' || raw === 'disco-dark' ? raw : DEFAULT_THEME;
   } catch {
     return DEFAULT_THEME;
   }

@@ -14,8 +14,8 @@ const THEME_DARK: string = 'disco-dark';
 const THEME_LIGHT: string = 'disco-light';
 
 const getInitialTheme = (): string => {
-  if (typeof window === 'undefined') return THEME_LIGHT;
-  return localStorage.getItem(THEME_KEY) || THEME_LIGHT;
+  if (typeof window === 'undefined') return THEME_DARK;
+  return localStorage.getItem(THEME_KEY) || THEME_DARK;
 };
 
 export const Header: FC = () => {

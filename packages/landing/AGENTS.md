@@ -20,8 +20,8 @@ Reference docs live in `docs/`:
 - `FC` type for components
 - `@/*` path aliases
 - DaisyUI component classes (`btn` + `btn-*`, `card`, `badge`, etc.)
-- Light theme as default (`data-theme="disco-light"` on `<html>`), toggleable
-  with `disco-dark`; persisted in localStorage under `disco:theme`
+- Dark theme as default (`data-theme="disco-dark"` on `<html>`), toggleable with
+  `disco-light`; persisted in localStorage under `disco:theme`
 - `prettier-plugin-tailwindcss` for class sorting
 - Atomic design: atoms → games → templates
 - Each game is a self-contained folder under `src/games/`: `index.tsx` (UI) and

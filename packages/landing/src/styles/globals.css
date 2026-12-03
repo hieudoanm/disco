@@ -2,13 +2,14 @@
 
 @plugin 'daisyui' {
   themes:
-    disco-light --default,
-    disco-dark;
+    disco-dark --default,
+    disco-light;
 }
 
 @plugin 'daisyui/theme' {
   name: 'disco-light';
-  default: true;
+  default: false;
+  prefersdark: false;
   color-scheme: 'light';
   --color-base-100: #ffffff;
   --color-base-200: #f1f5f9;
@@ -42,19 +43,21 @@
 
 @plugin 'daisyui/theme' {
   name: 'disco-dark';
+  default: true;
+  prefersdark: true;
   color-scheme: 'dark';
-  --color-base-100: #0f172a;
-  --color-base-200: #1e293b;
-  --color-base-300: #334155;
-  --color-base-content: #f1f5f9;
+  --color-base-100: #121212;
+  --color-base-200: #181818;
+  --color-base-300: #282828;
+  --color-base-content: #ffffff;
   --color-primary: #60a5fa;
   --color-primary-content: #0f172a;
   --color-secondary: #38bdf8;
   --color-secondary-content: #0f172a;
   --color-accent: #fbbf24;
   --color-accent-content: #451a03;
-  --color-neutral: #334155;
-  --color-neutral-content: #f1f5f9;
+  --color-neutral: #535353;
+  --color-neutral-content: #ffffff;
   --color-info: #38bdf8;
   --color-info-content: #0f172a;
   --color-success: #818cf8;
