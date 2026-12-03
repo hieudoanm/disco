@@ -3,8 +3,8 @@
   <desc>Vocabulary, economics, neuroscience, maths and engineering with calculators, visualisers and quizzes.</desc>
   <defs>
     <linearGradient id="og-base" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffffff" />
-      <stop offset="1" stop-color="#ffffff" />
+      <stop offset="0" stop-color="#E6E8ED" />
+      <stop offset="1" stop-color="#E6E8ED" />
     </linearGradient>
     <radialGradient id="og-glow" cx="0.88" cy="0.04" r="0.58">
       <stop offset="0" stop-color="#3abe7c" stop-opacity="0.17" />
@@ -47,16 +47,16 @@
     <rect x="748" y="202" width="356" height="382" rx="24" fill="#ebf9e1" stroke="#c5c5c5" stroke-width="1.5" filter="url(#og-shadow)" />
     <rect x="778" y="235" width="84" height="84" rx="24" fill="url(#og-accent)" />
     <text x="820" y="292" text-anchor="middle" font-size="42" font-weight="800" fill="#181d25">LI</text>
-    <rect x="778" y="345" width="161" height="44" rx="22" fill="#ffffff" />
+    <rect x="778" y="345" width="161" height="44" rx="22" fill="#E6E8ED" />
     <circle cx="798" cy="367" r="4" fill="#58cc02" />
     <text x="818" y="374" font-size="19" font-weight="500" fill="#181d25">12 subjects</text>
-    <rect x="778" y="399" width="251" height="44" rx="22" fill="#ffffff" />
+    <rect x="778" y="399" width="251" height="44" rx="22" fill="#E6E8ED" />
     <circle cx="798" cy="421" r="4" fill="#58cc02" />
     <text x="818" y="428" font-size="19" font-weight="500" fill="#181d25">275 interactive pages</text>
-    <rect x="778" y="453" width="221" height="44" rx="22" fill="#ffffff" />
+    <rect x="778" y="453" width="221" height="44" rx="22" fill="#E6E8ED" />
     <circle cx="798" cy="475" r="4" fill="#58cc02" />
     <text x="818" y="482" font-size="19" font-weight="500" fill="#181d25">Vocabulary &amp; sign</text>
-    <rect x="778" y="507" width="190" height="44" rx="22" fill="#ffffff" />
+    <rect x="778" y="507" width="190" height="44" rx="22" fill="#E6E8ED" />
     <circle cx="798" cy="529" r="4" fill="#58cc02" />
     <text x="818" y="536" font-size="19" font-weight="500" fill="#181d25">Quizzes &amp; labs</text>
   </g>
