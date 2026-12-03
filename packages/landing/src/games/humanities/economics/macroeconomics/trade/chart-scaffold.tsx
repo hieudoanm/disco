@@ -30,7 +30,7 @@ export const Axes: FC = () => (
         key={q}
         x={x(q)}
         y={MT + PH + 12}
-        className="fill-slate-400 text-[9px]"
+        className="fill-base-content/50 text-[9px]"
         textAnchor="middle">
         {q}
       </text>
@@ -40,7 +40,7 @@ export const Axes: FC = () => (
         key={p}
         x={ML - 5}
         y={yy(p) + 3}
-        className="fill-slate-400 text-[9px]"
+        className="fill-base-content/50 text-[9px]"
         textAnchor="end">
         {p}
       </text>
@@ -101,7 +101,7 @@ export const PriceLines: FC<{ market: Market; analysis: Analysis }> = ({
     <text
       x={2}
       y={yy(market.worldP) - 3}
-      className="fill-slate-500 text-[10px]">
+      className="fill-base-content/60 text-[10px]">
       Pw
     </text>
     <line

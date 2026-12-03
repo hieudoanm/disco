@@ -5,7 +5,7 @@ import type { Standing } from '@/games/humanities/economics/game-theory/prisoner
 
 const rankClass = (rank: number): string => {
   if (rank === 1) return 'text-yellow-500 font-bold';
-  if (rank === 2) return 'text-slate-400 font-bold';
+  if (rank === 2) return 'text-base-content/50 font-bold';
   if (rank === 3) return 'text-amber-700 font-bold';
   return '';
 };
