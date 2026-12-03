@@ -85,7 +85,7 @@
     "jsdom": "31.0.1",
     "json5": "2.2.3",
     "kill-port": "2.0.1",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "prettier-plugin-tailwindcss": "0.8.1",
     "raw-loader": "4.0.2",
     "rimraf": "6.1.4",
