@@ -48,7 +48,7 @@ pnpm --filter @disco/landing tauri build
 
 - Arrow functions for all function declarations and component exports; `FC` type
   for components; `@/*` path aliases.
-- DaisyUI component classes; themes `disco-light` (default) / `disco-dark` via
+- DaisyUI component classes; themes `disco-dark` (default) / `disco-light` via
   `data-theme`, persisted in `localStorage['disco:theme']`.
 - Each game is a self-contained folder under `src/games/`: `index.tsx` (UI) and
   `utils.ts` (pure logic); stateful games also split `use<Name>.ts` +
