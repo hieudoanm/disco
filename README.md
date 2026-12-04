@@ -1,6 +1,7 @@
 # disco
 
 [![CI](https://github.com/hieudoanm/disco/actions/workflows/ci.yaml/badge.svg)](https://github.com/hieudoanm/disco/actions/workflows/ci.yaml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 > "I Learn" — Duolingo-style language learning as a hybrid web/desktop app.
 
@@ -41,3 +42,7 @@ Deployed web export: <https://hieudoanm.github.io/disco/>
 
 See [`docs/`](./docs/) for the spec docs and [`AGENTS.md`](./AGENTS.md) for repo
 conventions.
+
+## License
+
+[MIT](LICENSE)
