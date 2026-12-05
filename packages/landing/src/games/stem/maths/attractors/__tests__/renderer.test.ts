@@ -132,7 +132,7 @@ describe('updateParticles', () => {
       active: true,
       progress: 0,
       nextAttractor: 'thomas',
-      startTime: 0,
+      startTime: performance.now() - 2000,
       duration: 1200,
     });
     const currentAttractorRef = ref<AttractorType>('lorenz');
