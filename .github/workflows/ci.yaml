@@ -39,17 +39,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Typecheck landing
-        working-directory: packages/landing
-        run: pnpm run typecheck
+      - name: Typecheck
+        run: pnpm typecheck
 
-      - name: Lint landing
-        working-directory: packages/landing
-        run: pnpm run lint
+      - name: Lint
+        run: pnpm lint
 
-      - name: Test landing (Jest, coverage thresholds)
-        working-directory: packages/landing
-        run: pnpm run test
+      - name: Test
+        run: pnpm test
 
       # BASE_PATH=/disco matches the GitHub Pages project-site URL.
       - name: Build landing (Next.js static export)
