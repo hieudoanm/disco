@@ -1,6 +1,6 @@
 'use client';
 
-import { FC, useCallback, useEffect, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { HDDMScatterPlot } from './components';
 import { runHDDMSimulation } from './game';
 import type { HDDMParams, HDDMSimulationResult } from './types';
@@ -20,18 +20,20 @@ export const HDDMSimulator: FC = () => {
   const [simResult, setSimResult] = useState<HDDMSimulationResult | null>(null);
   const [isSimulating, setIsSimulating] = useState(false);
 
-  // Run initial sim
-  useEffect(() => {
-    handleSimulate();
-  }, []); // eslint-disable-line
-
-  const handleSimulate = useCallback(() => {
+  const handleSimulate = () => {
     setIsSimulating(true);
     setTimeout(() => {
       setSimResult(runHDDMSimulation(params, 50)); // 50 subjects
       setIsSimulating(false);
     }, 10);
-  }, [params]);
+  };
+
+  // Run initial sim
+  useEffect(() => {
+    const initTimer = setTimeout(handleSimulate, 0);
+    return () => clearTimeout(initTimer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <div className="flex w-full max-w-4xl flex-col gap-8 md:flex-row">

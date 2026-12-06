@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  startTransition,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { Clue, Point, PlacedRegion, Region } from './types';
 import {
   ROWS,
@@ -39,7 +45,7 @@ export const useShikaku = () => {
   }, []);
 
   useEffect(() => {
-    initBoard();
+    startTransition(initBoard);
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
     };

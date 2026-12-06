@@ -26,7 +26,7 @@ describe('dictator reducer', () => {
   });
 
   it('ignores submissions outside the choose phase', () => {
-    let state = gameReducer(createInitialState(), {
+    const state = gameReducer(createInitialState(), {
       type: 'SUBMIT_GIVE',
       amount: 30,
     });

@@ -1,3 +1,4 @@
+import type { DragEvent } from 'react';
 import { act, renderHook } from '@testing-library/react';
 import { useSlidingPuzzle } from '../useSlidingPuzzle';
 import * as utils from '../utils';
@@ -9,7 +10,7 @@ const mockedUtils = vi.mocked(utils, true);
 
 beforeAll(() => {
   vi.useFakeTimers();
-  (global as any).Image = class {
+  (globalThis as { Image: unknown }).Image = class {
     _onload: (() => void) | null = null;
     get onload() {
       return this._onload;
@@ -267,7 +268,9 @@ describe('useSlidingPuzzle', () => {
       const { result } = renderHook(() => useSlidingPuzzle());
       const preventDefault = vi.fn();
       act(() => {
-        result.current.handleDragOver({ preventDefault } as any);
+        result.current.handleDragOver({
+          preventDefault,
+        } as unknown as DragEvent);
       });
       expect(result.current.dragging).toBe(true);
       expect(preventDefault).toHaveBeenCalled();
@@ -276,7 +279,9 @@ describe('useSlidingPuzzle', () => {
     it('handleDragLeave clears dragging', () => {
       const { result } = renderHook(() => useSlidingPuzzle());
       act(() => {
-        result.current.handleDragOver({ preventDefault: vi.fn() } as any);
+        result.current.handleDragOver({
+          preventDefault: vi.fn(),
+        } as unknown as DragEvent);
       });
       act(() => {
         result.current.handleDragLeave();
@@ -292,7 +297,7 @@ describe('useSlidingPuzzle', () => {
         result.current.handleDrop({
           preventDefault,
           dataTransfer: { files: [file] },
-        } as any);
+        } as unknown as DragEvent);
       });
       expect(preventDefault).toHaveBeenCalled();
       expect(result.current.dragging).toBe(false);

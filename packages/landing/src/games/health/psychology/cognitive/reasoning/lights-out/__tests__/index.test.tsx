@@ -13,8 +13,9 @@ describe('LightsOut', () => {
   it('starts at zero moves and par eight', () => {
     render(<LightsOut />);
 
-    expect(screen.getByText('0')).toBeInTheDocument();
-    expect(screen.getByText('8')).toBeInTheDocument();
+    const stats = screen.getByText('Moves:').parentElement;
+    expect(stats).toHaveTextContent('Moves: 0');
+    expect(stats).toHaveTextContent('Par: 8');
   });
 
   it('counts a move when a cell is pressed', async () => {

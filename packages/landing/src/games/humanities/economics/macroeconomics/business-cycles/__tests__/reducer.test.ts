@@ -63,7 +63,7 @@ describe('business cycles reducer', () => {
   });
 
   it('ignores a submission outside the predict phase', () => {
-    let state = gameReducer(createInitialState(), {
+    const state = gameReducer(createInitialState(), {
       type: 'SUBMIT_PREDICTION',
       prediction: 3.0,
       category: null,

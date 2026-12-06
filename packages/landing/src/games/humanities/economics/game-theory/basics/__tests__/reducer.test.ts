@@ -64,7 +64,7 @@ describe('basics reducer', () => {
   });
 
   it('protects against out-of-range indices', () => {
-    let state = gameReducer(createInitialState(), {
+    const state = gameReducer(createInitialState(), {
       type: 'SELECT_GAME',
       gameId: 'pd',
     });

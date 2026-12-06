@@ -85,7 +85,7 @@ describe('heuristics reducer', () => {
   });
 
   it('completes the game after all rounds', () => {
-    let state = reach(TOTAL_ROUNDS);
+    const state = reach(TOTAL_ROUNDS);
     expect(state.phase).toBe('done');
     expect(state.results).toHaveLength(TOTAL_ROUNDS);
     expect(state.totalPoints).toBe(12);
@@ -93,7 +93,7 @@ describe('heuristics reducer', () => {
   });
 
   it('ignores guesses outside the answer phase', () => {
-    let state = gameReducer(createInitialState(), {
+    const state = gameReducer(createInitialState(), {
       type: 'SUBMIT_GUESS',
       guess: 54,
     });

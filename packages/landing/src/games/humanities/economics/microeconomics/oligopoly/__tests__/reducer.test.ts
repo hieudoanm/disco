@@ -10,7 +10,10 @@ describe('oligopoly reducer', () => {
   });
 
   it('computes the AI reply and profits on submission', () => {
-    let state = gameReducer(createInitialState(), { type: 'SUBMIT_Q', qA: 30 });
+    const state = gameReducer(createInitialState(), {
+      type: 'SUBMIT_Q',
+      qA: 30,
+    });
     expect(state.phase).toBe('reveal');
     expect(state.qA).toBe(30);
     expect(state.qB).toBe(30);
@@ -21,19 +24,22 @@ describe('oligopoly reducer', () => {
   });
 
   it('clamps the submitted quantity to the feasible range', () => {
-    let state = gameReducer(createInitialState(), {
+    const state = gameReducer(createInitialState(), {
       type: 'SUBMIT_Q',
       qA: 999,
     });
     expect(state.qA).toBe(40);
     expect(state.qB).toBe(25);
-    let low = gameReducer(createInitialState(), { type: 'SUBMIT_Q', qA: -5 });
+    const low = gameReducer(createInitialState(), { type: 'SUBMIT_Q', qA: -5 });
     expect(low.qA).toBe(0);
     expect(low.qB).toBe(40);
   });
 
   it('ignores submissions outside the choose phase', () => {
-    let state = gameReducer(createInitialState(), { type: 'SUBMIT_Q', qA: 30 });
+    const state = gameReducer(createInitialState(), {
+      type: 'SUBMIT_Q',
+      qA: 30,
+    });
     const result = state.result;
     const next = gameReducer(state, { type: 'SUBMIT_Q', qA: 10 });
     expect(next.result).toBe(result);

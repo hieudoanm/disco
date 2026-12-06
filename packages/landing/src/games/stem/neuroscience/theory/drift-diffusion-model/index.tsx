@@ -1,22 +1,19 @@
 'use client';
 
-import { FC, useCallback, useEffect, useState } from 'react';
+import { FC, useCallback, useMemo, useState } from 'react';
 import { Histogram, TraceCanvas } from './components';
 import { Slider, Stat } from '../../shared/controls';
 import { DEFAULT_PARAMS, N_SIM_TRIALS } from './constants';
 import { runSimulation, runTrial } from './game';
-import type { DDMParams, DDMTrial, SimulationResult } from './types';
+import type { DDMParams, SimulationResult } from './types';
 
 export const DDMSimulator: FC = () => {
   const [params, setParams] = useState<DDMParams>(DEFAULT_PARAMS);
-  const [liveTrial, setLiveTrial] = useState<DDMTrial | null>(null);
   const [simResult, setSimResult] = useState<SimulationResult | null>(null);
   const [isSimulating, setIsSimulating] = useState(false);
 
   // Update live single trial when params change
-  useEffect(() => {
-    setLiveTrial(runTrial(params));
-  }, [params]);
+  const liveTrial = useMemo(() => runTrial(params), [params]);
 
   const handleSimulate = useCallback(() => {
     setIsSimulating(true);

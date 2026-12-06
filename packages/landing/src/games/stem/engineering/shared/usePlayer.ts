@@ -30,17 +30,19 @@ export const usePlayer = (frames: Frame[], speedMs: number): PlayerApi => {
   const [isPlaying, setIsPlaying] = useState(false);
   const last = frames.length - 1;
 
-  useEffect(() => {
+  const [prevFrames, setPrevFrames] = useState(frames);
+  if (prevFrames !== frames) {
+    setPrevFrames(frames);
     setIndex(0);
     setIsPlaying(false);
-  }, [frames]);
+  }
+
+  if (isPlaying && index >= last) {
+    setIsPlaying(false);
+  }
 
   useEffect(() => {
-    if (!isPlaying) return undefined;
-    if (index >= last) {
-      setIsPlaying(false);
-      return undefined;
-    }
+    if (!isPlaying || index >= last) return undefined;
     const timer = setTimeout(() => setIndex((i) => i + 1), speedMs);
     return () => clearTimeout(timer);
   }, [isPlaying, index, last, speedMs]);

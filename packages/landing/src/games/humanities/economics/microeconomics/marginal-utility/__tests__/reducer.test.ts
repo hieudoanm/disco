@@ -143,7 +143,7 @@ describe('marginal utility reducer', () => {
   });
 
   it('refuses to advance rounds without a submission', () => {
-    let state = gameReducer(createInitialState(), {
+    const state = gameReducer(createInitialState(), {
       type: 'SET_MODE',
       mode: 'challenge',
     });

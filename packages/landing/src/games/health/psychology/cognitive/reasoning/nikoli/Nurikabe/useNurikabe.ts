@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  startTransition,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { Grid } from './types';
 import { SIZE, generatePuzzle, checkWin } from './utils';
 
@@ -30,7 +36,7 @@ export const useNurikabe = () => {
   }, []);
 
   useEffect(() => {
-    init();
+    startTransition(init);
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
     };

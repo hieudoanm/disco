@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  startTransition,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 
 import {
   DEFAULT_COLS,
@@ -60,9 +66,11 @@ export const useMemoryMatch = () => {
   );
 
   useEffect(() => {
-    initGame(rows, cols, category);
+    startTransition(() => initGame(rows, cols, category));
 
-    return () => stopTimer(timerRef);
+    return () => {
+      stopTimer(timerRef);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

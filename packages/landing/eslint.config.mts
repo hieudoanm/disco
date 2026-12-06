@@ -1,17 +1,21 @@
 import { defineConfig, globalIgnores } from 'eslint/config';
+import nextVitals from 'eslint-config-next/core-web-vitals';
+import nextTs from 'eslint-config-next/typescript';
 
-const eslintConfig = defineConfig([
+export default defineConfig([
+  ...nextVitals,
+  ...nextTs,
   globalIgnores([
     '.next/**',
-    'build/**',
-    'jest.config.ts',
-    'jest.setup.ts',
-    'next-env.d.ts',
     'node_modules/**',
+    'public/**',
     'out/**',
+    'build/**',
+    'coverage/**',
+    'test-results/**',
+    'playwright-report/**',
+    'videos/**',
+    'next-env.d.ts',
     'src-tauri/**',
-    'src-tauri/target/**',
   ]),
 ]);
-
-export default eslintConfig;

@@ -30,7 +30,7 @@ describe('monetary policy reducer', () => {
   });
 
   it('ignores checks outside the setting phase', () => {
-    let state = gameReducer(createInitialState(), {
+    const state = gameReducer(createInitialState(), {
       type: 'CHECK_RATE',
       rate: 8.5,
     });

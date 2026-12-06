@@ -29,7 +29,7 @@ export const useDinoRun = () => {
   const [best, setBest] = useState(0);
   const [tier, setTier] = useState(1);
 
-  const step = useCallback(() => {
+  const step = useCallback(function step() {
     const ctx = canvasRef.current?.getContext('2d');
 
     if (!ctx) return;

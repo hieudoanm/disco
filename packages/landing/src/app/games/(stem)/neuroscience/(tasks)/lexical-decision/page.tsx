@@ -136,7 +136,7 @@ const Summary: FC<{ trials: Trial[]; onReset: () => void }> = ({
       <p className="text-base-content/60 max-w-md text-center text-sm">
         Real words are recognised faster than non-words (lexicality effect). The
         DDM captures this as a higher drift rate for high-frequency words —
-        stronger evidence accumulation toward the "word" boundary.
+        stronger evidence accumulation toward the &quot;word&quot; boundary.
       </p>
       <button
         type="button"
@@ -163,7 +163,7 @@ const LexicalDecisionGame: FC = () => {
   };
 
   const nextTrial = useCallback(
-    (done: Trial[]) => {
+    function nextTrial(done: Trial[]) {
       if (done.length >= N_TRIALS) {
         setPhase('done');
         return;

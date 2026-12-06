@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  startTransition,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 
 import { AUTO_SOLVE_DELAY, initialDifficulty } from './constants';
 import {
@@ -49,7 +55,9 @@ export const useLightsOut = () => {
   );
 
   useEffect(() => {
-    newGame(initialDifficulty.size, initialDifficulty.moves);
+    startTransition(() =>
+      newGame(initialDifficulty.size, initialDifficulty.moves)
+    );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

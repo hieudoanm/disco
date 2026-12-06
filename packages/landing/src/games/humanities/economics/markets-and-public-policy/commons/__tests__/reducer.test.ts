@@ -93,7 +93,7 @@ describe('commons reducer', () => {
   });
 
   it('ignores harvest when not in choose phase', () => {
-    let state = gameReducer(createInitialState(), {
+    const state = gameReducer(createInitialState(), {
       type: 'SUBMIT_HARVEST',
       amount: 4,
     });

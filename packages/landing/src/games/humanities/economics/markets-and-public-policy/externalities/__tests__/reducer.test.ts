@@ -32,7 +32,7 @@ describe('externalities reducer', () => {
   });
 
   it('ignores a pick while showing a result', () => {
-    let state = gameReducer(createInitialState(), {
+    const state = gameReducer(createInitialState(), {
       type: 'PICK_OUTPUT',
       q: 5,
     });

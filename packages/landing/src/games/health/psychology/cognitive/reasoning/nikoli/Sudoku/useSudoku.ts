@@ -70,13 +70,6 @@ export const useSudoku = (size: 3 | 4 | 5, diff: number) => {
   const N = size * size;
 
   useEffect(() => {
-    newGame();
-    return () => {
-      if (timerRef.current !== null) clearInterval(timerRef.current);
-    };
-  }, [size]);
-
-  useEffect(() => {
     if (state.won && timerRef.current !== null) {
       clearInterval(timerRef.current);
       timerRef.current = null;
@@ -143,6 +136,14 @@ export const useSudoku = (size: 3 | 4 | 5, diff: number) => {
       setCell(r, c, state.userGrid[r][c] === n ? 0 : n);
     }
   };
+
+  useEffect(() => {
+    newGame();
+    return () => {
+      if (timerRef.current !== null) clearInterval(timerRef.current);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [size]);
 
   return {
     userGrid: state.userGrid,

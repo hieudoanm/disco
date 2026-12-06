@@ -74,11 +74,13 @@ export const useSnake = () => {
     [handleDir, start, togglePause]
   );
 
-  useEffect(() => {
+  const [prevStatus, setPrevStatus] = useState(state.status);
+  if (prevStatus !== state.status) {
+    setPrevStatus(state.status);
     if (state.status === 'over' || state.status === 'won') {
       setBest((prev) => Math.max(prev, state.score));
     }
-  }, [state.score, state.status]);
+  }
 
   return {
     containerRef,

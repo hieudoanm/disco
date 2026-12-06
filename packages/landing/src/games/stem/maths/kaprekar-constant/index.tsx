@@ -95,7 +95,7 @@ export const KaprekarConstant: FC = () => {
               {number}
             </p>
             <p className="text-base-content/40 font-mono text-[10px] tracking-widest uppercase">
-              Kaprekar's Constant · {isConstant3 ? '3' : '4'} digits
+              Kaprekar&apos;s Constant · {isConstant3 ? '3' : '4'} digits
             </p>
           </div>
         )}

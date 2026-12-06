@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  startTransition,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { ClueCounts, Grid } from './types';
 import { SIZE, generatePuzzle, validate } from './utils';
 
@@ -33,7 +39,7 @@ export const useNorinori = () => {
   }, []);
 
   useEffect(() => {
-    init();
+    startTransition(init);
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
     };

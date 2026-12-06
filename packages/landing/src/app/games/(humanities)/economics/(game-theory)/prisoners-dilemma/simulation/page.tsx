@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { FC, useEffect, useMemo, useState } from 'react';
+import { FC, useMemo, useState } from 'react';
 import { NextPage } from 'next';
 import { RankingTable } from '@/components/molecules/RankingTable';
 import { STRATEGIES } from '@/games/humanities/economics/game-theory/prisoners-dilemma/constants';
@@ -14,6 +14,7 @@ import {
 import type {
   MatchupResult,
   PayoffConfig,
+  TournamentResult,
 } from '@/games/humanities/economics/game-theory/prisoners-dilemma/tournament';
 
 const TOTAL_MATCHES = (STRATEGIES.length * (STRATEGIES.length - 1)) / 2;
@@ -100,26 +101,13 @@ const MatchupMatrix: FC<{ matchups: MatchupResult[] }> = ({ matchups }) => {
 };
 
 const SimulationPage: NextPage = () => {
+  const [result, setResult] = useState<TournamentResult>(() =>
+    runTournament(DEFAULT_ROUNDS, DEFAULT_PAYOFF)
+  );
+  const { standings, matchups } = result;
   const [rounds, setRounds] = useState(DEFAULT_ROUNDS);
   const [payoff, setPayoff] = useState<PayoffConfig>(DEFAULT_PAYOFF);
-  const [standings, setStandings] = useState<
-    {
-      strategyId: string;
-      score: number;
-      wins: number;
-      losses: number;
-      draws: number;
-      played: number;
-    }[]
-  >([]);
-  const [matchups, setMatchups] = useState<MatchupResult[]>([]);
   const [tab, setTab] = useState<Tab>('rankings');
-
-  useEffect(() => {
-    const result = runTournament(DEFAULT_ROUNDS, DEFAULT_PAYOFF);
-    setStandings(result.standings);
-    setMatchups(result.matchups);
-  }, []);
 
   const handleRun = () => {
     const clamped = Math.min(
@@ -127,9 +115,7 @@ const SimulationPage: NextPage = () => {
       MAX_ROUNDS
     );
     setRounds(clamped);
-    const result = runTournament(clamped, payoff);
-    setStandings(result.standings);
-    setMatchups(result.matchups);
+    setResult(runTournament(clamped, payoff));
   };
 
   return (

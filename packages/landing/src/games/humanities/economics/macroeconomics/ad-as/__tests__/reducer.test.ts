@@ -9,7 +9,7 @@ const submit = (
 
 describe('ad-as reducer', () => {
   it('reveals the shock after submitting predictions', () => {
-    let state = submit(createInitialState(), 'negative', 'same');
+    const state = submit(createInitialState(), 'negative', 'same');
     expect(state.phase).toBe('reveal');
     expect(state.result?.gapCorrect).toBe(true);
     expect(state.result?.priceCorrect).toBe(true);

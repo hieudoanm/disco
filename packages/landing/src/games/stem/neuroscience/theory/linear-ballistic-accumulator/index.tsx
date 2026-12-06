@@ -1,9 +1,9 @@
 'use client';
 
-import { FC, useCallback, useEffect, useState } from 'react';
+import { FC, useCallback, useMemo, useState } from 'react';
 import { LBACanvas } from './components';
 import { runLBASimulation, runLBATrial } from './game';
-import type { LBAParams, LBASimulationResult, LBATrial } from './types';
+import type { LBAParams, LBASimulationResult } from './types';
 import { Slider, Stat } from '../../shared/controls';
 
 const DEFAULT_PARAMS: LBAParams = {
@@ -17,12 +17,9 @@ const DEFAULT_PARAMS: LBAParams = {
 
 export const LBASimulator: FC = () => {
   const [params, setParams] = useState<LBAParams>(DEFAULT_PARAMS);
-  const [liveTrial, setLiveTrial] = useState<LBATrial | null>(null);
   const [simResult, setSimResult] = useState<LBASimulationResult | null>(null);
 
-  useEffect(() => {
-    setLiveTrial(runLBATrial(params));
-  }, [params]);
+  const liveTrial = useMemo(() => runLBATrial(params), [params]);
 
   const handleSimulate = useCallback(() => {
     setSimResult(runLBASimulation(params, 100));

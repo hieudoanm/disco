@@ -27,7 +27,7 @@ export const buildSuffixArray = (text: string): SuffixStep[] => {
   const n = text.length;
   if (n === 0) return [];
   let ranks = Array.from(text, (c) => c.charCodeAt(0));
-  let order = Array.from({ length: n }, (_, i) => i);
+  const order = Array.from({ length: n }, (_, i) => i);
   const steps: SuffixStep[] = [];
 
   for (let k = 1; ; k *= 2) {

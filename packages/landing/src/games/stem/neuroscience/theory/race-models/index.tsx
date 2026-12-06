@@ -1,9 +1,9 @@
 'use client';
 
-import { FC, useCallback, useEffect, useState } from 'react';
+import { FC, useCallback, useMemo, useState } from 'react';
 import { RaceCanvas } from './components';
 import { runRaceSimulation, runRaceTrial } from './game';
-import type { RaceParams, RaceSimulationResult, RaceTrial } from './types';
+import type { RaceParams, RaceSimulationResult } from './types';
 import { Slider, Stat } from '../../shared/controls';
 
 const DEFAULT_PARAMS: RaceParams = {
@@ -16,13 +16,10 @@ const DEFAULT_PARAMS: RaceParams = {
 
 export const RaceSimulator: FC = () => {
   const [params, setParams] = useState<RaceParams>(DEFAULT_PARAMS);
-  const [liveTrial, setLiveTrial] = useState<RaceTrial | null>(null);
   const [simResult, setSimResult] = useState<RaceSimulationResult | null>(null);
   const [isSimulating, setIsSimulating] = useState(false);
 
-  useEffect(() => {
-    setLiveTrial(runRaceTrial(params));
-  }, [params]);
+  const liveTrial = useMemo(() => runRaceTrial(params), [params]);
 
   const handleSimulate = useCallback(() => {
     setIsSimulating(true);

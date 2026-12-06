@@ -14,7 +14,7 @@ const HDDMSimulatorPage: FC = () => (
         HDDM Simulator
       </h1>
       <p className="text-base-content/70">
-        Simulate a group of subjects where each individual's parameters are
+        Simulate a group of subjects where each individual&apos;s parameters are
         drawn from a hierarchical population distribution.
       </p>
     </div>

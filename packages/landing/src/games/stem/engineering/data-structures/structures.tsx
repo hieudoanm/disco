@@ -115,6 +115,7 @@ export const HashTableSimulator: FC = () => {
   const [keys, setKeys] = useState<number[]>([]);
   const [text, setText] = useState('');
   const [probe, setProbe] = useState<number[]>([]);
+  const [result, setResult] = useState('');
 
   const bucketOf = useCallback((k: number) => k % BUCKETS, []);
 
@@ -147,8 +148,6 @@ export const HashTableSimulator: FC = () => {
           : `Bucket ${b} is empty, so ${k} is absent in one probe.`
     );
   }, [text, bucketOf, table]);
-
-  const [result, setResult] = useState('');
 
   return (
     <div className="flex w-full flex-col gap-4">

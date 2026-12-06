@@ -28,7 +28,7 @@ describe('Connections', () => {
 
   it('highlights selected tiles and supports deselect all', () => {
     render(<Connections dateKey={FIXED_DATE} />);
-    const [first] = dailyPuzzle().groups[0]!!.members;
+    const [first] = dailyPuzzle().groups[0]!.members;
     fireEvent.click(screen.getByTestId(`tile-${first}`));
     expect(screen.getByTestId(`tile-${first}`)).toHaveClass('btn-primary');
     expect(screen.getByTestId('connections-deselect')).toBeEnabled();
@@ -39,7 +39,7 @@ describe('Connections', () => {
 
   it('asks for four selections when submitting early', () => {
     render(<Connections dateKey={FIXED_DATE} />);
-    selectMembers([dailyPuzzle().groups[0]!!.members[0]]);
+    selectMembers([dailyPuzzle().groups[0]!.members[0]]);
     fireEvent.click(screen.getByTestId('connections-submit'));
     expect(screen.getByTestId('connections-message')).toHaveTextContent(
       'Select four countries'

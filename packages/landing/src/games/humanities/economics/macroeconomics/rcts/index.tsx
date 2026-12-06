@@ -1,4 +1,4 @@
-import { FC, useCallback, useReducer, useState } from 'react';
+import { FC, useReducer, useState } from 'react';
 import {
   DEFAULT_SAMPLE,
   MAX_SCORE,
@@ -32,45 +32,45 @@ export const RctSimulatorGame: FC = () => {
   const study = round.studies.find((s) => s.id === studyId) ?? null;
   const correctCall = trial ? significanceAnswer === trial.significant : false;
 
-  const selectStudy = useCallback((id: StudyId) => {
+  const selectStudy = (id: StudyId) => {
     setStudyId(id);
     setTrial(null);
     setSignificanceAnswer(null);
-  }, []);
+  };
 
-  const run = useCallback(() => {
+  const run = () => {
     if (!study) return;
     const treatedShare = allocation === '50/50' ? 0.5 : 0.7;
     const next = runTrial(study, sampleSize, treatedShare);
     setTrial(next);
     setHistory((items) => [next, ...items]);
-  }, [study, sampleSize, allocation]);
+  };
 
-  const submit = useCallback(() => {
+  const submit = () => {
     if (!study || !trial || significanceAnswer === null) return;
     dispatch({
       type: 'SUBMIT',
       studyId: study.id,
       estimate: trial.observedAte,
     });
-  }, [study, trial, significanceAnswer]);
+  };
 
-  const clearTrials = useCallback(() => {
+  const clearTrials = () => {
     setStudyId(null);
     setTrial(null);
     setHistory([]);
     setSignificanceAnswer(null);
-  }, []);
+  };
 
-  const nextStudy = useCallback(() => {
+  const nextStudy = () => {
     dispatch({ type: 'NEXT_ROUND' });
     clearTrials();
-  }, [clearTrials]);
+  };
 
-  const reset = useCallback(() => {
+  const reset = () => {
     dispatch({ type: 'RESET' });
     clearTrials();
-  }, [clearTrials]);
+  };
 
   return (
     <div className="flex flex-col gap-4">

@@ -37,12 +37,13 @@ export const useSlidingPuzzle = () => {
   const [gridSize, setGridSize] = useState(3);
   const [emptyIndex, setEmptyIndex] = useState(-1);
   const [movesCount, setMovesCount] = useState(0);
-  const [solved, setSolved] = useState(false);
   const [autoSolving, setAutoSolving] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [shuffleMoves, setShuffleMoves] = useState<[number, number][]>([]);
   const [gameNonce, setGameNonce] = useState(0);
+
+  const solved = tiles.length > 0 && isSolved(tiles, gridSize);
 
   const fileRef = useRef<HTMLInputElement>(null);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
@@ -73,7 +74,6 @@ export const useSlidingPuzzle = () => {
         setEmptyIndex(data.emptyIndex);
         setShuffleMoves(data.shuffleMoves);
         setMovesCount(0);
-        setSolved(false);
         setAutoSolving(false);
       },
       signal
@@ -115,11 +115,6 @@ export const useSlidingPuzzle = () => {
 
     play();
   }, [autoSolving, shuffleMoves, stopAutoSolve]);
-
-  useEffect(() => {
-    if (tiles.length === 0) return;
-    setSolved(isSolved(tiles, gridSize));
-  }, [tiles, gridSize]);
 
   const handleFile = async (file: File) => {
     if (!file.type.startsWith('image/')) return;

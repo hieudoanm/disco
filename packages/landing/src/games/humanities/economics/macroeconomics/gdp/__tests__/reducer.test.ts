@@ -83,7 +83,7 @@ describe('gdp reducer', () => {
   });
 
   it('ignores START_QUIZ outside the explore phase', () => {
-    let state = gameReducer(createInitialState(), { type: 'START_QUIZ' });
+    const state = gameReducer(createInitialState(), { type: 'START_QUIZ' });
     const before = state;
     const next = gameReducer(state, { type: 'START_QUIZ' });
     expect(next).toBe(before);

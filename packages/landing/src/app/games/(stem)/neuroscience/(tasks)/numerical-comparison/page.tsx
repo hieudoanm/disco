@@ -138,7 +138,7 @@ const NumericalComparisonGame: FC = () => {
   };
 
   const nextTrial = useCallback(
-    (done: Trial[]) => {
+    function nextTrial(done: Trial[]) {
       if (done.length >= N_TRIALS) {
         setPhase('done');
         return;

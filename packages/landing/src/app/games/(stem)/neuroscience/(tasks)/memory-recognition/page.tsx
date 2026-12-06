@@ -99,8 +99,9 @@ const Summary: FC<{ trials: TestTrial[]; onReset: () => void }> = ({
       </div>
       <p className="text-base-content/60 max-w-md text-center text-sm">
         The DDM models recognition as evidence accumulation: studied items
-        produce faster evidence toward "Old" (higher drift rate). Hits are
-        faster than correct rejections because memory familiarity boosts drift.
+        produce faster evidence toward &quot;Old&quot; (higher drift rate). Hits
+        are faster than correct rejections because memory familiarity boosts
+        drift.
       </p>
       <button
         type="button"
@@ -133,23 +134,18 @@ const MemoryRecognitionGame: FC = () => {
   // ── Study phase: show words one by one
   useEffect(() => {
     if (phase !== 'study') return;
-    if (studyIdx >= STUDY_WORDS.length) {
-      setPhase('test-ready');
-      return;
-    }
-    timer.current = setTimeout(() => setStudyIdx((i) => i + 1), STUDY_TIME_MS);
+    timer.current = setTimeout(() => {
+      const next = studyIdx + 1;
+      setStudyIdx(next);
+      if (next >= STUDY_WORDS.length) setPhase('test-ready');
+    }, STUDY_TIME_MS);
     return () => {
       if (timer.current) clearTimeout(timer.current);
     };
   }, [phase, studyIdx]);
 
-  const startTest = () => {
-    setPhase('fixation');
-    startNextProbe(0, []);
-  };
-
   const startNextProbe = useCallback(
-    (next: number, done: TestTrial[]) => {
+    function startNextProbe(next: number, done: TestTrial[]) {
       if (next >= N_TEST) {
         setTrialIdx(next);
         setPhase('done');
@@ -178,6 +174,11 @@ const MemoryRecognitionGame: FC = () => {
     },
     [testTrials]
   );
+
+  const startTest = () => {
+    setPhase('fixation');
+    startNextProbe(0, []);
+  };
 
   const respond = useCallback(
     (isOld: boolean) => {
@@ -240,8 +241,8 @@ const MemoryRecognitionGame: FC = () => {
             )}
             {phase === 'test-ready' && (
               <p className="text-base-content/60 px-6 text-center text-sm">
-                Memorised {STUDY_WORDS.length} words. Now you'll see {N_TEST}{' '}
-                words — some old, some new.
+                Memorised {STUDY_WORDS.length} words. Now you&apos;ll see{' '}
+                {N_TEST} words — some old, some new.
               </p>
             )}
           </div>

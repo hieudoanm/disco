@@ -1,9 +1,9 @@
 'use client';
 
-import { FC, useCallback, useEffect, useState } from 'react';
+import { FC, useCallback, useMemo, useState } from 'react';
 import { LCACanvas } from './components';
 import { runLCASimulation, runLCATrial } from './game';
-import type { LCAParams, LCASimulationResult, LCATrial } from './types';
+import type { LCAParams, LCASimulationResult } from './types';
 import { Slider, Stat } from '../../shared/controls';
 
 const DEFAULT_PARAMS: LCAParams = {
@@ -19,13 +19,10 @@ const DEFAULT_PARAMS: LCAParams = {
 
 export const LCASimulator: FC = () => {
   const [params, setParams] = useState<LCAParams>(DEFAULT_PARAMS);
-  const [liveTrial, setLiveTrial] = useState<LCATrial | null>(null);
   const [simResult, setSimResult] = useState<LCASimulationResult | null>(null);
   const [isSimulating, setIsSimulating] = useState(false);
 
-  useEffect(() => {
-    setLiveTrial(runLCATrial(params));
-  }, [params]);
+  const liveTrial = useMemo(() => runLCATrial(params), [params]);
 
   const handleSimulate = useCallback(() => {
     setIsSimulating(true);

@@ -79,7 +79,7 @@ describe('repeated game reducer', () => {
   });
 
   it('ignores NEXT_ROUND outside the reveal phase', () => {
-    let state = startWith('tit-for-tat');
+    const state = startWith('tit-for-tat');
     const inPlay = gameReducer(state, { type: 'NEXT_ROUND' });
     expect(inPlay.phase).toBe('play');
     const inSelect = gameReducer(createInitialState(), { type: 'NEXT_ROUND' });

@@ -49,7 +49,7 @@ describe('perfect competition reducer', () => {
   });
 
   it('ignores submissions outside the choose phase', () => {
-    let state = gameReducer(createInitialState(), { type: 'SUBMIT_Q', q: 6 });
+    const state = gameReducer(createInitialState(), { type: 'SUBMIT_Q', q: 6 });
     const before = state;
     const next = gameReducer(state, { type: 'SUBMIT_Q', q: 11 });
     expect(next).toBe(before);

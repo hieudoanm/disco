@@ -1,7 +1,6 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
-import { FC } from 'react';
 import { NextPage } from 'next';
 import { useMemo, useState } from 'react';
 import { PiMagnifyingGlass } from 'react-icons/pi';
@@ -51,8 +50,11 @@ const LanguagesPage: NextPage = () => {
     return filtered.map(languageItem);
   }, [data, query]);
 
-  const SearchBar: FC = () => (
-    <>
+  return (
+    <GamesTemplate
+      title="Choose a language"
+      subtitle="Pick a course to start learning vocabulary — one language, one deck."
+      items={items}>
       <label className="input input-bordered flex w-full max-w-3xl items-center gap-2">
         <PiMagnifyingGlass className="opacity-50" />
         <input
@@ -75,15 +77,6 @@ const LanguagesPage: NextPage = () => {
           No languages match “{query}”.
         </p>
       )}
-    </>
-  );
-
-  return (
-    <GamesTemplate
-      title="Choose a language"
-      subtitle="Pick a course to start learning vocabulary — one language, one deck."
-      items={items}>
-      <SearchBar />
     </GamesTemplate>
   );
 };

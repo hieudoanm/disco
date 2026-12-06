@@ -139,7 +139,7 @@ const FlankerGame: FC = () => {
   };
 
   const nextTrial = useCallback(
-    (completed: Trial[]) => {
+    function nextTrial(completed: Trial[]) {
       const next = completed.length;
       if (next >= N_TRIALS) {
         setPhase('done');

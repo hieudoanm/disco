@@ -1,9 +1,9 @@
 'use client';
 
-import { FC, useCallback, useEffect, useState } from 'react';
+import { FC, useCallback, useMemo, useState } from 'react';
 import { ADDMCanvas } from './components';
 import { runADDMSimulation, runADDMTrial } from './game';
-import type { ADDMParams, ADDMSimulationResult, ADDMTrial } from './types';
+import type { ADDMParams, ADDMSimulationResult } from './types';
 import { Slider, Stat } from '../../shared/controls';
 
 const DEFAULT_PARAMS: ADDMParams = {
@@ -18,13 +18,10 @@ const DEFAULT_PARAMS: ADDMParams = {
 
 export const ADDMSimulator: FC = () => {
   const [params, setParams] = useState<ADDMParams>(DEFAULT_PARAMS);
-  const [liveTrial, setLiveTrial] = useState<ADDMTrial | null>(null);
   const [simResult, setSimResult] = useState<ADDMSimulationResult | null>(null);
   const [isSimulating, setIsSimulating] = useState(false);
 
-  useEffect(() => {
-    setLiveTrial(runADDMTrial(params));
-  }, [params]);
+  const liveTrial = useMemo(() => runADDMTrial(params), [params]);
 
   const handleSimulate = useCallback(() => {
     setIsSimulating(true);
