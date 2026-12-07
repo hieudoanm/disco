@@ -49,3 +49,6 @@ test-results
 src-tauri/target
 src-tauri/gen
 .turbo/
+
+# tracers
+.tracers/cache/
