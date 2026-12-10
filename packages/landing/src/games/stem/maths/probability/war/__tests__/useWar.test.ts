@@ -1,5 +1,6 @@
 import { act, renderHook } from '@testing-library/react';
 import { INITIAL_CREDITS, STAKE } from '../types';
+import { MIN_DECK } from '../utils';
 import { useWar } from '../useWar';
 
 describe('useWar', () => {
@@ -30,16 +31,16 @@ describe('useWar', () => {
 
   it('reshuffles once the deck runs low', () => {
     const { result } = renderHook(() => useWar());
-    for (let index = 0; index < 45 && !result.current.round; index += 1) {
+    let sawLowDeck = false;
+    let refilled = false;
+    for (let index = 0; index < 200 && !refilled; index += 1) {
       act(() => result.current.play());
+      if (result.current.deckLeft < MIN_DECK) sawLowDeck = true;
+      else if (sawLowDeck) refilled = true;
     }
-    for (let index = 0; index < 30; index += 1) {
-      if (result.current.round) {
-        expect(result.current.round.remaining.length).toBeGreaterThan(0);
-      }
-      act(() => result.current.play());
-    }
-    // deck was refilled at least once — still playable
+    // deck dropped below MIN_DECK and was refilled — still playable
+    expect(sawLowDeck).toBe(true);
+    expect(refilled).toBe(true);
     expect(result.current.credits).toBeGreaterThanOrEqual(0);
   });
 });
