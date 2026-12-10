@@ -39,7 +39,7 @@ export const Languages: FC<LanguagesProps> = ({ language }) => {
 
   const nextCard = () => {
     setFlipped(false);
-    setCurrentIndex((prev) => (prev + 1) % shuffledCards.length);
+    setCurrentIndex((prev) => (prev + 1) % Math.max(shuffledCards.length, 1));
     setReviewedCount((prev) => {
       const count = prev + 1;
       if (count % 10 === 0) void awardXp(XP_PER_TEN_CARDS);
@@ -50,7 +50,9 @@ export const Languages: FC<LanguagesProps> = ({ language }) => {
   const prevCard = () => {
     setFlipped(false);
     setCurrentIndex(
-      (prev) => (prev - 1 + shuffledCards.length) % shuffledCards.length
+      (prev) =>
+        (prev - 1 + Math.max(shuffledCards.length, 1)) %
+        Math.max(shuffledCards.length, 1)
     );
   };
 

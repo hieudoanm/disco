@@ -20,6 +20,7 @@ describe('useSnake', () => {
       vi.runOnlyPendingTimers();
     });
     vi.useRealTimers();
+    vi.restoreAllMocks();
   });
 
   it('starts paused on a fresh board', () => {
@@ -181,6 +182,8 @@ describe('useSnake', () => {
   });
 
   it('restarts on the R key', () => {
+    // Pin food spawn to the first free cell so the snake can't eat within 4 ticks.
+    vi.spyOn(Math, 'random').mockReturnValue(0);
     const { result } = renderHook(() => useSnake());
 
     act(() => {
