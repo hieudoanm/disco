@@ -91,7 +91,7 @@
     "raw-loader": "4.0.2",
     "rimraf": "6.1.5",
     "tailwindcss": "4.3.5",
-    "typescript": "6.0.3",
+    "typescript": "7.1.2",
     "typescript-eslint": "8.76.0",
     "vitest": "5.1.2",
     "yaml": "2.9.1"
